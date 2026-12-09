@@ -2055,8 +2055,8 @@
       focusedIndex: 0,
       filtersOpen: false,
       onlyPopulatedPills: false,
-      collapsedGs: {},
-      foldedCards: {},
+      expandedGs: {},
+      expandedCards: {},
       filters: {
         q: '',
         category: '',
@@ -2712,7 +2712,7 @@
         const topicsToShow = state.onlyPopulatedPills
           ? paper.topics.filter(t => (topicCounts[t.id] || 0) > 0)
           : paper.topics;
-        const isCollapsed = Boolean(state.collapsedGs[paper.id]);
+        const isCollapsed = !state.expandedGs[paper.id];
 
         return `
           <section class="gs-box ${isCollapsed ? 'collapsed' : ''}" data-gs-box="${paper.id}">
@@ -3094,7 +3094,7 @@
     /* ----- SHARED CA CARD HTML ----- */
     function renderCaCardHTML(entry, idx, forceUnfold = false, showSrs = false) {
       const cat = CAT_MAP[entry.category] || CATEGORIES[0];
-      const isFolded = !forceUnfold && Boolean(state.foldedCards[entry.id]);
+      const isFolded = !forceUnfold && !state.expandedCards[entry.id];
       const due = isDue(entry);
       const isFocused = state.focusedIndex === idx && !state.zenMode && state.view === 'feed';
 
@@ -3103,12 +3103,13 @@
           <div class="ca-top">
             <div style="min-width:0;flex:1;">
               <div class="ca-meta-row">
-                <span class="pill" style="color:${cat.color};border-color:color-mix(in srgb, ${cat.color} 35%, transparent);">${esc(cat.name)}</span>
                 ${entry.gsPapers.map(g => `<span class="pill pill-${g.toLowerCase()}">${g}</span>`).join('')}
-                ${entry.stages.map(s => `<span class="pill">${esc(s)}</span>`).join('')}
-                ${entry.source ? `<span class="pill">${esc(entry.source)}</span>` : ''}
-                ${entry.pyqLink ? `<span class="pill pill-pyq">PYQ: ${esc(entry.pyqLink)}</span>` : ''}
-                ${due ? `<span class="pill pill-due">Due</span>` : (entry.revision.status === 'solid' ? `<span class="pill pill-solid">Solid</span>` : '')}
+                ${(!isFolded || !entry.gsPapers.length) ? `<span class="pill" style="color:${cat.color};border-color:color-mix(in srgb, ${cat.color} 35%, transparent);">${esc(cat.name)}</span>` : ''}
+                ${!isFolded ? `
+                  ${entry.stages.map(s => `<span class="pill">${esc(s)}</span>`).join('')}
+                  ${entry.pyqLink ? `<span class="pill pill-pyq">PYQ: ${esc(entry.pyqLink)}</span>` : ''}
+                  ${due ? `<span class="pill pill-due">Due</span>` : (entry.revision.status === 'solid' ? `<span class="pill pill-solid">Solid</span>` : '')}
+                ` : ''}
               </div>
               <h3 class="ca-title highlightable" data-hl-entry="${entry.id}" data-toggle-fold="${entry.id}">${renderHighlightable(entry.title, entry.highlights)}</h3>
             </div>
@@ -3268,7 +3269,7 @@
       container.querySelectorAll('[data-toggle-gs]').forEach(hd => {
         hd.addEventListener('click', () => {
           const gid = hd.dataset.toggleGs;
-          state.collapsedGs[gid] = !state.collapsedGs[gid];
+          state.expandedGs[gid] = !state.expandedGs[gid];
           render();
         });
       });
@@ -3304,7 +3305,7 @@
             if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
           }
           const id = el.dataset.toggleFold;
-          state.foldedCards[id] = !state.foldedCards[id];
+          state.expandedCards[id] = !state.expandedCards[id];
           render();
         });
       });

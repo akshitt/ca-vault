@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "app": "CA Vault",
+  "exportedAt": "2026-12-09T07:12:36.349Z",
+  "entries": [
+    {
+      "id": "ca_sample_groundwater",
+      "date": "2026-12-09",
+      "title": "Punjab's groundwater extraction rate hits 152%, 2025-26 assessment shows",
+      "source": "Mudit Jain CAShorts",
+      "category": "environment",
+      "stages": [
+        "Prelims",
+        "Mains",
+        "High-Yield"
+      ],
+      "gsPapers": [
+        "GS3"
+      ],
+      "syllabusTags": [
+        "gs3_14",
+        "gs3_4"
+      ],
+      "customTags": [
+        "Groundwater",
+        "CGWB",
+        "Punjab",
+        "Agriculture"
+      ],
+      "whyItMatters": "Punjab is pumping far more groundwater than rain and rivers replenish, driven mainly by rice and wheat cultivation. Falling water tables widen inequality as only richer farmers can afford deeper tubewells.",
+      "prelimsPointers": [
+        "2025-26 Dynamic Groundwater Assessment → Punjab extraction rate at 152% of annual recharge (highest among States)",
+        "72% of Punjab's 153 assessment blocks fall in the Over-Exploited (red) zone",
+        "Classification rule: extraction > 100% of annual recharge ⇒ Over-Exploited block",
+        "'Pani Bachao, Paisa Kamao' scheme → pays Punjab farmers cash for every unused kWh of pumping power below a threshold"
+      ],
+      "mainsAngles": [
+        "Distributive equity: deeper tubewells require high capital → small farmers end up buying water from richer farmers",
+        "Incentive alignment: direct cash transfers for saved power ('Pani Bachao, Paisa Kamao') help decouple free electricity from groundwater mining"
+      ],
+      "examTraps": [
+        "Dynamic Groundwater Assessment is compiled jointly by Central Ground Water Board (CGWB) WITH the States — not CGWB alone",
+        "Over-exploited threshold is strictly > 100% extraction relative to recharge"
+      ],
+      "pyqLink": "Prelims 2022",
+      "glossary": [
+        {
+          "term": "Recharge",
+          "def": "The water that seeps back into the ground in a year, mainly from rain."
+        },
+        {
+          "term": "Over-exploited",
+          "def": "Assessment unit where annual groundwater extraction exceeds 100% of annual extractable recharge."
+        },
+        {
+          "term": "Dynamic Groundwater Assessment",
+          "def": "Yearly count of how much groundwater each block recharges and extracts, made by CGWB with the States."
+        }
+      ],
+      "customNotes": [],
+      "highlights": [
+        "152%",
+        "72% of Punjab's 153 assessment blocks"
+      ],
+      "mcqs": [
+        {
+          "id": "q_sample_gw_1",
+          "question": "With reference to the 2025-26 Dynamic Groundwater Assessment, consider the following statements:\n1. Punjab extracted more groundwater than its annual recharge.\n2. Fewer than half of Punjab's blocks are in the over-exploited category.\n\nWhich of the statements given above is/are correct?",
+          "options": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "correct": 0,
+          "explanation": "Statement 1 is correct: Punjab extracted groundwater at 152% of annual recharge, the highest among States. Statement 2 is incorrect: 72% of its 153 blocks (well over half) are in the over-exploited red zone.",
+          "lastResult": null,
+          "wrongCount": 0
+        }
+      ],
+      "starred": true,
+      "revision": {
+        "count": 0,
+        "intervalDays": 0,
+        "nextReview": "2026-12-09",
+        "lastReviewed": null,
+        "status": "new"
+      },
+      "createdAt": "2026-12-09T07:12:36.349Z",
+      "updatedAt": "2026-12-09T07:12:36.349Z"
+    },
+    {
+      "id": "ca_sample_isro_esa",
+      "date": "2026-12-09",
+      "title": "ISRO and European Space Agency (ESA) renew cooperative agreement until 2032",
+      "source": "Mudit Jain CAShorts",
+      "category": "scitech",
+      "stages": [
+        "Prelims",
+        "Mains"
+      ],
+      "gsPapers": [
+        "GS3",
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs3_13",
+        "gs2_18"
+      ],
+      "customTags": [
+        "ISRO",
+        "ESA",
+        "Space Diplomacy"
+      ],
+      "whyItMatters": "Signed at the International Space Summit in Paris, the renewed pact extends India-Europe space cooperation to 2032 and expands into frontier domains.",
+      "prelimsPointers": [
+        "Signatories: Indian Space Research Organisation (ISRO) + European Space Agency (ESA)",
+        "Validity extended till 2032; signed at the International Space Summit, Paris",
+        "Expanded focus areas → Space Weather + Human & Robotic Exploration"
+      ],
+      "mainsAngles": [
+        "Supports India's Gaganyaan & deep-space roadmap via shared ground-station tracking and human spaceflight expertise"
+      ],
+      "examTraps": [
+        "Signed in Paris (International Space Summit), NOT Bengaluru or Brussels"
+      ],
+      "pyqLink": "",
+      "glossary": [
+        {
+          "term": "Space Weather",
+          "def": "Environmental conditions in space driven by solar activity (solar flares, CMEs) that affect satellites, navigation, and astronauts."
+        }
+      ],
+      "customNotes": [],
+      "highlights": [
+        "until 2032",
+        "Space Weather"
+      ],
+      "mcqs": [
+        {
+          "id": "q_sample_isro_1",
+          "question": "With reference to the renewed ISRO–ESA cooperative agreement, consider the following statements:\n1. The agreement extends bilateral space cooperation until 2032.\n2. It widens collaboration to space weather and human & robotic exploration.\n\nWhich of the statements given above is/are correct?",
+          "options": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "correct": 2,
+          "explanation": "Both statements are correct: ISRO and ESA renewed their cooperative pact until 2032 at the International Space Summit in Paris, widening collaboration to space weather and human & robotic exploration.",
+          "lastResult": null,
+          "wrongCount": 0
+        }
+      ],
+      "starred": false,
+      "revision": {
+        "count": 0,
+        "intervalDays": 0,
+        "nextReview": "2026-12-09",
+        "lastReviewed": null,
+        "status": "new"
+      },
+      "createdAt": "2026-12-09T07:12:36.349Z",
+      "updatedAt": "2026-12-09T07:12:36.349Z"
+    },
+    {
+      "id": "ca_sample_nqm",
+      "date": "2026-12-08",
+      "title": "National Quantum Mission adds 23 undergraduate quantum teaching labs, total reaches 46",
+      "source": "Mudit Jain CAShorts",
+      "category": "scitech",
+      "stages": [
+        "Prelims",
+        "Mains"
+      ],
+      "gsPapers": [
+        "GS3",
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs3_11",
+        "gs3_12",
+        "gs2_13"
+      ],
+      "customTags": [
+        "NQM",
+        "Quantum",
+        "Higher Education"
+      ],
+      "whyItMatters": "Doubling undergraduate quantum teaching labs to 46 builds domestic talent pipelines early in the National Quantum Mission ecosystem.",
+      "prelimsPointers": [
+        "National Quantum Mission (NQM) added 23 new UG quantum teaching labs → cumulative total = 46 labs",
+        "Focus: hands-on undergraduate training to build India's quantum workforce"
+      ],
+      "mainsAngles": [
+        "Bridges the gap between frontier R&D hubs and university-level STEM skill development"
+      ],
+      "examTraps": [
+        "Total labs = 46 (23 newly added, not 23 total)"
+      ],
+      "pyqLink": "",
+      "glossary": [],
+      "customNotes": [],
+      "highlights": [
+        "total = 46 labs"
+      ],
+      "mcqs": [],
+      "starred": false,
+      "revision": {
+        "count": 1,
+        "intervalDays": 3,
+        "nextReview": "2026-12-11",
+        "lastReviewed": "2026-12-08",
+        "status": "learning"
+      },
+      "createdAt": "2026-12-09T07:12:36.349Z",
+      "updatedAt": "2026-12-09T07:12:36.349Z"
+    },
+    {
+      "id": "ca_sample_kimberley",
+      "date": "2026-12-08",
+      "title": "Kimberley Process Plenary in New Delhi adopts four Administrative Decisions",
+      "source": "Mudit Jain CAShorts",
+      "category": "economy",
+      "stages": [
+        "Prelims",
+        "Mains"
+      ],
+      "gsPapers": [
+        "GS3",
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs2_20",
+        "gs3_1"
+      ],
+      "customTags": [
+        "Kimberley Process",
+        "Trade",
+        "New Delhi"
+      ],
+      "whyItMatters": "Hosting the Kimberley Process Plenary in New Delhi underscores India's pivotal role as the world's leading diamond cutting and polishing hub.",
+      "prelimsPointers": [
+        "Venue: New Delhi → Plenary adopted 4 Administrative Decisions",
+        "Kimberley Process Certification Scheme (KPCS) regulates rough diamond trade to prevent conflict diamonds"
+      ],
+      "mainsAngles": [
+        "Strengthens supply-chain traceability and ethical sourcing standards for India's gems & jewellery export sector"
+      ],
+      "examTraps": [
+        "KPCS covers rough diamonds (conflict diamonds), NOT cut/polished jewellery retail directly"
+      ],
+      "pyqLink": "",
+      "glossary": [],
+      "customNotes": [],
+      "highlights": [
+        "New Delhi",
+        "4 Administrative Decisions"
+      ],
+      "mcqs": [],
+      "starred": false,
+      "revision": {
+        "count": 2,
+        "intervalDays": 7,
+        "nextReview": "2026-12-14",
+        "lastReviewed": "2026-12-08",
+        "status": "solid"
+      },
+      "createdAt": "2026-12-09T07:12:36.349Z",
+      "updatedAt": "2026-12-09T07:12:36.349Z"
+    }
+  ]
+}

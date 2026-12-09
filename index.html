@@ -1,0 +1,3904 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA Vault — Daily Current Affairs Database &amp; Revision Desk</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Dark theme (default — sleek slate-navy inspired by Decode Civils) */
+      --bg: #0c1220;
+      --bg-dot: rgba(148, 163, 184, 0.08);
+      --surface: #131c2e;
+      --surface-2: #1a253b;
+      --surface-hover: #202d47;
+      --topbar-bg: rgba(12, 18, 32, 0.82);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #eef2f9;
+      --text-secondary: #a8b5cb;
+      --text-muted: #6f7f9c;
+      --accent: #7c9aff;
+      --accent-soft: rgba(124, 154, 255, 0.15);
+      --accent-text: #a5b8ff;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --hl-bg: rgba(251, 191, 36, 0.24);
+      --hl-text: #fde68a;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+
+      /* GS Paper palette */
+      --gs1: #10b981;
+      --gs1-bg: rgba(16, 185, 129, 0.11);
+      --gs1-border: rgba(16, 185, 129, 0.28);
+      --gs1-text: #6ee7b7;
+
+      --gs2: #8b5cf6;
+      --gs2-bg: rgba(139, 92, 246, 0.12);
+      --gs2-border: rgba(139, 92, 246, 0.30);
+      --gs2-text: #c4b5fd;
+
+      --gs3: #06b6d4;
+      --gs3-bg: rgba(6, 182, 212, 0.11);
+      --gs3-border: rgba(6, 182, 212, 0.28);
+      --gs3-text: #67e8f9;
+
+      --gs4: #f59e0b;
+      --gs4-bg: rgba(245, 158, 11, 0.11);
+      --gs4-border: rgba(245, 158, 11, 0.28);
+      --gs4-text: #fcd34d;
+
+      /* Category palette */
+      --cat-national: #60a5fa;
+      --cat-world: #c084fc;
+      --cat-economy: #34d399;
+      --cat-polity: #818cf8;
+      --cat-environment: #4ade80;
+      --cat-scitech: #22d3ee;
+      --cat-defence: #94a3b8;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f6f2;
+      --bg-dot: rgba(71, 85, 105, 0.12);
+      --surface: #ffffff;
+      --surface-2: #f1f0eb;
+      --surface-hover: #eae8e1;
+      --topbar-bg: rgba(247, 246, 242, 0.86);
+      --border: rgba(30, 41, 59, 0.10);
+      --border-strong: rgba(30, 41, 59, 0.20);
+      --text: #1c2434;
+      --text-secondary: #475569;
+      --text-muted: #78859b;
+      --accent: #4f67d8;
+      --accent-soft: rgba(79, 103, 216, 0.10);
+      --accent-text: #3b52c4;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.10);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.11);
+      --hl-bg: rgba(253, 224, 71, 0.45);
+      --hl-text: #713f12;
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.10);
+
+      --gs1: #059669;
+      --gs1-bg: rgba(5, 150, 105, 0.08);
+      --gs1-border: rgba(5, 150, 105, 0.26);
+      --gs1-text: #065f46;
+
+      --gs2: #7c3aed;
+      --gs2-bg: rgba(124, 58, 237, 0.08);
+      --gs2-border: rgba(124, 58, 237, 0.25);
+      --gs2-text: #5b21b6;
+
+      --gs3: #0891b2;
+      --gs3-bg: rgba(8, 145, 178, 0.08);
+      --gs3-border: rgba(8, 145, 178, 0.25);
+      --gs3-text: #155e75;
+
+      --gs4: #d97706;
+      --gs4-bg: rgba(217, 119, 6, 0.09);
+      --gs4-border: rgba(217, 119, 6, 0.28);
+      --gs4-text: #92400e;
+
+      --cat-national: #2563eb;
+      --cat-world: #9333ea;
+      --cat-economy: #059669;
+      --cat-polity: #4f46e5;
+      --cat-environment: #16a34a;
+      --cat-scitech: #0891b2;
+      --cat-defence: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky Glassmorphic Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gs1), var(--gs2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--text); background: var(--surface-2); }
+    .nav-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); border-color: transparent; }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: transparent; }
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+    }
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(248, 113, 113, 0.3);
+      color: var(--danger);
+    }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
+    .sync-dot.dirty { background: var(--warn); }
+
+    /* Mobile bottom nav / compact adjustments */
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; padding: 8px 12px; }
+      .nav-pills { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; }
+      .nav-pill { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12.5px; }
+      .hide-sm { display: none !important; }
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+    .main.narrow { max-width: 820px; }
+
+    /* Search & Collapsible Filter Bar */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .search-box {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 36px 9px 38px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+    }
+    .search-clear.visible { display: inline-flex; }
+
+    /* Collapsible Panel */
+    .collapsible-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .collapsible-panel.open { display: block; }
+    .filter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    select.mini-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Section Headers (matching Mudit Jain Explore style) */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 14px;
+      gap: 12px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sec-bar {
+      width: 3.5px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    /* Categories 7-card grid (Exact visual match to image_8bcb2a.png) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 920px) {
+      .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 10px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      position: relative;
+    }
+    .cat-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .cat-card.active {
+      border-color: var(--cat-color, var(--accent));
+      box-shadow: 0 0 0 1px var(--cat-color, var(--accent)) inset;
+      background: var(--surface-2);
+    }
+    .cat-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--cat-color) 16%, transparent);
+      color: var(--cat-color);
+    }
+    .cat-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .cat-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* GS Syllabus Containers (Exact visual match to image_8bce8e - image_8bcf26) */
+    .gs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .gs-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      transition: border-color 0.16s ease;
+    }
+    .gs-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gs-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gs-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: #fff;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .gs-badge.gs1 { background: var(--gs1); }
+    .gs-badge.gs2 { background: var(--gs2); }
+    .gs-badge.gs3 { background: var(--gs3); }
+    .gs-badge.gs4 { background: var(--gs4); }
+
+    .gs-paper-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gs-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .gs-chevron {
+      transition: transform 0.18s ease;
+    }
+    .gs-box.collapsed .gs-chevron { transform: rotate(-90deg); }
+    .gs-box.collapsed .gs-pills { display: none; }
+
+    .gs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .syl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      line-height: 1.38;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      max-width: 100%;
+    }
+    .syl-pill.gs1 { background: var(--gs1-bg); border-color: var(--gs1-border); color: var(--gs1-text); }
+    .syl-pill.gs2 { background: var(--gs2-bg); border-color: var(--gs2-border); color: var(--gs2-text); }
+    .syl-pill.gs3 { background: var(--gs3-bg); border-color: var(--gs3-border); color: var(--gs3-text); }
+    .syl-pill.gs4 { background: var(--gs4-bg); border-color: var(--gs4-border); color: var(--gs4-text); }
+
+    .syl-pill:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .syl-pill.active {
+      box-shadow: 0 0 0 2px currentColor;
+      font-weight: 600;
+    }
+    .syl-pill-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .syl-pill-cnt { background: rgba(0, 0, 0, 0.08); }
+
+    /* Active Filter Banner */
+    .active-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .active-filter-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Date Group Headers */
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .date-group-head:first-child { margin-top: 4px; }
+    .date-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* CA Story Card (Tactile Editorial + Bracket-Tree Notes) */
+    .ca-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--card-stripe, var(--accent));
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+    .ca-card.focused {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .ca-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ca-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+    .pill-gs1 { background: var(--gs1-bg); border-color: var(--gs1-border); color: var(--gs1-text); }
+    .pill-gs2 { background: var(--gs2-bg); border-color: var(--gs2-border); color: var(--gs2-text); }
+    .pill-gs3 { background: var(--gs3-bg); border-color: var(--gs3-border); color: var(--gs3-text); }
+    .pill-gs4 { background: var(--gs4-bg); border-color: var(--gs4-border); color: var(--gs4-text); }
+    .pill-due { background: var(--warn-soft); border-color: rgba(251, 191, 36, 0.35); color: var(--warn); }
+    .pill-solid { background: var(--success-soft); border-color: rgba(52, 211, 153, 0.35); color: var(--success); }
+    .pill-pyq { background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.35); color: var(--danger); }
+
+    .ca-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .ca-title:hover { color: var(--accent-text); }
+    .ca-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.14s ease;
+    }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .icon-btn.starred { color: #fbbf24; }
+
+    .ca-why {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Collapsible Card Body (Bracket-tree Notemaking Style) */
+    .ca-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ca-card.folded .ca-body { display: none; }
+
+    .note-block-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bracket-list {
+      list-style: none;
+      border-left: 2px solid var(--border-strong);
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bracket-list li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+      position: relative;
+    }
+    .bracket-list li::before {
+      content: '→';
+      color: var(--accent-text);
+      margin-right: 7px;
+      font-weight: 700;
+    }
+    .trap-box {
+      background: var(--danger-soft);
+      border-left: 3px solid var(--danger);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .trap-box .note-block-label { color: var(--danger); margin-bottom: 4px; }
+    .trap-box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .trap-box li::before { content: '⚠ '; font-size: 12px; }
+
+    .glossary-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .gloss-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .gloss-chip strong { color: var(--accent-text); font-weight: 600; }
+
+    /* Custom Inline Note (+ button) */
+    .custom-notes-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .inline-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .inline-add-row input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .inline-add-row input:focus { border-color: var(--accent); }
+
+    /* Syllabus & Custom Tag Footer on Card */
+    .ca-tags-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .mini-syl {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .custom-tag-pill {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .custom-tag-pill:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .ca-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Highlight & Cloze Blur Mechanics */
+    mark.hl-pill {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: filter 0.18s ease, background 0.18s ease;
+    }
+    body.cloze-on mark.hl-pill {
+      filter: blur(5px);
+      cursor: pointer;
+      user-select: none;
+    }
+    body.cloze-on mark.hl-pill:hover,
+    body.cloze-on mark.hl-pill.revealed {
+      filter: none;
+    }
+
+    /* Floating Highlight Tooltip */
+    .hl-float {
+      position: fixed;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+      cursor: pointer;
+    }
+    .hl-float.show { display: inline-flex; }
+
+    /* Zen Mode Bar */
+    .zen-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    /* Revise View */
+    .rev-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .rev-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .srs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+    .srs-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .srs-btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .srs-btn strong { font-size: 13px; }
+    .srs-btn span { font-size: 11px; color: var(--text-muted); }
+    .srs-again:hover { border-color: var(--danger); background: var(--danger-soft); }
+    .srs-hard:hover { border-color: var(--warn); background: var(--warn-soft); }
+    .srs-good:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .srs-easy:hover { border-color: var(--success); background: var(--success-soft); }
+
+    /* Practice MCQ View */
+    .mcq-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .mcq-stem {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      white-space: pre-line;
+      margin: 10px 0 14px;
+    }
+    .mcq-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: all 0.14s ease;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+    .mcq-opt-key {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .mcq-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .mcq-opt.correct .mcq-opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+    .mcq-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .mcq-opt.wrong .mcq-opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .mcq-explain {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--success);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(5, 9, 18, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 12px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin: auto 0;
+    }
+    .modal.modal-sm { max-width: 540px; }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; }
+    .modal-body {
+      padding: 18px;
+      max-height: 75vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field label span.hint { font-weight: 400; color: var(--text-muted); font-size: 11px; }
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
+    .textarea-mono { font-family: var(--font-mono); font-size: 12px; min-height: 180px; }
+
+    /* Syllabus Picker inside Add Modal */
+    .syl-picker-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .syl-picker-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .syl-picker-list {
+      max-height: 170px;
+      overflow-y: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 2px;
+    }
+    .syl-pick-chip {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .syl-pick-chip.selected.gs1 { background: var(--gs1-bg); border-color: var(--gs1); color: var(--gs1-text); font-weight: 600; }
+    .syl-pick-chip.selected.gs2 { background: var(--gs2-bg); border-color: var(--gs2); color: var(--gs2-text); font-weight: 600; }
+    .syl-pick-chip.selected.gs3 { background: var(--gs3-bg); border-color: var(--gs3); color: var(--gs3-text); font-weight: 600; }
+    .syl-pick-chip.selected.gs4 { background: var(--gs4-bg); border-color: var(--gs4); color: var(--gs4-text); font-weight: 600; }
+
+    /* MCQ Editor Row inside Modal */
+    .mcq-edit-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      animation: toastIn 0.18s ease;
+    }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--text-secondary);
+    }
+    .empty-state h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .empty-state p { font-size: 13.5px; margin-bottom: 14px; }
+
+    /* Keyboard shortcut table */
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text);
+    }
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+    @media (max-width: 540px) { .shortcut-grid { grid-template-columns: 1fr; } }
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Coverage bars */
+    .cov-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .cov-track {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .cov-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Print Clean */
+    @media print {
+      .topbar, .search-row, .collapsible-panel, .ca-actions, .ca-footer-bar, .zen-nav, .srs-bar, .modal-backdrop, .toast-wrap, .hl-float { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .ca-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; border-left: 4px solid #334155 !important; }
+      .ca-card.folded .ca-body { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="Go to Explore">
+        <span class="brand-dot">CA</span>
+        <span>CA Vault</span>
+      </div>
+
+      <nav class="nav-pills" role="tablist">
+        <button class="nav-pill active" data-view="explore" id="tabExplore">Explore</button>
+        <button class="nav-pill" data-view="feed" id="tabFeed">Daily Feed</button>
+        <button class="nav-pill" data-view="revise" id="tabRevise">Revise <span class="nav-badge" id="dueBadge">0</span></button>
+        <button class="nav-pill" data-view="practice" id="tabPractice">Practice</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnOpenAdd" title="Add Current Affairs (N)">+ Add CA</button>
+        <button class="btn" id="btnOpenJson" title="JSON Sync, Import & Export">
+          <span class="sync-dot" id="syncDot"></span>
+          <span>JSON</span>
+        </button>
+        <button class="btn btn-icon hide-sm" id="btnToggleCloze" title="Cloze Blur Mode (B)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        </button>
+        <button class="btn btn-icon hide-sm" id="btnToggleZen" title="Zen 1-Card Mode (Z)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+        </button>
+        <button class="btn btn-icon" id="btnToggleTheme" title="Toggle Light / Dark (D)">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn btn-icon hide-sm" id="btnOpenHelp" title="Keyboard Shortcuts (?)">?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main" id="mainContainer"></main>
+
+  <!-- Floating Highlight Action -->
+  <button class="hl-float" id="hlFloatBtn">Highlight Selection (A)</button>
+
+  <!-- Add / Edit CA Modal -->
+  <div class="modal-backdrop" id="caModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="caModalTitle">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="modal-title" id="caModalTitle">Add Current Affairs</span>
+          <div class="nav-pills" style="padding:2px;">
+            <button type="button" class="nav-pill active" id="modeFormBtn" style="padding:3px 10px;font-size:12px;">Structured Form</button>
+            <button type="button" class="nav-pill" id="modeJsonBtn" style="padding:3px 10px;font-size:12px;">Quick JSON Paste</button>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeCaModal" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body" id="caFormBody">
+        <input type="hidden" id="editEntryId" />
+
+        <div class="field">
+          <label>Headline / Story Title *</label>
+          <input class="input" id="fTitle" placeholder="e.g., Punjab's groundwater extraction rate hits 152%" />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Date</label>
+            <input class="input" type="date" id="fDate" />
+          </div>
+          <div class="field">
+            <label>Source <span class="hint">Click quick-fill below</span></label>
+            <input class="input" id="fSource" placeholder="Mudit Jain CAShorts, PIB, The Hindu..." />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:-6px;" id="sourceQuickChips">
+          <button type="button" class="chip" data-src="Mudit Jain CAShorts">Mudit Jain CAShorts</button>
+          <button type="button" class="chip" data-src="The Hindu">The Hindu</button>
+          <button type="button" class="chip" data-src="Indian Express">Indian Express</button>
+          <button type="button" class="chip" data-src="PIB">PIB</button>
+          <button type="button" class="chip" data-src="Down To Earth">Down To Earth</button>
+        </div>
+
+        <div class="field">
+          <label>Category *</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="fCatPicker"></div>
+        </div>
+
+        <div class="field">
+          <label>Exam Relevance Tags</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="fStagePicker"></div>
+        </div>
+
+        <div class="field">
+          <label>GS Paper &amp; Syllabus Micro-Topic Tags <span class="hint" id="selectedSylCount">0 selected</span></label>
+          <div class="syl-picker-box">
+            <div class="syl-picker-tabs">
+              <button type="button" class="chip active" data-gst="GS1">GS1</button>
+              <button type="button" class="chip" data-gst="GS2">GS2</button>
+              <button type="button" class="chip" data-gst="GS3">GS3</button>
+              <button type="button" class="chip" data-gst="GS4">GS4</button>
+              <input class="input" id="sylPickerSearch" placeholder="Search 60 syllabus topics..." style="flex:1;min-width:150px;padding:5px 10px;font-size:12px;" />
+            </div>
+            <div class="syl-picker-list" id="sylPickerList"></div>
+          </div>
+          <div id="selectedSylPreview" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Custom Tags <span class="hint">Comma separated</span></label>
+            <input class="input" id="fCustomTags" placeholder="Groundwater, CGWB, UP-Special, Ramsar" />
+          </div>
+          <div class="field">
+            <label>PYQ Link <span class="hint">Optional</span></label>
+            <input class="input" id="fPyqLink" placeholder="e.g., Prelims 2022, UPPCS 2024" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Why It Matters / Core Context</label>
+          <textarea class="textarea" id="fWhy" rows="2" placeholder="1–2 crisp lines on why this news matters for Prelims/Mains..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Prelims Pointers <span class="hint">One crisp pointer per line (use →, ↑, ↓, thresholds)</span></label>
+          <textarea class="textarea" id="fPrelims" rows="3" placeholder="Dynamic Groundwater Assessment classifies >100% extraction as over-exploited&#10;'Pani Bachao, Paisa Kamao' pays farmers cash for unused pumping power"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Mains Angles <span class="hint">One angle / data point / way forward per line</span></label>
+          <textarea class="textarea" id="fMains" rows="2" placeholder="Crop diversification away from water-guzzling paddy → pulses & millets&#10;Direct benefit transfer for electricity subsidy reform"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Exam Traps &amp; Exceptions <span class="hint">One trap per line</span></label>
+            <textarea class="textarea" id="fTraps" rows="2" placeholder="CGWB assesses blocks with States, NOT solely Union Govt&#10;Over-exploited means >100%, not >90%"></textarea>
+          </div>
+          <div class="field">
+            <label>Hard Terms / Glossary <span class="hint">Format: Term: Definition (one per line)</span></label>
+            <textarea class="textarea" id="fGlossary" rows="2" placeholder="Recharge: Water seeping back into ground annually&#10;Over-exploited: Extraction exceeding annual recharge"></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>
+            <span>Practice MCQs for This Story</span>
+            <button type="button" class="btn btn-sm" id="btnAddMcqRow">+ Add MCQ</button>
+          </label>
+          <div id="mcqEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Quick JSON Paste Mode -->
+      <div class="modal-body" id="caJsonBody" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:13px;color:var(--text-secondary);">Paste <strong>Decode Civils / CAShorts JSON</strong> (<code>{"items":[...]}</code>) or standard CA Vault JSON — categories, GS1–GS4 syllabus tags, exam tips, and must-read flags map automatically.</span>
+          <button type="button" class="btn btn-sm" id="btnInsertSchema">Insert Template</button>
+        </div>
+        <textarea class="textarea textarea-mono" id="quickJsonInput" style="min-height:220px;" placeholder='Paste {"date":"2026-12-09","items":[...]} or CA Vault JSON here...'></textarea>
+        <div id="jsonDetectBanner" style="display:none;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;font-size:12.5px;"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelCaModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSaveCa">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Sync & Backup Modal -->
+  <div class="modal-backdrop" id="jsonModalBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+      <div class="modal-head">
+        <span class="modal-title" id="jsonModalTitle">JSON Database &amp; Sync</span>
+        <button class="icon-btn" id="closeJsonModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <strong>Hosted data.json</strong>
+            <span class="pill" id="hostedJsonStatus">Checking…</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:12.5px;margin-bottom:10px;">
+            Public repo database auto-loads from <code>./data.json</code> on startup while keeping your local stars, highlights, notes, and revision schedule.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnReloadHostedMerge">↻ Sync New from data.json</button>
+            <button type="button" class="btn btn-sm" id="btnReloadHostedReplace">Reset to data.json</button>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <strong>Local JSON File Link</strong>
+            <span class="pill" id="linkedFileStatus">Browser Storage Only</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:12.5px;margin-bottom:10px;">
+            When opened locally in Chrome/Edge, link a <code>.json</code> file so every edit can sync straight to disk. Changes always auto-save to browser storage too.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnLinkJsonFile">Link / Open JSON File</button>
+            <button type="button" class="btn btn-sm" id="btnSaveLinkedFile" style="display:none;">Save to Linked File Now</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="button" class="btn btn-primary" id="btnExportJson" style="border-radius:12px;padding:11px;">↓ Export .JSON</button>
+          <label class="btn" style="border-radius:12px;padding:11px;cursor:pointer;">
+            ↑ Import .JSON File
+            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+        <button type="button" class="btn" id="btnOpenPasteParser" style="width:100%;border-radius:12px;padding:10px;border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft);font-weight:600;">⚡ Paste &amp; Parse CAShorts / Feed JSON</button>
+
+        <div style="display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--text-secondary);">
+          <span>Import mode:</span>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="radio" name="importMode" value="merge" checked /> Merge by ID
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="radio" name="importMode" value="replace" /> Replace all
+          </label>
+        </div>
+
+        <div class="field">
+          <label>
+            <span>Raw Database JSON</span>
+            <button type="button" class="btn btn-sm" id="btnCopyRawJson">Copy JSON</button>
+          </label>
+          <textarea class="textarea textarea-mono" id="rawDbPreview" readonly style="min-height:130px;"></textarea>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnLoadSamples">Restore 4 Sample Stories</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnClearAllTrigger">Clear All Entries</button>
+        </div>
+        <div id="confirmClearBox" style="display:none;background:var(--danger-soft);border:1px solid var(--danger);border-radius:10px;padding:10px 12px;font-size:12.5px;">
+          <div style="margin-bottom:8px;">Delete all entries from this browser? Export a JSON backup first if needed.</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-sm btn-danger" id="btnConfirmClearYes">Yes, Clear Everything</button>
+            <button type="button" class="btn btn-sm" id="btnConfirmClearNo">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="helpModalBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="modal-head">
+        <span class="modal-title" id="helpModalTitle">Keyboard Shortcuts</span>
+        <button class="icon-btn" id="closeHelpModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-grid">
+          <div class="shortcut-row"><span>Next / Previous card</span><span><kbd class="kbd">j</kbd> / <kbd class="kbd">k</kbd></span></div>
+          <div class="shortcut-row"><span>Add new CA entry</span><kbd class="kbd">N</kbd></div>
+          <div class="shortcut-row"><span>Focus search</span><kbd class="kbd">/</kbd></div>
+          <div class="shortcut-row"><span>Highlight selected text</span><kbd class="kbd">A</kbd></div>
+          <div class="shortcut-row"><span>Toggle Cloze Blur</span><kbd class="kbd">B</kbd></div>
+          <div class="shortcut-row"><span>Toggle Zen 1-card mode</span><kbd class="kbd">Z</kbd></div>
+          <div class="shortcut-row"><span>Toggle Light / Dark</span><kbd class="kbd">D</kbd></div>
+          <div class="shortcut-row"><span>Answer MCQ options</span><span><kbd class="kbd">1</kbd>–<kbd class="kbd">4</kbd></span></div>
+          <div class="shortcut-row"><span>Reveal MCQ explanation</span><kbd class="kbd">R</kbd></div>
+          <div class="shortcut-row"><span>Close modal / Clear</span><kbd class="kbd">Esc</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       1. TAXONOMY — Exact 7 Categories & 60 UPSC GS1–GS4 Syllabus Pills
+       ===================================================================== */
+    const CATEGORIES = [
+      {
+        id: 'national', name: 'National', color: 'var(--cat-national)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/><path d="M9 9h.01M15 9h.01"/></svg>'
+      },
+      {
+        id: 'world', name: 'World & IR', color: 'var(--cat-world)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+      },
+      {
+        id: 'economy', name: 'Economy', color: 'var(--cat-economy)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+      },
+      {
+        id: 'polity', name: 'Polity', color: 'var(--cat-polity)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>'
+      },
+      {
+        id: 'environment', name: 'Environment', color: 'var(--cat-environment)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+      },
+      {
+        id: 'scitech', name: 'Sci-Tech', color: 'var(--cat-scitech)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>'
+      },
+      {
+        id: 'defence', name: 'Defence', color: 'var(--cat-defence)',
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>'
+      }
+    ];
+
+    const STAGES = ['Prelims', 'Mains', 'UPPCS', 'Essay', 'High-Yield'];
+
+    const GS_PAPERS = [
+      {
+        id: 'GS1',
+        cls: 'gs1',
+        title: 'Mains GS Paper I — Indian Heritage and Culture, History and Geography of the World and Society',
+        topics: [
+          { id: 'gs1_1', text: 'Indian culture — salient aspects of art forms, literature and architecture from ancient to modern times' },
+          { id: 'gs1_2', text: 'Modern Indian history from about the middle of the eighteenth century until the present — significant events, personalities, issues' },
+          { id: 'gs1_3', text: 'The Freedom Struggle — its various stages and important contributors/contributions from different parts of the country' },
+          { id: 'gs1_4', text: 'Post-independence consolidation and reorganization within the country' },
+          { id: 'gs1_5', text: 'History of the world from the 18th century — industrial revolution, world wars, redrawal of national boundaries, colonization, decolonization, political philosophies like communism, capitalism, socialism and their forms and effect on society' },
+          { id: 'gs1_6', text: 'Salient features of Indian society, diversity of India' },
+          { id: 'gs1_7', text: "Role of women and women's organizations, population and associated issues, poverty and developmental issues, urbanization — their problems and remedies" },
+          { id: 'gs1_8', text: 'Effects of globalization on Indian society' },
+          { id: 'gs1_9', text: 'Social empowerment, communalism, regionalism and secularism' },
+          { id: 'gs1_10', text: "Salient features of world's physical geography" },
+          { id: 'gs1_11', text: 'Distribution of key natural resources across the world (including South Asia and the Indian sub-continent); factors responsible for the location of primary, secondary and tertiary sector industries in various parts of the world including India' },
+          { id: 'gs1_12', text: 'Important geophysical phenomena such as earthquakes, tsunami, volcanic activity, cyclone etc.; geographical features and their location — changes in critical geographical features (including water-bodies and ice-caps) and in flora and fauna, and the effects of such changes' }
+        ]
+      },
+      {
+        id: 'GS2',
+        cls: 'gs2',
+        title: 'Mains GS Paper II — Governance, Constitution, Polity, Social Justice and International Relations',
+        topics: [
+          { id: 'gs2_1', text: 'Indian Constitution — historical underpinnings, evolution, features, amendments, significant provisions and basic structure' },
+          { id: 'gs2_2', text: 'Functions and responsibilities of the Union and the States; issues and challenges pertaining to the federal structure; devolution of powers and finances up to local levels and challenges therein' },
+          { id: 'gs2_3', text: 'Separation of powers between various organs; dispute redressal mechanisms and institutions' },
+          { id: 'gs2_4', text: 'Comparison of the Indian constitutional scheme with that of other countries' },
+          { id: 'gs2_5', text: 'Parliament and State Legislatures — structure, functioning, conduct of business, powers and privileges and issues arising out of these' },
+          { id: 'gs2_6', text: 'Structure, organization and functioning of the Executive and the Judiciary; ministries and departments of the Government; pressure groups and formal/informal associations and their role in the polity' },
+          { id: 'gs2_7', text: "Salient features of the Representation of People's Act" },
+          { id: 'gs2_8', text: 'Appointment to various constitutional posts; powers, functions and responsibilities of various constitutional bodies' },
+          { id: 'gs2_9', text: 'Statutory, regulatory and various quasi-judicial bodies' },
+          { id: 'gs2_10', text: 'Government policies and interventions for development in various sectors and issues arising out of their design and implementation' },
+          { id: 'gs2_11', text: 'Development processes and the development industry — the role of NGOs, SHGs, various groups and associations, donors, charities, institutional and other stakeholders' },
+          { id: 'gs2_12', text: 'Welfare schemes for vulnerable sections of the population by the Centre and States; performance of these schemes; mechanisms, laws, institutions and bodies constituted for the protection and betterment of these vulnerable sections' },
+          { id: 'gs2_13', text: 'Issues relating to development and management of social sector/services relating to health, education, human resources' },
+          { id: 'gs2_14', text: 'Issues relating to poverty and hunger' },
+          { id: 'gs2_15', text: "Important aspects of governance, transparency and accountability; e-governance — applications, models, successes, limitations and potential; citizens' charters, transparency and accountability and institutional and other measures" },
+          { id: 'gs2_16', text: 'Role of civil services in a democracy' },
+          { id: 'gs2_17', text: 'India and its neighborhood — relations' },
+          { id: 'gs2_18', text: "Bilateral, regional and global groupings and agreements involving India and/or affecting India's interests" },
+          { id: 'gs2_19', text: "Effect of policies and politics of developed and developing countries on India's interests; Indian diaspora" },
+          { id: 'gs2_20', text: 'Important international institutions, agencies and fora — their structure and mandate' }
+        ]
+      },
+      {
+        id: 'GS3',
+        cls: 'gs3',
+        title: 'Mains GS Paper III — Technology, Economic Development, Bio-diversity, Environment, Security and Disaster Management',
+        topics: [
+          { id: 'gs3_1', text: 'Indian economy and issues relating to planning, mobilization of resources, growth, development and employment' },
+          { id: 'gs3_2', text: 'Inclusive growth and issues arising from it' },
+          { id: 'gs3_3', text: 'Government budgeting' },
+          { id: 'gs3_4', text: 'Major crops and cropping patterns in various parts of the country; different types of irrigation and irrigation systems; storage, transport and marketing of agricultural produce and issues and related constraints; e-technology in the aid of farmers' },
+          { id: 'gs3_5', text: 'Issues related to direct and indirect farm subsidies and minimum support prices; Public Distribution System — objectives, functioning, limitations, revamping; issues of buffer stocks and food security; technology missions; economics of animal-rearing' },
+          { id: 'gs3_6', text: 'Food processing and related industries in India — scope and significance, location, upstream and downstream requirements, supply chain management' },
+          { id: 'gs3_7', text: 'Land reforms in India' },
+          { id: 'gs3_8', text: 'Effects of liberalization on the economy; changes in industrial policy and their effects on industrial growth' },
+          { id: 'gs3_9', text: 'Infrastructure — energy, ports, roads, airports, railways etc.' },
+          { id: 'gs3_10', text: 'Investment models' },
+          { id: 'gs3_11', text: 'Science and technology — developments and their applications and effects in everyday life' },
+          { id: 'gs3_12', text: 'Achievements of Indians in science and technology; indigenization of technology and developing new technology' },
+          { id: 'gs3_13', text: 'Awareness in the fields of IT, space, computers, robotics, nano-technology, bio-technology and issues relating to intellectual property rights' },
+          { id: 'gs3_14', text: 'Conservation, environmental pollution and degradation, environmental impact assessment' },
+          { id: 'gs3_15', text: 'Disaster and disaster management' },
+          { id: 'gs3_16', text: 'Linkages between development and spread of extremism' },
+          { id: 'gs3_17', text: 'Role of external state and non-state actors in creating challenges to internal security' },
+          { id: 'gs3_18', text: 'Challenges to internal security through communication networks; role of media and social networking sites in internal security challenges; basics of cyber security; money-laundering and its prevention' },
+          { id: 'gs3_19', text: 'Security challenges and their management in border areas; linkages of organized crime with terrorism' },
+          { id: 'gs3_20', text: 'Various security forces and agencies and their mandate' }
+        ]
+      },
+      {
+        id: 'GS4',
+        cls: 'gs4',
+        title: 'Mains GS Paper IV — Ethics, Integrity and Aptitude',
+        topics: [
+          { id: 'gs4_1', text: 'Ethics and human interface — essence, determinants and consequences of ethics in human actions; dimensions of ethics; ethics in private and public relationships. Human values — lessons from the lives and teachings of great leaders, reformers and administrators; role of family, society and educational institutions in inculcating values' },
+          { id: 'gs4_2', text: 'Attitude — content, structure, function; its influence and relation with thought and behaviour; moral and political attitudes; social influence and persuasion' },
+          { id: 'gs4_3', text: 'Aptitude and foundational values for civil service — integrity, impartiality and non-partisanship, objectivity, dedication to public service, empathy, tolerance and compassion towards the weaker sections' },
+          { id: 'gs4_4', text: 'Emotional intelligence — concepts, and their utilities and application in administration and governance' },
+          { id: 'gs4_5', text: 'Contributions of moral thinkers and philosophers from India and the world' },
+          { id: 'gs4_6', text: 'Public/civil service values and ethics in public administration — status and problems; ethical concerns and dilemmas in government and private institutions; laws, rules, regulations and conscience as sources of ethical guidance; accountability and ethical governance; strengthening of ethical and moral values in governance; ethical issues in international relations and funding; corporate governance' },
+          { id: 'gs4_7', text: "Probity in governance — concept of public service; philosophical basis of governance and probity; information sharing and transparency in government; Right to Information; codes of ethics, codes of conduct, citizen's charters; work culture, quality of public service delivery, utilization of public funds, challenges of corruption" },
+          { id: 'gs4_8', text: 'Case studies on the above issues' }
+        ]
+      }
+    ];
+
+    const TOPIC_MAP = {};
+    GS_PAPERS.forEach(p => {
+      p.topics.forEach(t => {
+        TOPIC_MAP[t.id] = { ...t, paper: p.id, cls: p.cls };
+      });
+    });
+
+    const CAT_MAP = {};
+    CATEGORIES.forEach(c => { CAT_MAP[c.id] = c; });
+
+    /* =====================================================================
+       2. STARTER GROUNDED ENTRIES (from Mudit Jain CAShorts)
+       ===================================================================== */
+    function todayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getSampleEntries() {
+      const today = todayStr();
+      const yest = addDays(today, -1);
+      return [
+        {
+          id: 'ca_sample_groundwater',
+          date: today,
+          title: "Punjab's groundwater extraction rate hits 152%, 2025-26 assessment shows",
+          source: 'Mudit Jain CAShorts',
+          category: 'environment',
+          stages: ['Prelims', 'Mains', 'High-Yield'],
+          gsPapers: ['GS3'],
+          syllabusTags: ['gs3_14', 'gs3_4'],
+          customTags: ['Groundwater', 'CGWB', 'Punjab', 'Agriculture'],
+          whyItMatters: 'Punjab is pumping far more groundwater than rain and rivers replenish, driven mainly by rice and wheat cultivation. Falling water tables widen inequality as only richer farmers can afford deeper tubewells.',
+          prelimsPointers: [
+            '2025-26 Dynamic Groundwater Assessment → Punjab extraction rate at 152% of annual recharge (highest among States)',
+            '72% of Punjab\'s 153 assessment blocks fall in the Over-Exploited (red) zone',
+            'Classification rule: extraction > 100% of annual recharge ⇒ Over-Exploited block',
+            '\'Pani Bachao, Paisa Kamao\' scheme → pays Punjab farmers cash for every unused kWh of pumping power below a threshold'
+          ],
+          mainsAngles: [
+            'Distributive equity: deeper tubewells require high capital → small farmers end up buying water from richer farmers',
+            'Incentive alignment: direct cash transfers for saved power (\'Pani Bachao, Paisa Kamao\') help decouple free electricity from groundwater mining'
+          ],
+          examTraps: [
+            'Dynamic Groundwater Assessment is compiled jointly by Central Ground Water Board (CGWB) WITH the States — not CGWB alone',
+            'Over-exploited threshold is strictly > 100% extraction relative to recharge'
+          ],
+          pyqLink: 'Prelims 2022',
+          glossary: [
+            { term: 'Recharge', def: 'The water that seeps back into the ground in a year, mainly from rain.' },
+            { term: 'Over-exploited', def: 'Assessment unit where annual groundwater extraction exceeds 100% of annual extractable recharge.' },
+            { term: 'Dynamic Groundwater Assessment', def: 'Yearly count of how much groundwater each block recharges and extracts, made by CGWB with the States.' }
+          ],
+          customNotes: [],
+          highlights: ['152%', '72% of Punjab\'s 153 assessment blocks'],
+          mcqs: [
+            {
+              id: 'q_sample_gw_1',
+              question: 'With reference to the 2025-26 Dynamic Groundwater Assessment, consider the following statements:\n1. Punjab extracted more groundwater than its annual recharge.\n2. Fewer than half of Punjab\'s blocks are in the over-exploited category.\n\nWhich of the statements given above is/are correct?',
+              options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+              correct: 0,
+              explanation: 'Statement 1 is correct: Punjab extracted groundwater at 152% of annual recharge, the highest among States. Statement 2 is incorrect: 72% of its 153 blocks (well over half) are in the over-exploited red zone.',
+              lastResult: null,
+              wrongCount: 0
+            }
+          ],
+          starred: true,
+          revision: { count: 0, intervalDays: 0, nextReview: today, lastReviewed: null, status: 'new' },
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 'ca_sample_isro_esa',
+          date: today,
+          title: 'ISRO and European Space Agency (ESA) renew cooperative agreement until 2032',
+          source: 'Mudit Jain CAShorts',
+          category: 'scitech',
+          stages: ['Prelims', 'Mains'],
+          gsPapers: ['GS3', 'GS2'],
+          syllabusTags: ['gs3_13', 'gs2_18'],
+          customTags: ['ISRO', 'ESA', 'Space Diplomacy'],
+          whyItMatters: 'Signed at the International Space Summit in Paris, the renewed pact extends India-Europe space cooperation to 2032 and expands into frontier domains.',
+          prelimsPointers: [
+            'Signatories: Indian Space Research Organisation (ISRO) + European Space Agency (ESA)',
+            'Validity extended till 2032; signed at the International Space Summit, Paris',
+            'Expanded focus areas → Space Weather + Human & Robotic Exploration'
+          ],
+          mainsAngles: [
+            'Supports India\'s Gaganyaan & deep-space roadmap via shared ground-station tracking and human spaceflight expertise'
+          ],
+          examTraps: [
+            'Signed in Paris (International Space Summit), NOT Bengaluru or Brussels'
+          ],
+          pyqLink: '',
+          glossary: [
+            { term: 'Space Weather', def: 'Environmental conditions in space driven by solar activity (solar flares, CMEs) that affect satellites, navigation, and astronauts.' }
+          ],
+          customNotes: [],
+          highlights: ['until 2032', 'Space Weather'],
+          mcqs: [
+            {
+              id: 'q_sample_isro_1',
+              question: 'With reference to the renewed ISRO–ESA cooperative agreement, consider the following statements:\n1. The agreement extends bilateral space cooperation until 2032.\n2. It widens collaboration to space weather and human & robotic exploration.\n\nWhich of the statements given above is/are correct?',
+              options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+              correct: 2,
+              explanation: 'Both statements are correct: ISRO and ESA renewed their cooperative pact until 2032 at the International Space Summit in Paris, widening collaboration to space weather and human & robotic exploration.',
+              lastResult: null,
+              wrongCount: 0
+            }
+          ],
+          starred: false,
+          revision: { count: 0, intervalDays: 0, nextReview: today, lastReviewed: null, status: 'new' },
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 'ca_sample_nqm',
+          date: yest,
+          title: 'National Quantum Mission adds 23 undergraduate quantum teaching labs, total reaches 46',
+          source: 'Mudit Jain CAShorts',
+          category: 'scitech',
+          stages: ['Prelims', 'Mains'],
+          gsPapers: ['GS3', 'GS2'],
+          syllabusTags: ['gs3_11', 'gs3_12', 'gs2_13'],
+          customTags: ['NQM', 'Quantum', 'Higher Education'],
+          whyItMatters: 'Doubling undergraduate quantum teaching labs to 46 builds domestic talent pipelines early in the National Quantum Mission ecosystem.',
+          prelimsPointers: [
+            'National Quantum Mission (NQM) added 23 new UG quantum teaching labs → cumulative total = 46 labs',
+            'Focus: hands-on undergraduate training to build India\'s quantum workforce'
+          ],
+          mainsAngles: [
+            'Bridges the gap between frontier R&D hubs and university-level STEM skill development'
+          ],
+          examTraps: [
+            'Total labs = 46 (23 newly added, not 23 total)'
+          ],
+          pyqLink: '',
+          glossary: [],
+          customNotes: [],
+          highlights: ['total = 46 labs'],
+          mcqs: [],
+          starred: false,
+          revision: { count: 1, intervalDays: 3, nextReview: addDays(today, 2), lastReviewed: yest, status: 'learning' },
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 'ca_sample_kimberley',
+          date: yest,
+          title: 'Kimberley Process Plenary in New Delhi adopts four Administrative Decisions',
+          source: 'Mudit Jain CAShorts',
+          category: 'economy',
+          stages: ['Prelims', 'Mains'],
+          gsPapers: ['GS3', 'GS2'],
+          syllabusTags: ['gs2_20', 'gs3_1'],
+          customTags: ['Kimberley Process', 'Trade', 'New Delhi'],
+          whyItMatters: 'Hosting the Kimberley Process Plenary in New Delhi underscores India\'s pivotal role as the world\'s leading diamond cutting and polishing hub.',
+          prelimsPointers: [
+            'Venue: New Delhi → Plenary adopted 4 Administrative Decisions',
+            'Kimberley Process Certification Scheme (KPCS) regulates rough diamond trade to prevent conflict diamonds'
+          ],
+          mainsAngles: [
+            'Strengthens supply-chain traceability and ethical sourcing standards for India\'s gems & jewellery export sector'
+          ],
+          examTraps: [
+            'KPCS covers rough diamonds (conflict diamonds), NOT cut/polished jewellery retail directly'
+          ],
+          pyqLink: '',
+          glossary: [],
+          customNotes: [],
+          highlights: ['New Delhi', '4 Administrative Decisions'],
+          mcqs: [],
+          starred: false,
+          revision: { count: 2, intervalDays: 7, nextReview: addDays(today, 5), lastReviewed: yest, status: 'solid' },
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    /* =====================================================================
+       3. STATE & STORAGE (localStorage + File System Access API)
+       ===================================================================== */
+    const STORAGE_KEY = 'ca_vault_db_v1';
+    const PREFS_KEY = 'ca_vault_prefs_v1';
+    const HOSTED_JSON_URL = './data.json';
+    let hadLocalDbOnBoot = false;
+    let hostedSyncStatus = 'Checking data.json…';
+
+    let fileHandle = null;
+    let isDirty = false;
+    let pendingHighlight = null;
+
+    const state = {
+      entries: [],
+      view: 'explore', // explore | feed | revise | practice
+      theme: 'dark',
+      zenMode: false,
+      clozeBlur: false,
+      zenIndex: 0,
+      focusedIndex: 0,
+      filtersOpen: false,
+      onlyPopulatedPills: false,
+      collapsedGs: {},
+      foldedCards: {},
+      filters: {
+        q: '',
+        category: '',
+        gsPaper: '',
+        syllabusTag: '',
+        customTag: '',
+        stage: '',
+        month: '',
+        status: '', // '' | due | starred | highlighted | has_mcq
+        sort: 'date_desc' // date_desc | date_asc | due_first
+      },
+      practice: {
+        mode: 'all', // all | random | mistakes
+        queue: [],
+        index: 0,
+        answered: {}, // qId -> { chosen, correct }
+        revealed: {},
+        sessionCorrect: 0,
+        sessionTotal: 0
+      },
+      modal: {
+        addMode: 'form', // form | json
+        selectedCat: 'national',
+        selectedStages: ['Prelims'],
+        selectedSyl: [],
+        activeGsTab: 'GS1',
+        mcqsDraft: []
+      }
+    };
+
+    function loadState() {
+      try {
+        const rawPrefs = localStorage.getItem(PREFS_KEY);
+        if (rawPrefs) {
+          const p = JSON.parse(rawPrefs);
+          if (p.theme === 'light' || p.theme === 'dark') state.theme = p.theme;
+        }
+      } catch (_) {}
+      document.documentElement.setAttribute('data-theme', state.theme);
+      updateThemeIcon();
+
+      try {
+        const rawDb = localStorage.getItem(STORAGE_KEY);
+        if (rawDb) {
+          const parsed = JSON.parse(rawDb);
+          if (Array.isArray(parsed.entries)) {
+            hadLocalDbOnBoot = true;
+            state.entries = parsed.entries.map(normalizeEntry);
+            return;
+          }
+        }
+      } catch (_) {}
+      state.entries = [];
+    }
+
+    function updateHostedStatusEl() {
+      const el = document.getElementById('hostedJsonStatus');
+      if (el) el.textContent = hostedSyncStatus;
+    }
+
+    async function syncFromHostedJson(forceReplace = false, manual = false) {
+      hostedSyncStatus = 'Syncing data.json…';
+      updateHostedStatusEl();
+      try {
+        const res = await fetch(`${HOSTED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const parsed = await res.json();
+        const { entries } = parseAnyCaJson(parsed);
+        const mode = (forceReplace || !hadLocalDbOnBoot) ? 'replace' : 'merge';
+        const { added, updated } = mergeEntriesIntoDb(entries, mode);
+        persistEntries(false);
+        hadLocalDbOnBoot = true;
+        hostedSyncStatus = `Synced with data.json (${entries.length} ${entries.length === 1 ? 'story' : 'stories'})`;
+        updateHostedStatusEl();
+        const rawPrev = document.getElementById('rawDbPreview');
+        if (rawPrev && document.getElementById('jsonModalBackdrop').classList.contains('open')) {
+          rawPrev.value = JSON.stringify(buildExportPayload(), null, 2);
+        }
+        render();
+        if (forceReplace) {
+          toast(`Reloaded data.json (${entries.length} stories)`);
+        } else if (added > 0 && mode === 'merge') {
+          toast(`Synced ${added} new ${added === 1 ? 'story' : 'stories'} from data.json`);
+        } else if (manual) {
+          toast(updated > 0 ? `Synced with data.json (${updated} updated)` : 'Already up to date with data.json');
+        }
+      } catch (_) {
+        hostedSyncStatus = 'Offline / local only';
+        updateHostedStatusEl();
+        if (!hadLocalDbOnBoot && state.entries.length === 0) {
+          state.entries = getSampleEntries();
+          persistEntries(false);
+          render();
+        }
+        if (forceReplace || manual) {
+          toast('Could not load data.json');
+        }
+      }
+    }
+
+    function normalizeEntry(e) {
+      const syl = Array.isArray(e.syllabusTags) ? e.syllabusTags.filter(id => TOPIC_MAP[id]) : [];
+      const derivedPapers = new Set(Array.isArray(e.gsPapers) ? e.gsPapers : []);
+      syl.forEach(id => derivedPapers.add(TOPIC_MAP[id].paper));
+      return {
+        id: e.id || ('ca_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        date: e.date || todayStr(),
+        title: String(e.title || 'Untitled Story').trim(),
+        source: String(e.source || '').trim(),
+        category: CAT_MAP[e.category] ? e.category : 'national',
+        stages: Array.isArray(e.stages) ? e.stages : ['Prelims'],
+        gsPapers: Array.from(derivedPapers),
+        syllabusTags: syl,
+        customTags: Array.isArray(e.customTags) ? e.customTags.filter(Boolean) : [],
+        whyItMatters: String(e.whyItMatters || ''),
+        prelimsPointers: Array.isArray(e.prelimsPointers) ? e.prelimsPointers.filter(Boolean) : [],
+        mainsAngles: Array.isArray(e.mainsAngles) ? e.mainsAngles.filter(Boolean) : [],
+        examTraps: Array.isArray(e.examTraps) ? e.examTraps.filter(Boolean) : [],
+        pyqLink: String(e.pyqLink || ''),
+        glossary: Array.isArray(e.glossary) ? e.glossary.filter(g => g && g.term) : [],
+        customNotes: Array.isArray(e.customNotes) ? e.customNotes.filter(Boolean) : [],
+        highlights: Array.isArray(e.highlights) ? e.highlights.filter(Boolean) : [],
+        mcqs: Array.isArray(e.mcqs) ? e.mcqs.map((q, idx) => ({
+          id: q.id || ('q_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5)),
+          question: String(q.question || ''),
+          options: Array.isArray(q.options) && q.options.length === 4 ? q.options.map(String) : ['Option A', 'Option B', 'Option C', 'Option D'],
+          correct: Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4 ? q.correct : 0,
+          explanation: String(q.explanation || ''),
+          lastResult: q.lastResult ?? null,
+          wrongCount: Number(q.wrongCount || 0)
+        })).filter(q => q.question.trim()) : [],
+        starred: Boolean(e.starred),
+        revision: {
+          count: Number(e.revision?.count || 0),
+          intervalDays: Number(e.revision?.intervalDays || 0),
+          nextReview: e.revision?.nextReview || todayStr(),
+          lastReviewed: e.revision?.lastReviewed || null,
+          status: e.revision?.status || 'new'
+        },
+        createdAt: e.createdAt || new Date().toISOString(),
+        updatedAt: e.updatedAt || new Date().toISOString()
+      };
+    }
+
+    /* ----- UNIVERSAL JSON PARSER (CA Vault + Decode Civils CAShorts) ----- */
+    function mapCategorySlug(catInput) {
+      const raw = typeof catInput === 'string'
+        ? catInput
+        : (catInput && (catInput.slug || catInput.name)) || '';
+      const s = raw.toLowerCase().trim();
+      if (CAT_MAP[s]) return s;
+      if (s.includes('sci') || s.includes('tech')) return 'scitech';
+      if (s.includes('world') || s.includes('ir') || s.includes('inter')) return 'world';
+      if (s.includes('econ')) return 'economy';
+      if (s.includes('pol')) return 'polity';
+      if (s.includes('env') || s.includes('ecol')) return 'environment';
+      if (s.includes('def')) return 'defence';
+      return 'national';
+    }
+
+    function mapSyllabusNodes(nodes) {
+      if (!Array.isArray(nodes)) return { syllabusTags: [], gsPapers: [], hasPrelims: false, hasMains: false };
+      const sylSet = new Set();
+      const paperSet = new Set();
+      let hasPrelims = false;
+      let hasMains = false;
+
+      nodes.forEach(node => {
+        if (!node || typeof node !== 'object') return;
+        const stage = String(node.stage || '').toLowerCase();
+        if (stage === 'prelims') hasPrelims = true;
+        if (stage === 'mains') hasMains = true;
+
+        const code = String(node.code || '').trim().toUpperCase();
+        // Match codes like GS1-12, GS2-9, GS3-14, GS4-6
+        const m = code.match(/^GS([1-4])[-_ ]?(\d+)$/);
+        if (m) {
+          const tid = `gs${m[1]}_${Number(m[2])}`;
+          if (TOPIC_MAP[tid]) {
+            sylSet.add(tid);
+            paperSet.add(`GS${m[1]}`);
+            return;
+          }
+        }
+        // Fallback: match by exact or partial title against TOPIC_MAP
+        const nTitle = String(node.title || '').trim().toLowerCase();
+        if (nTitle) {
+          for (const tid in TOPIC_MAP) {
+            if (TOPIC_MAP[tid].text.toLowerCase() === nTitle) {
+              sylSet.add(tid);
+              paperSet.add(TOPIC_MAP[tid].paper);
+              break;
+            }
+          }
+        }
+        const paper = String(node.paper || '').trim().toUpperCase();
+        if (/^GS[1-4]$/.test(paper)) paperSet.add(paper);
+      });
+
+      return {
+        syllabusTags: Array.from(sylSet),
+        gsPapers: Array.from(paperSet),
+        hasPrelims,
+        hasMains
+      };
+    }
+
+    function isDecodeCivilsItem(item) {
+      if (!item || typeof item !== 'object') return false;
+      return (
+        Array.isArray(item.syllabusNodes) ||
+        typeof item.sourceNote === 'string' ||
+        typeof item.examTip === 'string' ||
+        (item.category && typeof item.category === 'object' && ('slug' in item.category || 'name' in item.category))
+      );
+    }
+
+    function convertDecodeCivilsItem(item, fallbackDate) {
+      const syl = mapSyllabusNodes(item.syllabusNodes);
+      const stages = [];
+      if (syl.hasPrelims) stages.push('Prelims');
+      if (syl.hasMains) stages.push('Mains');
+      if (!stages.length) stages.push('Prelims', 'Mains');
+      if (item.mustRead) stages.push('High-Yield');
+
+      const cleanSource = String(item.sourceNote || 'Mudit Jain CAShorts')
+        .replace(/^sources?\s*:\s*/i, '')
+        .trim();
+
+      const prelimsPointers = [];
+      if (Array.isArray(item.prelimsPointers)) {
+        item.prelimsPointers.forEach(p => { if (p) prelimsPointers.push(String(p).trim()); });
+      }
+      if (Array.isArray(item.keyFacts)) {
+        item.keyFacts.forEach(p => { if (p) prelimsPointers.push(String(p).trim()); });
+      }
+
+      const mainsAngles = [];
+      if (Array.isArray(item.mainsAngles)) {
+        item.mainsAngles.forEach(p => { if (p) mainsAngles.push(String(p).trim()); });
+      }
+
+      const examTraps = [];
+      if (item.examTip && String(item.examTip).trim()) {
+        examTraps.push(String(item.examTip).trim());
+      }
+      if (Array.isArray(item.examTraps)) {
+        item.examTraps.forEach(t => { if (t) examTraps.push(String(t).trim()); });
+      }
+
+      const glossary = Array.isArray(item.glossary)
+        ? item.glossary.map(g => ({ term: String(g.term || g.word || ''), def: String(g.def || g.definition || g.meaning || '') })).filter(g => g.term)
+        : [];
+
+      const rawMcqs = Array.isArray(item.mcqs) ? item.mcqs : (Array.isArray(item.questions) ? item.questions : []);
+      const mcqs = rawMcqs.map((q, idx) => ({
+        id: q.id || (`q_dc_${item.id || Date.now()}_${idx}`),
+        question: String(q.question || q.stem || ''),
+        options: Array.isArray(q.options) && q.options.length === 4 ? q.options.map(String) : ['Option A', 'Option B', 'Option C', 'Option D'],
+        correct: Number.isInteger(q.correct) ? q.correct : (Number.isInteger(q.correctIndex) ? q.correctIndex : 0),
+        explanation: String(q.explanation || ''),
+        lastResult: null,
+        wrongCount: 0
+      })).filter(q => q.question.trim());
+
+      const whyText = [item.whyInNews, item.body].filter(Boolean).map(s => String(s).trim()).join(' ');
+
+      return normalizeEntry({
+        id: item.id ? `ca_dc_${item.id}` : undefined,
+        date: item.date || fallbackDate || todayStr(),
+        title: String(item.title || 'Untitled Story').trim(),
+        source: cleanSource || 'Mudit Jain CAShorts',
+        category: mapCategorySlug(item.category),
+        stages,
+        gsPapers: syl.gsPapers,
+        syllabusTags: syl.syllabusTags,
+        customTags: Array.isArray(item.tags) ? item.tags.map(t => String(t).trim()).filter(Boolean) : [],
+        whyItMatters: whyText,
+        prelimsPointers,
+        mainsAngles,
+        examTraps,
+        pyqLink: String(item.pyqLink || ''),
+        glossary,
+        mcqs,
+        starred: Boolean(item.bookmarked),
+        createdAt: item.publishedAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    function parseAnyCaJson(parsed) {
+      const fallbackDate = (parsed && typeof parsed === 'object' && typeof parsed.date === 'string') ? parsed.date : todayStr();
+      let rawList = [];
+      let format = 'vault';
+
+      if (Array.isArray(parsed)) {
+        rawList = parsed;
+      } else if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.items)) {
+          rawList = parsed.items;
+          format = 'decodecivils';
+        } else if (Array.isArray(parsed.entries)) {
+          rawList = parsed.entries;
+          format = 'vault';
+        } else if (parsed.title) {
+          rawList = [parsed];
+        }
+      }
+
+      const entries = [];
+      let dcCount = 0;
+      rawList.forEach(item => {
+        if (!item || !item.title) return;
+        if (isDecodeCivilsItem(item)) {
+          dcCount++;
+          entries.push(convertDecodeCivilsItem(item, fallbackDate));
+        } else {
+          entries.push(normalizeEntry(item));
+        }
+      });
+
+      if (dcCount > 0) format = 'decodecivils';
+      return { entries, format, date: fallbackDate };
+    }
+
+    function mergeEntriesIntoDb(incomingEntries, mode = 'merge') {
+      if (mode === 'replace') {
+        state.entries = incomingEntries;
+        return { added: incomingEntries.length, updated: 0 };
+      }
+      const existingMap = new Map(state.entries.map(e => [e.id, e]));
+      let added = 0;
+      let updated = 0;
+      incomingEntries.forEach(e => {
+        if (existingMap.has(e.id)) {
+          // Preserve user's personal highlights, customNotes, revision progress, and star
+          const prev = existingMap.get(e.id);
+          existingMap.set(e.id, {
+            ...e,
+            starred: prev.starred || e.starred,
+            customNotes: prev.customNotes.length ? prev.customNotes : e.customNotes,
+            highlights: prev.highlights.length ? prev.highlights : e.highlights,
+            revision: prev.revision && prev.revision.count > 0 ? prev.revision : e.revision,
+            mcqs: e.mcqs.length ? e.mcqs : prev.mcqs
+          });
+          updated++;
+        } else {
+          existingMap.set(e.id, e);
+          added++;
+        }
+      });
+      state.entries = Array.from(existingMap.values());
+      return { added, updated };
+    }
+
+    function buildExportPayload() {
+      return {
+        version: 1,
+        app: 'CA Vault',
+        exportedAt: new Date().toISOString(),
+        entries: state.entries
+      };
+    }
+
+    function persistEntries(markDirty = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildExportPayload()));
+      } catch (_) {}
+      if (markDirty) {
+        isDirty = true;
+        updateSyncIndicator();
+        if (fileHandle) {
+          saveToLinkedFile(true);
+        }
+      }
+      updateDueBadge();
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ theme: state.theme }));
+      } catch (_) {}
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById('syncDot');
+      if (dot) dot.classList.toggle('dirty', isDirty && !fileHandle);
+    }
+
+    function isDue(entry) {
+      const today = todayStr();
+      return !entry.revision?.nextReview || entry.revision.nextReview <= today;
+    }
+
+    function updateDueBadge() {
+      const dueCnt = state.entries.filter(isDue).length;
+      const badge = document.getElementById('dueBadge');
+      if (badge) {
+        badge.textContent = String(dueCnt);
+        badge.style.display = dueCnt > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    /* =====================================================================
+       4. UTILITIES (Escaping, Highlighting, Toasts)
+       ===================================================================== */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderHighlightable(text, highlights) {
+      let html = esc(text);
+      if (!highlights || !highlights.length) return html;
+      const sorted = [...new Set(highlights)].filter(h => h.length >= 2).sort((a, b) => b.length - a.length);
+      sorted.forEach(phrase => {
+        const escapedPhrase = esc(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (!escapedPhrase) return;
+        const re = new RegExp(`(${escapedPhrase})`, 'gi');
+        html = html.replace(re, '<mark class="hl-pill">$1</mark>');
+      });
+      return html;
+    }
+
+    function toast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2600);
+    }
+
+    function formatDateHeading(dateStr) {
+      const today = todayStr();
+      const yest = addDays(today, -1);
+      const d = new Date(dateStr + 'T00:00:00');
+      const pretty = isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short' });
+      if (dateStr === today) return `Today · ${pretty}`;
+      if (dateStr === yest) return `Yesterday · ${pretty}`;
+      return pretty;
+    }
+
+    function hasActiveFilter() {
+      const f = state.filters;
+      return Boolean(f.q || f.category || f.gsPaper || f.syllabusTag || f.customTag || f.stage || f.month || f.status);
+    }
+
+    function clearAllFilters() {
+      state.filters = { q: '', category: '', gsPaper: '', syllabusTag: '', customTag: '', stage: '', month: '', status: '', sort: state.filters.sort };
+      state.zenIndex = 0;
+      state.focusedIndex = 0;
+      render();
+    }
+
+    function getFilteredEntries(list = state.entries) {
+      const f = state.filters;
+      const q = f.q.trim().toLowerCase();
+      let res = list.filter(e => {
+        if (f.category && e.category !== f.category) return false;
+        if (f.gsPaper && !e.gsPapers.includes(f.gsPaper)) return false;
+        if (f.syllabusTag && !e.syllabusTags.includes(f.syllabusTag)) return false;
+        if (f.customTag && !e.customTags.map(t => t.toLowerCase()).includes(f.customTag.toLowerCase())) return false;
+        if (f.stage && !e.stages.includes(f.stage)) return false;
+        if (f.month && !e.date.startsWith(f.month)) return false;
+        if (f.status === 'due' && !isDue(e)) return false;
+        if (f.status === 'starred' && !e.starred) return false;
+        if (f.status === 'highlighted' && (!e.highlights || e.highlights.length === 0)) return false;
+        if (f.status === 'has_mcq' && (!e.mcqs || e.mcqs.length === 0)) return false;
+        if (q) {
+          const hay = [
+            e.title, e.source, e.whyItMatters, e.pyqLink,
+            ...e.prelimsPointers, ...e.mainsAngles, ...e.examTraps, ...e.customNotes, ...e.customTags,
+            ...e.syllabusTags.map(id => TOPIC_MAP[id]?.text || ''),
+            ...e.glossary.map(g => g.term + ' ' + g.def)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (f.sort === 'date_asc') {
+        res.sort((a, b) => a.date.localeCompare(b.date));
+      } else if (f.sort === 'due_first') {
+        res.sort((a, b) => (isDue(b) ? 1 : 0) - (isDue(a) ? 1 : 0) || b.date.localeCompare(a.date));
+      } else {
+        res.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+      }
+      return res;
+    }
+
+    function getUniqueMonths() {
+      const set = new Set(state.entries.map(e => (e.date || '').slice(0, 7)).filter(Boolean));
+      return Array.from(set).sort().reverse();
+    }
+
+    /* =====================================================================
+       5. RENDERERS
+       ===================================================================== */
+    function render() {
+      const main = document.getElementById('mainContainer');
+      main.className = 'main' + (state.view === 'feed' || state.view === 'revise' || state.view === 'practice' ? ' narrow' : '');
+
+      // Sync nav tabs
+      document.querySelectorAll('.nav-pills [data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+      document.getElementById('btnToggleCloze').classList.toggle('btn-active', state.clozeBlur);
+      document.getElementById('btnToggleZen').classList.toggle('btn-active', state.zenMode);
+      document.body.classList.toggle('cloze-on', state.clozeBlur);
+
+      if (state.view === 'explore') renderExplore(main);
+      else if (state.view === 'feed') renderFeed(main);
+      else if (state.view === 'revise') renderRevise(main);
+      else if (state.view === 'practice') renderPractice(main);
+
+      updateDueBadge();
+    }
+
+    function renderSearchAndFiltersHTML() {
+      const f = state.filters;
+      const months = getUniqueMonths();
+      return `
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="search-input" id="globalSearch" value="${esc(f.q)}" placeholder="Search headlines, pointers, syllabus tags, glossary... (/)" />
+            <button class="search-clear ${f.q ? 'visible' : ''}" id="clearSearchBtn" title="Clear search">✕</button>
+          </div>
+          <button class="btn ${state.filtersOpen ? 'btn-active' : ''}" id="toggleFilterPanelBtn">Filters${hasActiveFilter() ? ' •' : ''}</button>
+        </div>
+
+        <div class="collapsible-panel ${state.filtersOpen ? 'open' : ''}" id="filterPanel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <span class="filter-label">GS</span>
+              ${['', 'GS1', 'GS2', 'GS3', 'GS4'].map(g => `<button class="chip ${f.gsPaper === g ? 'active' : ''}" data-filter-gs="${g}">${g || 'All'}</button>`).join('')}
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Stage</span>
+              ${['', ...STAGES].map(s => `<button class="chip ${f.stage === s ? 'active' : ''}" data-filter-stage="${s}">${s || 'All'}</button>`).join('')}
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">View</span>
+              <button class="chip ${f.status === '' ? 'active' : ''}" data-filter-status="">All</button>
+              <button class="chip ${f.status === 'due' ? 'active' : ''}" data-filter-status="due">Due</button>
+              <button class="chip ${f.status === 'starred' ? 'active' : ''}" data-filter-status="starred">★ Starred</button>
+              <button class="chip ${f.status === 'highlighted' ? 'active' : ''}" data-filter-status="highlighted">Highlighted Only</button>
+              <button class="chip ${f.status === 'has_mcq' ? 'active' : ''}" data-filter-status="has_mcq">With MCQs</button>
+            </div>
+            <div class="filter-group">
+              <select class="mini-select" id="monthFilterSelect">
+                <option value="">All Months</option>
+                ${months.map(m => `<option value="${m}" ${f.month === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+              <select class="mini-select" id="sortFilterSelect">
+                <option value="date_desc" ${f.sort === 'date_desc' ? 'selected' : ''}>Newest First</option>
+                <option value="date_asc" ${f.sort === 'date_asc' ? 'selected' : ''}>Oldest First</option>
+                <option value="due_first" ${f.sort === 'due_first' ? 'selected' : ''}>Revision Due First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveFilterBarHTML(matchCount) {
+      if (!hasActiveFilter()) return '';
+      const f = state.filters;
+      const pills = [];
+      if (f.q) pills.push(`<span class="pill">Search: "${esc(f.q)}"</span>`);
+      if (f.category && CAT_MAP[f.category]) pills.push(`<span class="pill">${esc(CAT_MAP[f.category].name)}</span>`);
+      if (f.gsPaper) pills.push(`<span class="pill pill-${f.gsPaper.toLowerCase()}">${f.gsPaper}</span>`);
+      if (f.syllabusTag && TOPIC_MAP[f.syllabusTag]) {
+        const t = TOPIC_MAP[f.syllabusTag];
+        const shortT = t.text.length > 68 ? t.text.slice(0, 68) + '…' : t.text;
+        pills.push(`<span class="pill pill-${t.cls}">${t.paper}: ${esc(shortT)}</span>`);
+      }
+      if (f.customTag) pills.push(`<span class="pill">#${esc(f.customTag)}</span>`);
+      if (f.stage) pills.push(`<span class="pill">${esc(f.stage)}</span>`);
+      if (f.month) pills.push(`<span class="pill">${esc(f.month)}</span>`);
+      if (f.status) pills.push(`<span class="pill">${esc(f.status)}</span>`);
+
+      return `
+        <div class="active-filter-bar">
+          <div class="active-filter-tags">
+            <strong>${matchCount} ${matchCount === 1 ? 'story' : 'stories'}</strong>
+            ${pills.join('')}
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${state.view === 'explore' ? `<button class="btn btn-sm" id="jumpToFeedFiltered">Open in Feed →</button>` : ''}
+            <button class="btn btn-sm" id="btnResetFilters">Clear</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ----- VIEW 1: EXPLORE (Decode Civils Inspired) ----- */
+    function renderExplore(container) {
+      const catCounts = {};
+      const topicCounts = {};
+      CATEGORIES.forEach(c => { catCounts[c.id] = 0; });
+      state.entries.forEach(e => {
+        if (catCounts[e.category] !== undefined) catCounts[e.category]++;
+        e.syllabusTags.forEach(tid => { topicCounts[tid] = (topicCounts[tid] || 0) + 1; });
+      });
+
+      const filtered = hasActiveFilter() ? getFilteredEntries() : [];
+
+      const categoriesHTML = CATEGORIES.map(c => `
+        <button class="cat-card ${state.filters.category === c.id ? 'active' : ''}" data-cat="${c.id}" style="--cat-color:${c.color};">
+          <div class="cat-icon-box">${c.icon}</div>
+          <div class="cat-name">${esc(c.name)}</div>
+          <div class="cat-count">${catCounts[c.id]}</div>
+        </button>
+      `).join('');
+
+      const gsHTML = GS_PAPERS.map(paper => {
+        const paperCount = state.entries.filter(e => e.gsPapers.includes(paper.id)).length;
+        const topicsToShow = state.onlyPopulatedPills
+          ? paper.topics.filter(t => (topicCounts[t.id] || 0) > 0)
+          : paper.topics;
+        const isCollapsed = Boolean(state.collapsedGs[paper.id]);
+
+        return `
+          <section class="gs-box ${isCollapsed ? 'collapsed' : ''}" data-gs-box="${paper.id}">
+            <div class="gs-box-head" data-toggle-gs="${paper.id}">
+              <div class="gs-head-left">
+                <span class="gs-badge ${paper.cls}">${paper.id}</span>
+                <span class="gs-paper-title">${esc(paper.title)}</span>
+              </div>
+              <div class="gs-meta">
+                <span>${paperCount} ${paperCount === 1 ? 'story' : 'stories'}</span>
+                <svg class="gs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+            <div class="gs-pills">
+              ${topicsToShow.length
+                ? topicsToShow.map(t => {
+                    const cnt = topicCounts[t.id] || 0;
+                    const active = state.filters.syllabusTag === t.id ? 'active' : '';
+                    return `
+                      <button class="syl-pill ${paper.cls} ${active}" data-syl="${t.id}">
+                        <span>${esc(t.text)}</span>
+                        ${cnt > 0 ? `<span class="syl-pill-cnt">${cnt}</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')
+                : `<span style="font-size:12.5px;color:var(--text-muted);">No stories tagged under ${paper.id} yet.</span>`
+              }
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${renderSearchAndFiltersHTML()}
+
+        ${hasActiveFilter() ? `
+          ${renderActiveFilterBarHTML(filtered.length)}
+          <div id="exploreFilteredResults" style="margin-bottom:24px;">
+            ${filtered.length
+              ? filtered.map((e, i) => renderCaCardHTML(e, i)).join('')
+              : `<div class="empty-state"><h3>No matching stories yet</h3><p>Add a new CA entry with these tags or clear the current filter.</p><button class="btn btn-primary" id="emptyAddBtn">+ Add CA Story</button></div>`
+            }
+          </div>
+        ` : ''}
+
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-bar"></span>Categories</div>
+          <span style="font-size:12.5px;color:var(--text-muted);">${state.entries.length} total stories</span>
+        </div>
+        <div class="cat-grid">${categoriesHTML}</div>
+
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-bar"></span>UPSC Mains Syllabus Tags</div>
+          <button class="chip ${state.onlyPopulatedPills ? 'active' : ''}" id="togglePopulatedPills">Tagged Only</button>
+        </div>
+        <div class="gs-stack">${gsHTML}</div>
+      `;
+
+      bindCommonEvents(container);
+    }
+
+    /* ----- VIEW 2: DAILY FEED / VAULT ----- */
+    function renderFeed(container) {
+      const entries = getFilteredEntries();
+      if (state.zenIndex >= entries.length) state.zenIndex = Math.max(0, entries.length - 1);
+
+      let bodyHTML = '';
+      if (!entries.length) {
+        bodyHTML = `
+          <div class="empty-state">
+            <h3>Your CA Vault is empty for this view</h3>
+            <p>Log today's current affairs in under a minute or import an existing JSON database.</p>
+            <button class="btn btn-primary" id="emptyAddBtn">+ Add Today's CA</button>
+          </div>
+        `;
+      } else if (state.zenMode) {
+        const current = entries[state.zenIndex];
+        bodyHTML = `
+          <div class="zen-nav">
+            <span>Zen Mode · Story <strong>${state.zenIndex + 1}</strong> of ${entries.length}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="zenPrev" ${state.zenIndex === 0 ? 'disabled' : ''}>← Prev (k)</button>
+              <button class="btn btn-sm" id="zenNext" ${state.zenIndex >= entries.length - 1 ? 'disabled' : ''}>Next (j) →</button>
+            </div>
+          </div>
+          ${renderCaCardHTML(current, state.zenIndex, true)}
+        `;
+      } else {
+        // Group by Date
+        const groups = [];
+        const map = {};
+        entries.forEach((e, idx) => {
+          if (!map[e.date]) {
+            map[e.date] = { date: e.date, items: [] };
+            groups.push(map[e.date]);
+          }
+          map[e.date].items.push({ entry: e, idx });
+        });
+        bodyHTML = groups.map(g => `
+          <div class="date-group-head">
+            <span>${esc(formatDateHeading(g.date))}</span>
+            <span class="date-line"></span>
+            <span>${g.items.length}</span>
+          </div>
+          ${g.items.map(({ entry, idx }) => renderCaCardHTML(entry, idx)).join('')}
+        `).join('');
+      }
+
+      container.innerHTML = `
+        ${renderSearchAndFiltersHTML()}
+        ${renderActiveFilterBarHTML(entries.length)}
+        ${bodyHTML}
+      `;
+      bindCommonEvents(container);
+    }
+
+    /* ----- VIEW 3: REVISE (Spaced Repetition Desk) ----- */
+    function renderRevise(container) {
+      const today = todayStr();
+      const dueList = state.entries.filter(isDue).sort((a, b) => (a.revision.nextReview || '').localeCompare(b.revision.nextReview || ''));
+      const reviewedToday = state.entries.filter(e => e.revision?.lastReviewed === today).length;
+      const solidCount = state.entries.filter(e => e.revision?.status === 'solid').length;
+      const totalMcqs = state.entries.reduce((acc, e) => acc + e.mcqs.length, 0);
+
+      // Coverage by GS Paper
+      const covHTML = GS_PAPERS.map(p => {
+        const cnt = state.entries.filter(e => e.gsPapers.includes(p.id)).length;
+        const pct = state.entries.length ? Math.round((cnt / state.entries.length) * 100) : 0;
+        return `
+          <div class="cov-row">
+            <span class="gs-badge ${p.cls}" style="width:42px;text-align:center;">${p.id}</span>
+            <div class="cov-track"><div class="cov-fill" style="width:${pct}%;background:var(--${p.cls});"></div></div>
+            <span style="width:60px;text-align:right;color:var(--text-secondary);">${cnt} (${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="rev-stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Due Today</div>
+            <div class="stat-val" style="color:var(--warn);">${dueList.length}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Revised Today</div>
+            <div class="stat-val" style="color:var(--success);">${reviewedToday}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Solid Mastery</div>
+            <div class="stat-val" style="color:var(--accent-text);">${solidCount}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Practice MCQs</div>
+            <div class="stat-val">${totalMcqs}</div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-bar"></span>Revision Queue</div>
+          <div style="display:flex;gap:6px;">
+            <button class="chip ${state.clozeBlur ? 'active' : ''}" id="revClozeBtn">Cloze Blur (B)</button>
+            <button class="chip" id="toggleCovBtn">Coverage Strip</button>
+          </div>
+        </div>
+
+        <div class="collapsible-panel" id="covPanel">
+          ${covHTML}
+        </div>
+
+        ${dueList.length
+          ? dueList.map((e, i) => renderCaCardHTML(e, i, true, true)).join('')
+          : `<div class="empty-state">
+              <h3>All caught up for today!</h3>
+              <p>Zero stories due for spaced repetition right now. Switch to Practice for MCQ drills or add today's news.</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="revGoPractice">Go to Practice MCQs</button>
+                <button class="btn" id="revResetQueue">Review All Stories</button>
+              </div>
+            </div>`
+        }
+      `;
+
+      bindCommonEvents(container);
+
+      const revCloze = container.querySelector('#revClozeBtn');
+      if (revCloze) revCloze.addEventListener('click', () => { state.clozeBlur = !state.clozeBlur; render(); });
+
+      const toggleCov = container.querySelector('#toggleCovBtn');
+      const covPanel = container.querySelector('#covPanel');
+      if (toggleCov && covPanel) {
+        toggleCov.addEventListener('click', () => {
+          covPanel.classList.toggle('open');
+          toggleCov.classList.toggle('active');
+        });
+      }
+
+      const goPrac = container.querySelector('#revGoPractice');
+      if (goPrac) goPrac.addEventListener('click', () => { state.view = 'practice'; buildPracticeQueue(); render(); });
+
+      const resetQ = container.querySelector('#revResetQueue');
+      if (resetQ) resetQ.addEventListener('click', () => {
+        state.view = 'feed';
+        state.filters.status = '';
+        render();
+      });
+    }
+
+    /* ----- VIEW 4: PRACTICE (Active Recall UPSC MCQs) ----- */
+    function buildPracticeQueue() {
+      const filteredStories = getFilteredEntries();
+      let items = [];
+      filteredStories.forEach(entry => {
+        entry.mcqs.forEach(mcq => {
+          if (state.practice.mode === 'mistakes' && mcq.lastResult !== 'wrong' && (mcq.wrongCount || 0) === 0) return;
+          items.push({ entry, mcq });
+        });
+      });
+      if (state.practice.mode === 'random') {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+      }
+      state.practice.queue = items;
+      if (state.practice.index >= items.length) state.practice.index = 0;
+    }
+
+    function renderPractice(container) {
+      buildPracticeQueue();
+      const p = state.practice;
+      const accuracy = p.sessionTotal ? Math.round((p.sessionCorrect / p.sessionTotal) * 100) : 0;
+
+      let contentHTML = '';
+      if (!p.queue.length) {
+        contentHTML = `
+          <div class="empty-state">
+            <h3>No MCQs in this queue</h3>
+            <p>${p.mode === 'mistakes' ? 'No wrong answers recorded yet — great job!' : 'Add 1–5 UPSC-style practice MCQs inside any CA story to drill them here.'}</p>
+            <button class="btn btn-primary" id="emptyAddBtn">+ Add CA with MCQs</button>
+          </div>
+        `;
+      } else {
+        const cur = p.queue[p.index];
+        const ans = p.answered[cur.mcq.id];
+        const isRev = Boolean(ans || p.revealed[cur.mcq.id]);
+        const keys = ['A', 'B', 'C', 'D'];
+        const cat = CAT_MAP[cur.entry.category];
+
+        contentHTML = `
+          <div class="zen-nav">
+            <span>Question <strong>${p.index + 1}</strong> / ${p.queue.length} · Score: <strong>${p.sessionCorrect}/${p.sessionTotal}</strong>${p.sessionTotal ? ` (${accuracy}%)` : ''}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="pracPrev" ${p.index === 0 ? 'disabled' : ''}>← Prev</button>
+              <button class="btn btn-sm" id="pracNext" ${p.index >= p.queue.length - 1 ? 'disabled' : ''}>Next →</button>
+            </div>
+          </div>
+
+          <div class="mcq-card" style="border-left-color:${cat ? cat.color : 'var(--accent)'};">
+            <div class="ca-meta-row">
+              <span class="pill">${esc(cur.entry.date)}</span>
+              ${cat ? `<span class="pill" style="color:${cat.color};">${esc(cat.name)}</span>` : ''}
+              ${cur.entry.gsPapers.map(g => `<span class="pill pill-${g.toLowerCase()}">${g}</span>`).join('')}
+              ${cur.entry.pyqLink ? `<span class="pill pill-pyq">PYQ: ${esc(cur.entry.pyqLink)}</span>` : ''}
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:4px;">Story: ${esc(cur.entry.title)}</div>
+            <div class="mcq-stem">${esc(cur.mcq.question)}</div>
+
+            <div class="mcq-opts">
+              ${cur.mcq.options.map((opt, idx) => {
+                let cls = '';
+                if (isRev) {
+                  if (idx === cur.mcq.correct) cls = 'correct';
+                  else if (ans && ans.chosen === idx) cls = 'wrong';
+                }
+                return `
+                  <button class="mcq-opt ${cls}" data-opt="${idx}" ${ans ? 'disabled' : ''}>
+                    <span class="mcq-opt-key">${keys[idx]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px;flex-wrap:wrap;">
+              ${!isRev ? `<button class="btn btn-sm" id="btnRevealMcq">Reveal Answer (R)</button>` : `<span style="font-size:12.5px;color:var(--text-muted);">${ans ? (ans.correct ? '✓ Correct — solid recall!' : '✗ Missed — queued again in 5 cards for re-ask') : 'Answer revealed'}</span>`}
+              <button class="btn btn-sm btn-ghost" data-open-story="${cur.entry.id}">Inspect Full Story →</button>
+            </div>
+
+            ${isRev ? `
+              <div class="mcq-explain">
+                <div class="note-block-label" style="color:var(--success);">Exam Info &amp; Option Breakdown</div>
+                <div>${esc(cur.mcq.explanation || 'No explanation added yet. Click Edit on the story to add option-level notes.')}</div>
+                ${cur.entry.prelimsPointers.length ? `
+                  <div style="margin-top:10px;">
+                    <div class="note-block-label">Linked Prelims Pointers</div>
+                    <ul class="bracket-list">${cur.entry.prelimsPointers.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-bar"></span>Practice MCQs</div>
+          <div class="filter-group">
+            <button class="chip ${p.mode === 'all' ? 'active' : ''}" data-pmode="all">All</button>
+            <button class="chip ${p.mode === 'random' ? 'active' : ''}" data-pmode="random">Random</button>
+            <button class="chip ${p.mode === 'mistakes' ? 'active' : ''}" data-pmode="mistakes">Mistakes Only</button>
+          </div>
+        </div>
+        ${contentHTML}
+      `;
+
+      container.querySelectorAll('[data-pmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.practice.mode = btn.dataset.pmode;
+          state.practice.index = 0;
+          render();
+        });
+      });
+
+      const prevBtn = container.querySelector('#pracPrev');
+      const nextBtn = container.querySelector('#pracNext');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (p.index > 0) { p.index--; render(); } });
+      if (nextBtn) nextBtn.addEventListener('click', () => { if (p.index < p.queue.length - 1) { p.index++; render(); } });
+
+      container.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => answerPracticeOption(Number(btn.dataset.opt)));
+      });
+
+      const revBtn = container.querySelector('#btnRevealMcq');
+      if (revBtn) {
+        revBtn.addEventListener('click', () => {
+          const cur = p.queue[p.index];
+          if (cur) { p.revealed[cur.mcq.id] = true; render(); }
+        });
+      }
+
+      const openStory = container.querySelector('[data-open-story]');
+      if (openStory) {
+        openStory.addEventListener('click', () => {
+          const entry = state.entries.find(e => e.id === openStory.dataset.openStory);
+          if (entry) {
+            state.filters.q = entry.title.slice(0, 32);
+            state.view = 'feed';
+            render();
+          }
+        });
+      }
+
+      const emptyAdd = container.querySelector('#emptyAddBtn');
+      if (emptyAdd) emptyAdd.addEventListener('click', () => openCaModal());
+    }
+
+    function answerPracticeOption(chosenIdx) {
+      const p = state.practice;
+      const cur = p.queue[p.index];
+      if (!cur || p.answered[cur.mcq.id]) return;
+      const isCorrect = chosenIdx === cur.mcq.correct;
+      p.answered[cur.mcq.id] = { chosen: chosenIdx, correct: isCorrect };
+      p.sessionTotal++;
+      if (isCorrect) {
+        p.sessionCorrect++;
+        cur.mcq.lastResult = 'correct';
+      } else {
+        cur.mcq.lastResult = 'wrong';
+        cur.mcq.wrongCount = (cur.mcq.wrongCount || 0) + 1;
+        // Re-Ask-in-5 mechanic: push a copy 5 slots ahead if queue allows
+        const reaskAt = Math.min(p.queue.length, p.index + 5);
+        p.queue.splice(reaskAt, 0, { ...cur, mcq: { ...cur.mcq, id: cur.mcq.id + '_reask_' + Date.now() } });
+      }
+      persistEntries(true);
+      render();
+    }
+
+    /* ----- SHARED CA CARD HTML ----- */
+    function renderCaCardHTML(entry, idx, forceUnfold = false, showSrs = false) {
+      const cat = CAT_MAP[entry.category] || CATEGORIES[0];
+      const isFolded = !forceUnfold && Boolean(state.foldedCards[entry.id]);
+      const due = isDue(entry);
+      const isFocused = state.focusedIndex === idx && !state.zenMode && state.view === 'feed';
+
+      return `
+        <article class="ca-card ${isFolded ? 'folded' : ''} ${isFocused ? 'focused' : ''}" data-card-id="${entry.id}" style="--card-stripe:${cat.color};">
+          <div class="ca-top">
+            <div style="min-width:0;flex:1;">
+              <div class="ca-meta-row">
+                <span class="pill" style="color:${cat.color};border-color:color-mix(in srgb, ${cat.color} 35%, transparent);">${esc(cat.name)}</span>
+                ${entry.gsPapers.map(g => `<span class="pill pill-${g.toLowerCase()}">${g}</span>`).join('')}
+                ${entry.stages.map(s => `<span class="pill">${esc(s)}</span>`).join('')}
+                ${entry.source ? `<span class="pill">${esc(entry.source)}</span>` : ''}
+                ${entry.pyqLink ? `<span class="pill pill-pyq">PYQ: ${esc(entry.pyqLink)}</span>` : ''}
+                ${due ? `<span class="pill pill-due">Due</span>` : (entry.revision.status === 'solid' ? `<span class="pill pill-solid">Solid</span>` : '')}
+              </div>
+              <h3 class="ca-title" data-toggle-fold="${entry.id}">${esc(entry.title)}</h3>
+            </div>
+            <div class="ca-actions">
+              <button class="icon-btn ${entry.starred ? 'starred' : ''}" data-star="${entry.id}" title="Bookmark">★</button>
+              <button class="icon-btn" data-edit="${entry.id}" title="Edit Story">✎</button>
+              <button class="icon-btn" data-delete="${entry.id}" title="Delete Story">🗑</button>
+              <button class="icon-btn" data-toggle-fold="${entry.id}" title="Fold / Expand">${isFolded ? '▾' : '▴'}</button>
+            </div>
+          </div>
+
+          ${entry.whyItMatters ? `<p class="ca-why highlightable" data-hl-entry="${entry.id}">${renderHighlightable(entry.whyItMatters, entry.highlights)}</p>` : ''}
+
+          <div class="ca-body">
+            ${entry.prelimsPointers.length ? `
+              <div class="highlightable" data-hl-entry="${entry.id}">
+                <div class="note-block-label">★ Prelims Pointers</div>
+                <ul class="bracket-list">
+                  ${entry.prelimsPointers.map(pt => `<li>${renderHighlightable(pt, entry.highlights)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${entry.mainsAngles.length ? `
+              <div class="highlightable" data-hl-entry="${entry.id}">
+                <div class="note-block-label">★ Mains Angles</div>
+                <ul class="bracket-list">
+                  ${entry.mainsAngles.map(m => `<li>${renderHighlightable(m, entry.highlights)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${entry.examTraps.length ? `
+              <div class="trap-box highlightable" data-hl-entry="${entry.id}">
+                <div class="note-block-label">Exam Traps &amp; Boundaries</div>
+                <ul>
+                  ${entry.examTraps.map(tr => `<li>${renderHighlightable(tr, entry.highlights)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${entry.glossary.length ? `
+              <div>
+                <div class="note-block-label">Hard Words Explained</div>
+                <div class="glossary-wrap">
+                  ${entry.glossary.map(g => `<div class="gloss-chip"><strong>${esc(g.term)}:</strong> ${esc(g.def)}</div>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="custom-notes-bar">
+              <div class="note-block-label" style="justify-content:space-between;">
+                <span>My Quick Notes</span>
+                <button class="btn btn-sm btn-ghost" data-show-note-input="${entry.id}" title="Add custom bullet">+</button>
+              </div>
+              ${entry.customNotes.length ? `
+                <ul class="bracket-list highlightable" data-hl-entry="${entry.id}">
+                  ${entry.customNotes.map((n, ni) => `
+                    <li style="display:flex;justify-content:space-between;gap:8px;">
+                      <span>${renderHighlightable(n, entry.highlights)}</span>
+                      <button class="icon-btn" style="width:20px;height:20px;font-size:11px;" data-del-note="${entry.id}" data-note-idx="${ni}" title="Remove note">×</button>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : ''}
+              <div class="inline-add-row" id="noteRow_${entry.id}" style="display:none;">
+                <input type="text" placeholder="Add a quick revision note and press Enter..." data-note-input="${entry.id}" />
+                <button class="btn btn-sm btn-primary" data-save-note="${entry.id}">Add</button>
+              </div>
+            </div>
+
+            ${(entry.syllabusTags.length || entry.customTags.length) ? `
+              <div class="ca-tags-foot">
+                ${entry.syllabusTags.map(tid => {
+                  const t = TOPIC_MAP[tid];
+                  if (!t) return '';
+                  const shortT = t.text.length > 72 ? t.text.slice(0, 72) + '…' : t.text;
+                  return `<span class="syl-pill ${t.cls} mini-syl" data-syl="${tid}" title="${esc(t.text)}">${t.paper}: ${esc(shortT)}</span>`;
+                }).join('')}
+                ${entry.customTags.map(tag => `<span class="custom-tag-pill" data-ctag="${esc(tag)}">#${esc(tag)}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            ${showSrs ? `
+              <div class="srs-bar">
+                <button class="srs-btn srs-again" data-srs="${entry.id}" data-days="1" data-status="learning"><strong>Again</strong><span>1 day</span></button>
+                <button class="srs-btn srs-hard" data-srs="${entry.id}" data-days="3" data-status="learning"><strong>Hard</strong><span>3 days</span></button>
+                <button class="srs-btn srs-good" data-srs="${entry.id}" data-days="7" data-status="solid"><strong>Good</strong><span>7 days</span></button>
+                <button class="srs-btn srs-easy" data-srs="${entry.id}" data-days="15" data-status="solid"><strong>Easy</strong><span>15 days</span></button>
+              </div>
+            ` : `
+              <div class="ca-footer-bar">
+                <span style="font-size:12px;color:var(--text-muted);">
+                  Revised ${entry.revision.count}× · Next: ${esc(entry.revision.nextReview || todayStr())}
+                  ${entry.highlights.length ? ` · <button class="btn btn-sm btn-ghost" style="padding:1px 6px;" data-clear-hl="${entry.id}">Clear ${entry.highlights.length} highlight(s)</button>` : ''}
+                </span>
+                <div style="display:flex;gap:6px;">
+                  ${entry.mcqs.length ? `<button class="btn btn-sm" data-drill-story="${entry.id}">Practice ${entry.mcqs.length} MCQ${entry.mcqs.length > 1 ? 's' : ''}</button>` : ''}
+                  <button class="btn btn-sm" data-quick-rev="${entry.id}">✓ Mark Revised (+7d)</button>
+                </div>
+              </div>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCommonEvents(container) {
+      // Search & Filter Panel
+      const searchEl = container.querySelector('#globalSearch');
+      if (searchEl) {
+        searchEl.addEventListener('input', e => {
+          state.filters.q = e.target.value;
+          state.zenIndex = 0;
+          render();
+          const newEl = document.getElementById('globalSearch');
+          if (newEl) { newEl.focus(); newEl.setSelectionRange(newEl.value.length, newEl.value.length); }
+        });
+      }
+      const clearSearch = container.querySelector('#clearSearchBtn');
+      if (clearSearch) clearSearch.addEventListener('click', () => { state.filters.q = ''; render(); });
+
+      const filterToggle = container.querySelector('#toggleFilterPanelBtn');
+      if (filterToggle) filterToggle.addEventListener('click', () => { state.filtersOpen = !state.filtersOpen; render(); });
+
+      container.querySelectorAll('[data-filter-gs]').forEach(b => b.addEventListener('click', () => {
+        state.filters.gsPaper = b.dataset.filterGs; state.zenIndex = 0; render();
+      }));
+      container.querySelectorAll('[data-filter-stage]').forEach(b => b.addEventListener('click', () => {
+        state.filters.stage = b.dataset.filterStage; state.zenIndex = 0; render();
+      }));
+      container.querySelectorAll('[data-filter-status]').forEach(b => b.addEventListener('click', () => {
+        state.filters.status = b.dataset.filterStatus; state.zenIndex = 0; render();
+      }));
+
+      const mSel = container.querySelector('#monthFilterSelect');
+      if (mSel) mSel.addEventListener('change', e => { state.filters.month = e.target.value; state.zenIndex = 0; render(); });
+      const sSel = container.querySelector('#sortFilterSelect');
+      if (sSel) sSel.addEventListener('change', e => { state.filters.sort = e.target.value; render(); });
+
+      const resetF = container.querySelector('#btnResetFilters');
+      if (resetF) resetF.addEventListener('click', clearAllFilters);
+
+      const jumpFeed = container.querySelector('#jumpToFeedFiltered');
+      if (jumpFeed) jumpFeed.addEventListener('click', () => { state.view = 'feed'; render(); });
+
+      // Explore Categories & GS Syllabus Pills
+      container.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.category = state.filters.category === btn.dataset.cat ? '' : btn.dataset.cat;
+          state.zenIndex = 0;
+          render();
+          if (state.filters.category) window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-gs]').forEach(hd => {
+        hd.addEventListener('click', () => {
+          const gid = hd.dataset.toggleGs;
+          state.collapsedGs[gid] = !state.collapsedGs[gid];
+          render();
+        });
+      });
+
+      const popBtn = container.querySelector('#togglePopulatedPills');
+      if (popBtn) popBtn.addEventListener('click', () => { state.onlyPopulatedPills = !state.onlyPopulatedPills; render(); });
+
+      container.querySelectorAll('[data-syl]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const sid = btn.dataset.syl;
+          state.filters.syllabusTag = state.filters.syllabusTag === sid ? '' : sid;
+          state.zenIndex = 0;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('[data-ctag]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ct = btn.dataset.ctag;
+          state.filters.customTag = state.filters.customTag === ct ? '' : ct;
+          render();
+        });
+      });
+
+      // Card actions
+      container.querySelectorAll('[data-toggle-fold]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.toggleFold;
+          state.foldedCards[id] = !state.foldedCards[id];
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-star]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const e = state.entries.find(x => x.id === btn.dataset.star);
+          if (e) { e.starred = !e.starred; persistEntries(true); render(); }
+        });
+      });
+
+      container.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openCaModal(btn.dataset.edit));
+      });
+
+      container.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delete;
+          const idx = state.entries.findIndex(x => x.id === id);
+          if (idx !== -1) {
+            const removed = state.entries.splice(idx, 1)[0];
+            persistEntries(true);
+            render();
+            toast(`Deleted "${removed.title.slice(0, 36)}..."`);
+          }
+        });
+      });
+
+      // Custom inline notes (+)
+      container.querySelectorAll('[data-show-note-input]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = container.querySelector('#noteRow_' + btn.dataset.showNoteInput);
+          if (row) {
+            const isHidden = row.style.display === 'none';
+            row.style.display = isHidden ? 'flex' : 'none';
+            if (isHidden) row.querySelector('input')?.focus();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-save-note]').forEach(btn => {
+        btn.addEventListener('click', () => saveInlineNote(btn.dataset.saveNote, container));
+      });
+      container.querySelectorAll('[data-note-input]').forEach(inp => {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); saveInlineNote(inp.dataset.noteInput, container); }
+        });
+      });
+
+      container.querySelectorAll('[data-del-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = state.entries.find(x => x.id === btn.dataset.delNote);
+          if (entry) {
+            entry.customNotes.splice(Number(btn.dataset.noteIdx), 1);
+            persistEntries(true);
+            render();
+          }
+        });
+      });
+
+      // Clear highlights
+      container.querySelectorAll('[data-clear-hl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = state.entries.find(x => x.id === btn.dataset.clearHl);
+          if (entry) { entry.highlights = []; persistEntries(true); render(); toast('Highlights cleared'); }
+        });
+      });
+
+      // Cloze reveal on click
+      container.querySelectorAll('mark.hl-pill').forEach(m => {
+        m.addEventListener('click', () => {
+          if (state.clozeBlur) m.classList.toggle('revealed');
+        });
+      });
+
+      // Quick Revised & SRS Rating
+      container.querySelectorAll('[data-quick-rev]').forEach(btn => {
+        btn.addEventListener('click', () => applySrs(btn.dataset.quickRev, 7, 'solid'));
+      });
+      container.querySelectorAll('[data-srs]').forEach(btn => {
+        btn.addEventListener('click', () => applySrs(btn.dataset.srs, Number(btn.dataset.days), btn.dataset.status));
+      });
+
+      // Practice this story's MCQs
+      container.querySelectorAll('[data-drill-story]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = state.entries.find(x => x.id === btn.dataset.drillStory);
+          if (entry) {
+            state.filters.q = entry.title.slice(0, 28);
+            state.view = 'practice';
+            state.practice.mode = 'all';
+            state.practice.index = 0;
+            render();
+          }
+        });
+      });
+
+      // Zen Prev/Next
+      const zp = container.querySelector('#zenPrev');
+      const zn = container.querySelector('#zenNext');
+      if (zp) zp.addEventListener('click', () => { if (state.zenIndex > 0) { state.zenIndex--; render(); } });
+      if (zn) zn.addEventListener('click', () => { state.zenIndex++; render(); });
+
+      const emptyAdd = container.querySelector('#emptyAddBtn');
+      if (emptyAdd) emptyAdd.addEventListener('click', () => openCaModal());
+    }
+
+    function saveInlineNote(entryId, container) {
+      const inp = container.querySelector(`[data-note-input="${entryId}"]`);
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      const entry = state.entries.find(x => x.id === entryId);
+      if (entry) {
+        entry.customNotes.push(val);
+        entry.updatedAt = new Date().toISOString();
+        persistEntries(true);
+        render();
+        toast('Note added');
+      }
+    }
+
+    function applySrs(entryId, days, status) {
+      const entry = state.entries.find(x => x.id === entryId);
+      if (!entry) return;
+      const today = todayStr();
+      entry.revision = {
+        count: (entry.revision?.count || 0) + 1,
+        intervalDays: days,
+        nextReview: addDays(today, days),
+        lastReviewed: today,
+        status
+      };
+      entry.updatedAt = new Date().toISOString();
+      persistEntries(true);
+      render();
+      toast(`Scheduled next revision in ${days} day${days > 1 ? 's' : ''}`);
+    }
+
+    /* =====================================================================
+       6. ADD / EDIT CA MODAL
+       ===================================================================== */
+    function openCaModal(editId = null) {
+      const backdrop = document.getElementById('caModalBackdrop');
+      const titleEl = document.getElementById('caModalTitle');
+      const existing = editId ? state.entries.find(e => e.id === editId) : null;
+
+      state.modal.addMode = 'form';
+      syncModalMode();
+
+      document.getElementById('editEntryId').value = existing ? existing.id : '';
+      titleEl.textContent = existing ? 'Edit Current Affairs' : 'Add Current Affairs';
+      document.getElementById('fTitle').value = existing ? existing.title : '';
+      document.getElementById('fDate').value = existing ? existing.date : todayStr();
+      document.getElementById('fSource').value = existing ? existing.source : 'Mudit Jain CAShorts';
+      document.getElementById('fCustomTags').value = existing ? existing.customTags.join(', ') : '';
+      document.getElementById('fPyqLink').value = existing ? existing.pyqLink : '';
+      document.getElementById('fWhy').value = existing ? existing.whyItMatters : '';
+      document.getElementById('fPrelims').value = existing ? existing.prelimsPointers.join('\n') : '';
+      document.getElementById('fMains').value = existing ? existing.mainsAngles.join('\n') : '';
+      document.getElementById('fTraps').value = existing ? existing.examTraps.join('\n') : '';
+      document.getElementById('fGlossary').value = existing ? existing.glossary.map(g => `${g.term}: ${g.def}`).join('\n') : '';
+      document.getElementById('sylPickerSearch').value = '';
+
+      state.modal.selectedCat = existing ? existing.category : (state.filters.category || 'national');
+      state.modal.selectedStages = existing ? [...existing.stages] : ['Prelims', 'Mains'];
+      state.modal.selectedSyl = existing ? [...existing.syllabusTags] : (state.filters.syllabusTag ? [state.filters.syllabusTag] : []);
+      state.modal.mcqsDraft = existing ? existing.mcqs.map(q => ({ ...q, options: [...q.options] })) : [];
+
+      renderModalPickers();
+      renderMcqEditor();
+      backdrop.classList.add('open');
+      setTimeout(() => document.getElementById('fTitle').focus(), 40);
+    }
+
+    function closeCaModal() {
+      document.getElementById('caModalBackdrop').classList.remove('open');
+    }
+
+    function syncModalMode() {
+      const isForm = state.modal.addMode === 'form';
+      document.getElementById('caFormBody').style.display = isForm ? 'flex' : 'none';
+      document.getElementById('caJsonBody').style.display = isForm ? 'none' : 'flex';
+      document.getElementById('modeFormBtn').classList.toggle('active', isForm);
+      document.getElementById('modeJsonBtn').classList.toggle('active', !isForm);
+      document.getElementById('btnSaveCa').textContent = isForm ? 'Save Entry' : 'Import Pasted JSON';
+    }
+
+    function renderModalPickers() {
+      // Categories
+      const catWrap = document.getElementById('fCatPicker');
+      catWrap.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="chip ${state.modal.selectedCat === c.id ? 'active' : ''}" data-mcat="${c.id}" style="${state.modal.selectedCat === c.id ? `border-color:${c.color};color:${c.color};` : ''}">${esc(c.name)}</button>
+      `).join('');
+      catWrap.querySelectorAll('[data-mcat]').forEach(b => b.addEventListener('click', () => {
+        state.modal.selectedCat = b.dataset.mcat;
+        renderModalPickers();
+      }));
+
+      // Stages
+      const stWrap = document.getElementById('fStagePicker');
+      stWrap.innerHTML = STAGES.map(s => `
+        <button type="button" class="chip ${state.modal.selectedStages.includes(s) ? 'active' : ''}" data-mstage="${s}">${esc(s)}</button>
+      `).join('');
+      stWrap.querySelectorAll('[data-mstage]').forEach(b => b.addEventListener('click', () => {
+        const s = b.dataset.mstage;
+        const i = state.modal.selectedStages.indexOf(s);
+        if (i === -1) state.modal.selectedStages.push(s);
+        else state.modal.selectedStages.splice(i, 1);
+        renderModalPickers();
+      }));
+
+      renderSylPickerList();
+    }
+
+    function renderSylPickerList() {
+      const q = document.getElementById('sylPickerSearch').value.trim().toLowerCase();
+      const listEl = document.getElementById('sylPickerList');
+      let topics = [];
+      if (q) {
+        GS_PAPERS.forEach(p => p.topics.forEach(t => {
+          if (t.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)) {
+            topics.push({ ...t, paper: p.id, cls: p.cls });
+          }
+        }));
+      } else {
+        const p = GS_PAPERS.find(x => x.id === state.modal.activeGsTab) || GS_PAPERS[0];
+        topics = p.topics.map(t => ({ ...t, paper: p.id, cls: p.cls }));
+      }
+
+      listEl.innerHTML = topics.map(t => {
+        const sel = state.modal.selectedSyl.includes(t.id);
+        return `<button type="button" class="syl-pick-chip ${t.cls} ${sel ? 'selected' : ''}" data-pick-syl="${t.id}">${q ? `<strong>${t.paper}:</strong> ` : ''}${esc(t.text)}</button>`;
+      }).join('') || `<span style="font-size:12px;color:var(--text-muted);padding:6px;">No matching syllabus topic.</span>`;
+
+      listEl.querySelectorAll('[data-pick-syl]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.pickSyl;
+        const i = state.modal.selectedSyl.indexOf(id);
+        if (i === -1) state.modal.selectedSyl.push(id);
+        else state.modal.selectedSyl.splice(i, 1);
+        renderSylPickerList();
+      }));
+
+      // Selected preview chips
+      document.getElementById('selectedSylCount').textContent = `${state.modal.selectedSyl.length} selected`;
+      const prevEl = document.getElementById('selectedSylPreview');
+      prevEl.innerHTML = state.modal.selectedSyl.map(id => {
+        const t = TOPIC_MAP[id];
+        if (!t) return '';
+        const shortT = t.text.length > 52 ? t.text.slice(0, 52) + '…' : t.text;
+        return `<span class="syl-pill ${t.cls}" style="padding:3px 9px;font-size:11px;" data-rm-syl="${id}">${t.paper}: ${esc(shortT)} ×</span>`;
+      }).join('');
+      prevEl.querySelectorAll('[data-rm-syl]').forEach(el => el.addEventListener('click', () => {
+        state.modal.selectedSyl = state.modal.selectedSyl.filter(x => x !== el.dataset.rmSyl);
+        renderSylPickerList();
+      }));
+    }
+
+    function renderMcqEditor() {
+      const wrap = document.getElementById('mcqEditorList');
+      if (!state.modal.mcqsDraft.length) {
+        wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">No MCQs attached yet. Click "+ Add MCQ" to add UPSC-style practice questions.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.modal.mcqsDraft.map((q, i) => `
+        <div class="mcq-edit-item" data-mcq-idx="${i}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:12.5px;">MCQ #${i + 1}</strong>
+            <button type="button" class="btn btn-sm btn-danger" data-rm-mcq="${i}">Remove</button>
+          </div>
+          <textarea class="textarea" rows="2" placeholder="Question stem (supports multi-statement lines)" data-mq="question" data-mi="${i}">${esc(q.question)}</textarea>
+          <div class="form-row">
+            ${[0, 1, 2, 3].map(oi => `
+              <input class="input" placeholder="Option ${['A', 'B', 'C', 'D'][oi]}" value="${esc(q.options[oi] || '')}" data-mopt="${oi}" data-mi="${i}" />
+            `).join('')}
+          </div>
+          <div class="form-row">
+            <select class="select" data-mq="correct" data-mi="${i}">
+              ${[0, 1, 2, 3].map(oi => `<option value="${oi}" ${q.correct === oi ? 'selected' : ''}>Correct: Option ${['A', 'B', 'C', 'D'][oi]}</option>`).join('')}
+            </select>
+            <input class="input" placeholder="Option-relevant explanation..." value="${esc(q.explanation || '')}" data-mq="explanation" data-mi="${i}" />
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('[data-rm-mcq]').forEach(b => b.addEventListener('click', () => {
+        state.modal.mcqsDraft.splice(Number(b.dataset.rmMcq), 1);
+        renderMcqEditor();
+      }));
+      wrap.querySelectorAll('[data-mq]').forEach(el => el.addEventListener('input', () => {
+        const i = Number(el.dataset.mi);
+        const key = el.dataset.mq;
+        state.modal.mcqsDraft[i][key] = key === 'correct' ? Number(el.value) : el.value;
+      }));
+      wrap.querySelectorAll('[data-mopt]').forEach(el => el.addEventListener('input', () => {
+        const i = Number(el.dataset.mi);
+        state.modal.mcqsDraft[i].options[Number(el.dataset.mopt)] = el.value;
+      }));
+    }
+
+    function saveCaModal() {
+      if (state.modal.addMode === 'json') {
+        const raw = document.getElementById('quickJsonInput').value.trim();
+        if (!raw) { toast('Paste valid JSON first'); return; }
+        try {
+          const parsed = JSON.parse(raw);
+          const { entries, format } = parseAnyCaJson(parsed);
+          if (!entries.length) { toast('No valid stories with a "title" field found'); return; }
+          const { added, updated } = mergeEntriesIntoDb(entries, 'merge');
+          persistEntries(true);
+          closeCaModal();
+          document.getElementById('quickJsonInput').value = '';
+          const banner = document.getElementById('jsonDetectBanner');
+          if (banner) banner.style.display = 'none';
+          state.view = 'feed';
+          render();
+          const label = format === 'decodecivils' ? 'CAShorts' : 'JSON';
+          toast(`${label} parsed: ${added} added${updated ? `, ${updated} updated` : ''}`);
+        } catch (err) {
+          toast('Invalid JSON syntax — make sure the full JSON object is copied');
+        }
+        return;
+      }
+
+      const title = document.getElementById('fTitle').value.trim();
+      if (!title) { toast('Please enter a headline'); document.getElementById('fTitle').focus(); return; }
+
+      const editId = document.getElementById('editEntryId').value;
+      const existing = editId ? state.entries.find(e => e.id === editId) : null;
+
+      const splitLines = id => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+      const glossaryLines = splitLines('fGlossary').map(line => {
+        const idx = line.indexOf(':');
+        return idx > 0 ? { term: line.slice(0, idx).trim(), def: line.slice(idx + 1).trim() } : { term: line, def: '' };
+      }).filter(g => g.term);
+
+      const customTags = document.getElementById('fCustomTags').value.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean);
+
+      const entryObj = normalizeEntry({
+        ...(existing || {}),
+        id: existing ? existing.id : undefined,
+        title,
+        date: document.getElementById('fDate').value || todayStr(),
+        source: document.getElementById('fSource').value.trim(),
+        category: state.modal.selectedCat,
+        stages: state.modal.selectedStages.length ? state.modal.selectedStages : ['Prelims'],
+        syllabusTags: state.modal.selectedSyl,
+        customTags,
+        pyqLink: document.getElementById('fPyqLink').value.trim(),
+        whyItMatters: document.getElementById('fWhy').value.trim(),
+        prelimsPointers: splitLines('fPrelims'),
+        mainsAngles: splitLines('fMains'),
+        examTraps: splitLines('fTraps'),
+        glossary: glossaryLines,
+        mcqs: state.modal.mcqsDraft,
+        updatedAt: new Date().toISOString()
+      });
+
+      if (existing) {
+        const idx = state.entries.findIndex(e => e.id === existing.id);
+        state.entries[idx] = entryObj;
+        toast('Story updated');
+      } else {
+        state.entries.unshift(entryObj);
+        toast('Story saved to CA Vault');
+      }
+      persistEntries(true);
+      closeCaModal();
+      render();
+    }
+
+    /* =====================================================================
+       7. JSON IMPORT / EXPORT & FILE SYSTEM ACCESS SYNC
+       ===================================================================== */
+    function openJsonModal() {
+      updateHostedStatusEl();
+      document.getElementById('rawDbPreview').value = JSON.stringify(buildExportPayload(), null, 2);
+      document.getElementById('confirmClearBox').style.display = 'none';
+      const statusEl = document.getElementById('linkedFileStatus');
+      const saveBtn = document.getElementById('btnSaveLinkedFile');
+      if (fileHandle) {
+        statusEl.textContent = 'Linked: ' + fileHandle.name;
+        statusEl.className = 'pill pill-solid';
+        saveBtn.style.display = 'inline-flex';
+      } else {
+        statusEl.textContent = 'Browser Storage Only';
+        statusEl.className = 'pill';
+        saveBtn.style.display = 'none';
+      }
+      document.getElementById('jsonModalBackdrop').classList.add('open');
+    }
+
+    function exportJsonDownload() {
+      const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ca_vault_${todayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      isDirty = false;
+      updateSyncIndicator();
+      toast('Exported ca_vault_' + todayStr() + '.json');
+    }
+
+    async function linkLocalJsonFile() {
+      if (!window.showOpenFilePicker) {
+        toast('Direct file linking works when opened locally in Chrome/Edge. Use Export/Import .JSON here.');
+        return;
+      }
+      try {
+        const [handle] = await window.showOpenFilePicker({
+          types: [{ description: 'CA Vault JSON', accept: { 'application/json': ['.json'] } }],
+          multiple: false
+        });
+        fileHandle = handle;
+        const file = await handle.getFile();
+        const text = await file.text();
+        if (text.trim()) {
+          const parsed = JSON.parse(text);
+          const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : []);
+          if (incoming.length) {
+            state.entries = incoming.map(normalizeEntry);
+            persistEntries(false);
+            render();
+          }
+        }
+        isDirty = false;
+        updateSyncIndicator();
+        openJsonModal();
+        toast(`Linked ${handle.name} (${state.entries.length} stories)`);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') toast('Could not link JSON file');
+      }
+    }
+
+    async function saveToLinkedFile(silent = false) {
+      if (!fileHandle) return;
+      try {
+        const writable = await fileHandle.createWritable();
+        await writable.write(JSON.stringify(buildExportPayload(), null, 2));
+        await writable.close();
+        isDirty = false;
+        updateSyncIndicator();
+        if (!silent) toast(`Synced to ${fileHandle.name}`);
+      } catch (_) {
+        if (!silent) toast('Write permission needed — click Link JSON File again or Export .JSON');
+      }
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'merge';
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const { entries, format } = parseAnyCaJson(parsed);
+          if (!entries.length) { toast('No stories found in JSON file'); return; }
+          const { added, updated } = mergeEntriesIntoDb(entries, mode);
+          persistEntries(true);
+          document.getElementById('jsonModalBackdrop').classList.remove('open');
+          render();
+          const label = format === 'decodecivils' ? 'CAShorts JSON' : 'JSON';
+          toast(`Imported ${label}: ${added} added${updated ? `, ${updated} updated` : ''}`);
+        } catch (_) {
+          toast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       8. TEXT HIGHLIGHTING (Select + A)
+       ===================================================================== */
+    function checkSelection() {
+      const floatBtn = document.getElementById('hlFloatBtn');
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) {
+        pendingHighlight = null;
+        floatBtn.classList.remove('show');
+        return;
+      }
+      const text = sel.toString().trim();
+      if (text.length < 2 || text.length > 180) {
+        pendingHighlight = null;
+        floatBtn.classList.remove('show');
+        return;
+      }
+      let node = sel.anchorNode;
+      if (node && node.nodeType === 3) node = node.parentElement;
+      const hlBox = node?.closest?.('[data-hl-entry]');
+      if (!hlBox) {
+        pendingHighlight = null;
+        floatBtn.classList.remove('show');
+        return;
+      }
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      pendingHighlight = { entryId: hlBox.dataset.hlEntry, text };
+      floatBtn.style.top = Math.max(12, rect.top - 40) + 'px';
+      floatBtn.style.left = Math.min(window.innerWidth - 180, Math.max(12, rect.left)) + 'px';
+      floatBtn.classList.add('show');
+    }
+
+    function applyPendingHighlight() {
+      if (!pendingHighlight) return false;
+      const entry = state.entries.find(e => e.id === pendingHighlight.entryId);
+      if (!entry) return false;
+      if (!entry.highlights.includes(pendingHighlight.text)) {
+        entry.highlights.push(pendingHighlight.text);
+        persistEntries(true);
+        toast('Highlighted (press B for Cloze Blur)');
+      }
+      pendingHighlight = null;
+      document.getElementById('hlFloatBtn').classList.remove('show');
+      window.getSelection()?.removeAllRanges();
+      render();
+      return true;
+    }
+
+    /* =====================================================================
+       9. THEME & GLOBAL EVENT BINDING
+       ===================================================================== */
+    function updateThemeIcon() {
+      const icon = document.getElementById('themeIcon');
+      if (!icon) return;
+      icon.innerHTML = state.theme === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      updateThemeIcon();
+      savePrefs();
+    }
+
+    function initListeners() {
+      // Topbar nav
+      document.getElementById('brandHome').addEventListener('click', () => { state.view = 'explore'; render(); });
+      document.querySelectorAll('.nav-pills [data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.view = btn.dataset.view;
+          if (state.view === 'practice') buildPracticeQueue();
+          render();
+        });
+      });
+
+      document.getElementById('btnOpenAdd').addEventListener('click', () => openCaModal());
+      document.getElementById('btnOpenJson').addEventListener('click', openJsonModal);
+      document.getElementById('btnToggleTheme').addEventListener('click', toggleTheme);
+      document.getElementById('btnToggleCloze').addEventListener('click', () => { state.clozeBlur = !state.clozeBlur; render(); toast(state.clozeBlur ? 'Cloze Blur ON (click highlights to reveal)' : 'Cloze Blur OFF'); });
+      document.getElementById('btnToggleZen').addEventListener('click', () => {
+        state.zenMode = !state.zenMode;
+        if (state.zenMode && state.view === 'explore') state.view = 'feed';
+        state.zenIndex = 0;
+        render();
+      });
+      document.getElementById('btnOpenHelp').addEventListener('click', () => document.getElementById('helpModalBackdrop').classList.add('open'));
+
+      // Add Modal Controls
+      document.getElementById('closeCaModal').addEventListener('click', closeCaModal);
+      document.getElementById('cancelCaModal').addEventListener('click', closeCaModal);
+      document.getElementById('btnSaveCa').addEventListener('click', saveCaModal);
+      document.getElementById('modeFormBtn').addEventListener('click', () => { state.modal.addMode = 'form'; syncModalMode(); });
+      document.getElementById('modeJsonBtn').addEventListener('click', () => {
+        state.modal.addMode = 'json';
+        syncModalMode();
+        setTimeout(() => document.getElementById('quickJsonInput')?.focus(), 40);
+      });
+
+      document.getElementById('quickJsonInput').addEventListener('input', () => {
+        const banner = document.getElementById('jsonDetectBanner');
+        const raw = document.getElementById('quickJsonInput').value.trim();
+        if (!raw) { banner.style.display = 'none'; return; }
+        try {
+          const parsed = JSON.parse(raw);
+          const { entries, format } = parseAnyCaJson(parsed);
+          if (!entries.length) {
+            banner.style.display = 'block';
+            banner.innerHTML = '<span style="color:var(--warn);">Valid JSON, but no stories with a <code>title</code> field detected.</span>';
+            return;
+          }
+          const existingIds = new Set(state.entries.map(e => e.id));
+          const newCnt = entries.filter(e => !existingIds.has(e.id)).length;
+          const updCnt = entries.length - newCnt;
+          const sylTotal = entries.reduce((acc, e) => acc + e.syllabusTags.length, 0);
+          const mustCnt = entries.filter(e => e.stages.includes('High-Yield')).length;
+          const badge = format === 'decodecivils'
+            ? '<span class="pill pill-solid">Decode Civils Feed Detected</span>'
+            : '<span class="pill">CA Vault JSON Detected</span>';
+          banner.style.display = 'block';
+          banner.innerHTML = `${badge} <strong>${entries.length} stories</strong> (${newCnt} new${updCnt ? `, ${updCnt} existing to merge` : ''}) · ${sylTotal} GS syllabus tags mapped${mustCnt ? ` · ${mustCnt} Must-Read` : ''}.`;
+        } catch (_) {
+          banner.style.display = 'block';
+          banner.innerHTML = '<span style="color:var(--danger);">Incomplete or invalid JSON — paste the complete JSON response.</span>';
+        }
+      });
+
+      document.getElementById('btnOpenPasteParser').addEventListener('click', () => {
+        document.getElementById('jsonModalBackdrop').classList.remove('open');
+        openCaModal();
+        state.modal.addMode = 'json';
+        syncModalMode();
+        setTimeout(() => document.getElementById('quickJsonInput')?.focus(), 40);
+      });
+
+      document.querySelectorAll('#sourceQuickChips [data-src]').forEach(b => {
+        b.addEventListener('click', () => { document.getElementById('fSource').value = b.dataset.src; });
+      });
+
+      document.querySelectorAll('[data-gst]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.modal.activeGsTab = b.dataset.gst;
+          document.querySelectorAll('[data-gst]').forEach(x => x.classList.toggle('active', x.dataset.gst === state.modal.activeGsTab));
+          renderSylPickerList();
+        });
+      });
+      document.getElementById('sylPickerSearch').addEventListener('input', renderSylPickerList);
+
+      document.getElementById('btnAddMcqRow').addEventListener('click', () => {
+        state.modal.mcqsDraft.push({
+          id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          question: '',
+          options: ['', '', '', ''],
+          correct: 0,
+          explanation: '',
+          lastResult: null,
+          wrongCount: 0
+        });
+        renderMcqEditor();
+      });
+
+      document.getElementById('btnInsertSchema').addEventListener('click', () => {
+        document.getElementById('quickJsonInput').value = JSON.stringify([{
+          title: 'Example Story Headline',
+          date: todayStr(),
+          source: 'Mudit Jain CAShorts',
+          category: 'economy',
+          stages: ['Prelims', 'Mains'],
+          syllabusTags: ['gs3_1'],
+          customTags: ['RBI', 'Inflation'],
+          whyItMatters: 'Crisp 1-line significance.',
+          prelimsPointers: ['Key fact 1 → threshold', 'Key fact 2'],
+          mainsAngles: ['Policy angle / way forward'],
+          examTraps: ['Common UPSC trap to avoid'],
+          pyqLink: '',
+          glossary: [{ term: 'Term', def: 'Short definition' }],
+          mcqs: [{
+            question: 'Consider the following statements...',
+            options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+            correct: 0,
+            explanation: 'Option-level explanation.'
+          }]
+        }], null, 2);
+      });
+
+      // JSON Modal Controls
+      document.getElementById('btnReloadHostedMerge').addEventListener('click', () => syncFromHostedJson(false, true));
+      document.getElementById('btnReloadHostedReplace').addEventListener('click', () => syncFromHostedJson(true, true));
+      document.getElementById('closeJsonModal').addEventListener('click', () => document.getElementById('jsonModalBackdrop').classList.remove('open'));
+      document.getElementById('btnExportJson').addEventListener('click', exportJsonDownload);
+      document.getElementById('btnLinkJsonFile').addEventListener('click', linkLocalJsonFile);
+      document.getElementById('btnSaveLinkedFile').addEventListener('click', () => saveToLinkedFile(false));
+      document.getElementById('importJsonFile').addEventListener('change', e => { handleImportFile(e.target.files[0]); e.target.value = ''; });
+      document.getElementById('btnCopyRawJson').addEventListener('click', () => {
+        const text = document.getElementById('rawDbPreview').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast('Copied JSON to clipboard')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+      document.getElementById('btnLoadSamples').addEventListener('click', () => {
+        const existingIds = new Set(state.entries.map(e => e.id));
+        const samples = getSampleEntries().filter(s => !existingIds.has(s.id));
+        state.entries = [...samples, ...state.entries];
+        persistEntries(true);
+        document.getElementById('jsonModalBackdrop').classList.remove('open');
+        render();
+        toast(`Restored ${samples.length} sample stories`);
+      });
+      document.getElementById('btnClearAllTrigger').addEventListener('click', () => {
+        document.getElementById('confirmClearBox').style.display = 'block';
+      });
+      document.getElementById('btnConfirmClearNo').addEventListener('click', () => {
+        document.getElementById('confirmClearBox').style.display = 'none';
+      });
+      document.getElementById('btnConfirmClearYes').addEventListener('click', () => {
+        state.entries = [];
+        persistEntries(true);
+        document.getElementById('jsonModalBackdrop').classList.remove('open');
+        render();
+        toast('All entries cleared');
+      });
+
+      // Help Modal
+      document.getElementById('closeHelpModal').addEventListener('click', () => document.getElementById('helpModalBackdrop').classList.remove('open'));
+
+      // Close modals on backdrop click
+      ['caModalBackdrop', 'jsonModalBackdrop', 'helpModalBackdrop'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) e.target.classList.remove('open');
+        });
+      });
+
+      // Text selection highlight
+      document.addEventListener('mouseup', () => setTimeout(checkSelection, 10));
+      document.getElementById('hlFloatBtn').addEventListener('mousedown', e => { e.preventDefault(); applyPendingHighlight(); });
+
+      // Global Keyboard Shortcuts (Vim/coder-friendly)
+      document.addEventListener('keydown', e => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
+
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          document.getElementById('hlFloatBtn').classList.remove('show');
+          return;
+        }
+        if (typing) return;
+
+        const key = e.key;
+        if (key === 'a' || key === 'A') {
+          if (applyPendingHighlight()) { e.preventDefault(); return; }
+          if (state.view === 'practice') { answerPracticeOption(0); e.preventDefault(); }
+          return;
+        }
+        if (key === 'n' || key === 'N') { e.preventDefault(); openCaModal(); return; }
+        if (key === '/') {
+          e.preventDefault();
+          const s = document.getElementById('globalSearch');
+          if (s) s.focus();
+          return;
+        }
+        if (key === 'd' || key === 'D') {
+          if (state.view === 'practice' && key === 'D') { answerPracticeOption(3); return; }
+          toggleTheme();
+          return;
+        }
+        if (key === 'b' || key === 'B') {
+          if (state.view === 'practice' && !e.shiftKey && state.practice.queue.length && !state.practice.answered[state.practice.queue[state.practice.index]?.mcq.id]) {
+            // Let B toggle blur only outside active MCQ or via Shift+B; inside Practice 1-4 answers cleanly
+          }
+          state.clozeBlur = !state.clozeBlur;
+          render();
+          toast(state.clozeBlur ? 'Cloze Blur ON' : 'Cloze Blur OFF');
+          return;
+        }
+        if (key === 'z' || key === 'Z') {
+          state.zenMode = !state.zenMode;
+          if (state.zenMode && state.view === 'explore') state.view = 'feed';
+          render();
+          return;
+        }
+        if (key === '?') {
+          document.getElementById('helpModalBackdrop').classList.toggle('open');
+          return;
+        }
+        if (key === 'j' || key === 'ArrowRight') {
+          if (state.view === 'practice' && state.practice.index < state.practice.queue.length - 1) {
+            state.practice.index++; render();
+          } else if (state.view === 'feed' && state.zenMode) {
+            const len = getFilteredEntries().length;
+            if (state.zenIndex < len - 1) { state.zenIndex++; render(); }
+          } else if (state.view === 'feed') {
+            const len = getFilteredEntries().length;
+            if (state.focusedIndex < len - 1) { state.focusedIndex++; render(); scrollFocusedCard(); }
+          }
+          return;
+        }
+        if (key === 'k' || key === 'ArrowLeft') {
+          if (state.view === 'practice' && state.practice.index > 0) {
+            state.practice.index--; render();
+          } else if (state.view === 'feed' && state.zenMode && state.zenIndex > 0) {
+            state.zenIndex--; render();
+          } else if (state.view === 'feed' && state.focusedIndex > 0) {
+            state.focusedIndex--; render(); scrollFocusedCard();
+          }
+          return;
+        }
+        if (state.view === 'practice') {
+          if (['1', '2', '3', '4'].includes(key)) { answerPracticeOption(Number(key) - 1); return; }
+          if (key === 'r' || key === 'R') {
+            const cur = state.practice.queue[state.practice.index];
+            if (cur) { state.practice.revealed[cur.mcq.id] = true; render(); }
+          }
+        }
+      });
+    }
+
+    function scrollFocusedCard() {
+      const el = document.querySelector('.ca-card.focused');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('Copied JSON to clipboard'); } catch (_) { toast('Copy failed'); }
+      ta.remove();
+    }
+
+    // Boot
+    loadState();
+    initListeners();
+    render();
+    syncFromHostedJson(false);
+  })();
+  </script>
+</body>
+</html>

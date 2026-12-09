@@ -1409,6 +1409,7 @@
         </div>
         <textarea class="textarea textarea-mono" id="quickJsonInput" style="min-height:220px;" placeholder='Paste {"date":"2026-12-09","items":[...]} or CA Vault JSON here...'></textarea>
         <div id="jsonDetectBanner" style="display:none;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;font-size:12.5px;"></div>
+        <div id="quickJsonGhHint" style="font-size:12px;color:var(--text-secondary);"></div>
       </div>
 
       <div class="modal-foot">
@@ -1437,6 +1438,31 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" id="btnReloadHostedMerge">↻ Sync New from data.json</button>
             <button type="button" class="btn btn-sm" id="btnReloadHostedReplace">Reset to data.json</button>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <strong>GitHub Auto-Push (data.json)</strong>
+            <span class="pill" id="ghPushStatus">Not connected</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:12px;margin-bottom:10px;line-height:1.45;">
+            Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--accent-text);text-decoration:underline;">GitHub Fine-Grained Token</a> with <strong>Contents: Read and write</strong> on this repo (stored only in browser <code>localStorage</code>).
+          </p>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+            <input type="text" class="input" id="ghRepoInput" placeholder="owner/repo" style="font-size:12px;padding:6px 8px;" />
+            <input type="text" class="input" id="ghBranchInput" placeholder="main" style="font-size:12px;padding:6px 8px;" />
+            <input type="text" class="input" id="ghPathInput" placeholder="data.json" style="font-size:12px;padding:6px 8px;" />
+          </div>
+          <input type="password" class="input" id="ghTokenInput" placeholder="github_pat_... (stored locally in browser)" autocomplete="off" style="font-size:12px;padding:7px 9px;margin-bottom:8px;width:100%;" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="ghAutoPushToggle" checked />
+            Auto-push to GitHub when adding/importing JSON or editing
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGhConfig">Save &amp; Connect</button>
+            <button type="button" class="btn btn-sm" id="btnForcePushGh">↑ Force Push to GitHub Now</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnClearGhToken">Disconnect</button>
           </div>
         </div>
 
@@ -1852,8 +1878,168 @@
     const STORAGE_KEY = 'ca_vault_db_v1';
     const PREFS_KEY = 'ca_vault_prefs_v1';
     const HOSTED_JSON_URL = './data.json';
+    const GH_SYNC_KEY = 'ca_vault_gh_sync_v1';
     let hadLocalDbOnBoot = false;
     let hostedSyncStatus = 'Checking data.json…';
+    let ghPushTimer = null;
+    let ghPushInFlight = false;
+    let ghPendingPush = null;
+    let ghStatusText = '';
+
+    function loadGhConfig() {
+      const defaults = { owner: 'akshitt', repo: 'ca-vault', branch: 'main', path: 'data.json', token: '', autoPush: true };
+      try {
+        const raw = localStorage.getItem(GH_SYNC_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...defaults, ...parsed, autoPush: parsed.autoPush !== false };
+        }
+      } catch (_) {}
+      return defaults;
+    }
+
+    function saveGhConfig(cfg) {
+      try {
+        localStorage.setItem(GH_SYNC_KEY, JSON.stringify(cfg));
+      } catch (_) {}
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(String(b64 || '').replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function updateGhStatusUi() {
+      const cfg = loadGhConfig();
+      const pill = document.getElementById('ghPushStatus');
+      if (pill) {
+        if (ghStatusText) {
+          pill.textContent = ghStatusText;
+        } else if (cfg.token) {
+          pill.textContent = cfg.autoPush ? 'Connected · Auto-push ON' : 'Connected · Manual only';
+        } else {
+          pill.textContent = 'Not connected';
+        }
+        pill.className = cfg.token ? 'pill pill-solid' : 'pill';
+      }
+      const hint = document.getElementById('quickJsonGhHint');
+      if (hint) {
+        if (cfg.token && cfg.autoPush) {
+          hint.innerHTML = `↑ <strong>GitHub Auto-Push ON</strong> — importing will force-push directly to <code>${esc(cfg.owner)}/${esc(cfg.repo)}/${esc(cfg.path)}</code>.`;
+        } else if (cfg.token) {
+          hint.textContent = 'GitHub connected (auto-push OFF). Use Force Push in JSON Sync to upload.';
+        } else {
+          hint.textContent = 'Saves to browser storage only — add a GitHub token in JSON Sync to force-push directly to GitHub.';
+        }
+      }
+    }
+
+    async function pushToGitHubNow(commitMsg = 'Update data.json via CA Vault', notify = true) {
+      const cfg = loadGhConfig();
+      if (!cfg.token) {
+        updateGhStatusUi();
+        return { ok: false, reason: 'no_token' };
+      }
+      if (ghPushInFlight) {
+        ghPendingPush = { message: commitMsg, notify };
+        return { ok: true, queued: true };
+      }
+      ghPushInFlight = true;
+      ghStatusText = 'Pushing to GitHub…';
+      updateGhStatusUi();
+
+      try {
+        const cleanPath = String(cfg.path || 'data.json').replace(/^\/+/, '');
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath.split('/').map(encodeURIComponent).join('/')}`;
+        const headers = {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+
+        const attemptPut = async () => {
+          let sha = null;
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            sha = meta.sha || null;
+          } else if (getRes.status !== 404) {
+            const errBody = await getRes.json().catch(() => ({}));
+            throw new Error(errBody.message || `HTTP ${getRes.status}`);
+          }
+          const bodyStr = JSON.stringify(buildExportPayload(), null, 2) + '\n';
+          const putBody = {
+            message: commitMsg,
+            content: utf8ToBase64(bodyStr),
+            branch: cfg.branch,
+            ...(sha ? { sha } : {})
+          };
+          return fetch(apiUrl, {
+            method: 'PUT',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify(putBody)
+          });
+        };
+
+        let putRes = await attemptPut();
+        if (putRes.status === 409) {
+          putRes = await attemptPut();
+        }
+        if (!putRes.ok) {
+          const errBody = await putRes.json().catch(() => ({}));
+          throw new Error(errBody.message || `HTTP ${putRes.status}`);
+        }
+
+        isDirty = false;
+        updateSyncIndicator();
+        const tm = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        ghStatusText = `Pushed ${tm}`;
+        hostedSyncStatus = `Synced with GitHub (${state.entries.length} ${state.entries.length === 1 ? 'story' : 'stories'})`;
+        updateHostedStatusEl();
+        updateGhStatusUi();
+        if (notify) toast(`Pushed to GitHub (${state.entries.length} stories)`);
+        return { ok: true };
+      } catch (err) {
+        ghStatusText = `Push failed: ${err.message || 'error'}`;
+        updateGhStatusUi();
+        if (notify) toast(`GitHub push failed: ${err.message || 'check token'}`);
+        return { ok: false, error: err };
+      } finally {
+        ghPushInFlight = false;
+        if (ghPendingPush) {
+          const next = ghPendingPush;
+          ghPendingPush = null;
+          pushToGitHubNow(next.message, next.notify);
+        }
+      }
+    }
+
+    function scheduleGitHubPush(commitMsg, { immediate = false, notify = false } = {}) {
+      const cfg = loadGhConfig();
+      if (!cfg.token || !cfg.autoPush) {
+        if (immediate && !cfg.token && notify) {
+          toast('Saved locally — set GitHub token in JSON Sync to push to GitHub');
+        }
+        return;
+      }
+      if (ghPushTimer) clearTimeout(ghPushTimer);
+      if (immediate) {
+        pushToGitHubNow(commitMsg, true);
+      } else {
+        ghPushTimer = setTimeout(() => pushToGitHubNow(commitMsg, notify), 2000);
+      }
+    }
 
     let fileHandle = null;
     let isDirty = false;
@@ -1935,9 +2121,33 @@
       hostedSyncStatus = 'Syncing data.json…';
       updateHostedStatusEl();
       try {
-        const res = await fetch(`${HOSTED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const parsed = await res.json();
+        let parsed = null;
+        const cfg = loadGhConfig();
+        if (cfg.token) {
+          try {
+            const cleanPath = String(cfg.path || 'data.json').replace(/^\/+/, '');
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+            const apiRes = await fetch(apiUrl, {
+              headers: {
+                'Authorization': `Bearer ${cfg.token}`,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+              },
+              cache: 'no-store'
+            });
+            if (apiRes.ok) {
+              const meta = await apiRes.json();
+              if (meta && meta.content) {
+                parsed = JSON.parse(base64ToUtf8(meta.content));
+              }
+            }
+          } catch (_) {}
+        }
+        if (!parsed) {
+          const res = await fetch(`${HOSTED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          parsed = await res.json();
+        }
         const { entries } = parseAnyCaJson(parsed);
         const mode = (forceReplace || !hadLocalDbOnBoot) ? 'replace' : 'merge';
         const { added, updated } = mergeEntriesIntoDb(entries, mode);
@@ -2235,7 +2445,7 @@
       };
     }
 
-    function persistEntries(markDirty = true) {
+    function persistEntries(markDirty = true, pushOpts = null) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(buildExportPayload()));
       } catch (_) {}
@@ -2244,6 +2454,11 @@
         updateSyncIndicator();
         if (fileHandle) {
           saveToLinkedFile(true);
+        }
+        if (pushOpts && pushOpts.immediate) {
+          scheduleGitHubPush(pushOpts.message || 'Update data.json via CA Vault', { immediate: true, notify: true });
+        } else {
+          scheduleGitHubPush((pushOpts && pushOpts.message) || 'Update data.json via CA Vault', { immediate: false, notify: false });
         }
       }
       updateDueBadge();
@@ -2895,7 +3110,7 @@
                 ${entry.pyqLink ? `<span class="pill pill-pyq">PYQ: ${esc(entry.pyqLink)}</span>` : ''}
                 ${due ? `<span class="pill pill-due">Due</span>` : (entry.revision.status === 'solid' ? `<span class="pill pill-solid">Solid</span>` : '')}
               </div>
-              <h3 class="ca-title" data-toggle-fold="${entry.id}">${esc(entry.title)}</h3>
+              <h3 class="ca-title highlightable" data-hl-entry="${entry.id}" data-toggle-fold="${entry.id}">${renderHighlightable(entry.title, entry.highlights)}</h3>
             </div>
             <div class="ca-actions">
               <button class="icon-btn ${entry.starred ? 'starred' : ''}" data-star="${entry.id}" title="Bookmark">★</button>
@@ -3082,7 +3297,12 @@
 
       // Card actions
       container.querySelectorAll('[data-toggle-fold]').forEach(el => {
-        el.addEventListener('click', () => {
+        el.addEventListener('click', e => {
+          if (el.tagName === 'H3') {
+            if (e.target.closest('mark.hl-pill')) return;
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+          }
           const id = el.dataset.toggleFold;
           state.foldedCards[id] = !state.foldedCards[id];
           render();
@@ -3155,8 +3375,11 @@
 
       // Cloze reveal on click
       container.querySelectorAll('mark.hl-pill').forEach(m => {
-        m.addEventListener('click', () => {
-          if (state.clozeBlur) m.classList.toggle('revealed');
+        m.addEventListener('click', e => {
+          if (state.clozeBlur) {
+            e.stopPropagation();
+            m.classList.toggle('revealed');
+          }
         });
       });
 
@@ -3271,6 +3494,7 @@
       document.getElementById('modeFormBtn').classList.toggle('active', isForm);
       document.getElementById('modeJsonBtn').classList.toggle('active', !isForm);
       document.getElementById('btnSaveCa').textContent = isForm ? 'Save Entry' : 'Import Pasted JSON';
+      updateGhStatusUi();
     }
 
     function renderModalPickers() {
@@ -3394,7 +3618,7 @@
           const { entries, format } = parseAnyCaJson(parsed);
           if (!entries.length) { toast('No valid stories with a "title" field found'); return; }
           const { added, updated } = mergeEntriesIntoDb(entries, 'merge');
-          persistEntries(true);
+          persistEntries(true, { immediate: true, message: `Add ${added} / update ${updated} stories via CA Vault` });
           closeCaModal();
           document.getElementById('quickJsonInput').value = '';
           const banner = document.getElementById('jsonDetectBanner');
@@ -3451,7 +3675,7 @@
         state.entries.unshift(entryObj);
         toast('Story saved to CA Vault');
       }
-      persistEntries(true);
+      persistEntries(true, { immediate: true, message: existing ? `Edit story: ${title.slice(0, 60)}` : `Add story: ${title.slice(0, 60)}` });
       closeCaModal();
       render();
     }
@@ -3461,6 +3685,13 @@
        ===================================================================== */
     function openJsonModal() {
       updateHostedStatusEl();
+      const cfg = loadGhConfig();
+      document.getElementById('ghRepoInput').value = `${cfg.owner}/${cfg.repo}`;
+      document.getElementById('ghBranchInput').value = cfg.branch;
+      document.getElementById('ghPathInput').value = cfg.path;
+      document.getElementById('ghTokenInput').value = cfg.token;
+      document.getElementById('ghAutoPushToggle').checked = Boolean(cfg.autoPush);
+      updateGhStatusUi();
       document.getElementById('rawDbPreview').value = JSON.stringify(buildExportPayload(), null, 2);
       document.getElementById('confirmClearBox').style.display = 'none';
       const statusEl = document.getElementById('linkedFileStatus');
@@ -3547,7 +3778,7 @@
           const { entries, format } = parseAnyCaJson(parsed);
           if (!entries.length) { toast('No stories found in JSON file'); return; }
           const { added, updated } = mergeEntriesIntoDb(entries, mode);
-          persistEntries(true);
+          persistEntries(true, { immediate: true, message: `Import ${added} / update ${updated} stories via CA Vault` });
           document.getElementById('jsonModalBackdrop').classList.remove('open');
           render();
           const label = format === 'decodecivils' ? 'CAShorts JSON' : 'JSON';
@@ -3748,6 +3979,49 @@
       // JSON Modal Controls
       document.getElementById('btnReloadHostedMerge').addEventListener('click', () => syncFromHostedJson(false, true));
       document.getElementById('btnReloadHostedReplace').addEventListener('click', () => syncFromHostedJson(true, true));
+      document.getElementById('btnSaveGhConfig').addEventListener('click', () => {
+        const repoRaw = document.getElementById('ghRepoInput').value.trim();
+        const parts = repoRaw.split('/').map(s => s.trim()).filter(Boolean);
+        const owner = parts[0] || 'akshitt';
+        const repo = parts[1] || 'ca-vault';
+        const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+        const path = document.getElementById('ghPathInput').value.trim().replace(/^\/+/, '') || 'data.json';
+        const token = document.getElementById('ghTokenInput').value.trim();
+        const autoPush = document.getElementById('ghAutoPushToggle').checked;
+        saveGhConfig({ owner, repo, branch, path, token, autoPush });
+        ghStatusText = '';
+        updateGhStatusUi();
+        toast(token ? 'GitHub config saved' : 'Saved (add token to enable push)');
+      });
+      document.getElementById('btnForcePushGh').addEventListener('click', () => {
+        const cfg = loadGhConfig();
+        const tokenInput = document.getElementById('ghTokenInput').value.trim();
+        if (tokenInput && tokenInput !== cfg.token) {
+          const parts = document.getElementById('ghRepoInput').value.trim().split('/').map(s => s.trim()).filter(Boolean);
+          saveGhConfig({
+            owner: parts[0] || cfg.owner,
+            repo: parts[1] || cfg.repo,
+            branch: document.getElementById('ghBranchInput').value.trim() || cfg.branch,
+            path: document.getElementById('ghPathInput').value.trim().replace(/^\/+/, '') || cfg.path,
+            token: tokenInput,
+            autoPush: document.getElementById('ghAutoPushToggle').checked
+          });
+        }
+        if (!loadGhConfig().token) {
+          toast('Paste a GitHub token first');
+          document.getElementById('ghTokenInput').focus();
+          return;
+        }
+        pushToGitHubNow('Force push data.json via CA Vault', true);
+      });
+      document.getElementById('btnClearGhToken').addEventListener('click', () => {
+        const cfg = loadGhConfig();
+        saveGhConfig({ ...cfg, token: '' });
+        document.getElementById('ghTokenInput').value = '';
+        ghStatusText = '';
+        updateGhStatusUi();
+        toast('GitHub token removed');
+      });
       document.getElementById('closeJsonModal').addEventListener('click', () => document.getElementById('jsonModalBackdrop').classList.remove('open'));
       document.getElementById('btnExportJson').addEventListener('click', exportJsonDownload);
       document.getElementById('btnLinkJsonFile').addEventListener('click', linkLocalJsonFile);

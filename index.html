@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CA Vault — Mains Value-Addition Desk</title>
+  <link rel="icon" type="image/x-icon" href="./ca-vault.ico?v=2" />
+  <link rel="shortcut icon" href="./favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#15171A" />
   <style>
     /* =========================================================
        CA Vault — Pastel Editorial Tokens (Light & Dark)
@@ -1652,9 +1657,9 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" class="sync-nav-pill" id="syncNavPill" aria-label="GitHub Sync status">
+        <button type="button" class="sync-nav-pill" id="syncNavPill" aria-label="Cloud access" style="display:none;">
           <span class="sync-nav-dot" aria-hidden="true"></span>
-          <span id="syncNavLabel">Sync</span>
+          <span id="syncNavLabel">Add key</span>
         </button>
         <button class="btn btn-primary" id="btnAddFact" title="Add Fact">+ Add Fact</button>
         <div class="settings-wrap">
@@ -1679,10 +1684,10 @@
             <div class="settings-sep"></div>
             <button class="settings-item" id="btnOpenSyncModal">
               <span class="settings-item-left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                <span>GitHub Sync</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                <span>Cloud Access</span>
               </span>
-              <span class="settings-state" id="syncMenuState">Setup</span>
+              <span class="settings-state" id="syncMenuState">Add key</span>
             </button>
             <button class="settings-item" id="btnExportBackup">
               <span class="settings-item-left">
@@ -1828,52 +1833,30 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <!-- GitHub Cloud Sync Modal -->
+  <!-- Minimal Cloud Access Modal (Direct GitHub Read/Write) -->
   <div class="modal-backdrop" id="syncModalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" style="max-width:490px;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" style="max-width:440px;">
       <div class="modal-head">
-        <span class="modal-title" id="syncModalTitle">GitHub Sync</span>
-        <button class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close">✕</button>
+        <span class="modal-title" id="syncModalTitle">Cloud Access</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div class="sync-card" id="syncStatusCard">
           <div class="sync-card-head">
-            <span class="sync-card-title">Cloud Database</span>
-            <span class="sync-pill" id="syncModalPill">Checking…</span>
+            <span class="sync-card-title">Direct GitHub Storage</span>
+            <span class="sync-pill" id="syncModalPill">Read-only</span>
           </div>
           <p class="sync-desc" id="syncModalDesc">
-            Pulls latest facts, highlights, notes, and deletions from GitHub automatically so phone and laptop stay aligned.
+            Facts live directly on GitHub (<code>akshitt/ca-vault</code>). Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-Grained token</a> with <strong>Contents: Read &amp; write</strong> once on this device to save edits.
           </p>
           <div class="sync-unsynced-note" id="syncUnsyncedNote">
-            You have local changes stored only in this browser. Connect a GitHub token below to back them up to <code>akshitt/ca-vault</code>.
+            Unsaved edits are only in this browser. Add your GitHub token below to push them live.
           </div>
+          <input type="password" class="sync-input" id="ghTokenInput" placeholder="github_pat_..." autocomplete="off" aria-label="GitHub token" />
           <div class="sync-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="btnSyncNow">Sync Now</button>
-            <span class="sync-meta" id="syncModalMeta"></span>
-          </div>
-        </div>
-
-        <div class="sync-card" id="ghTokenCard">
-          <div class="sync-card-head">
-            <span class="sync-card-title">GitHub Auto-Push</span>
-            <span class="sync-pill" id="ghTokenPill">Not connected</span>
-          </div>
-          <p class="sync-desc">
-            Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Token</a> with <strong>Contents: Read &amp; write</strong> on <code>akshitt/ca-vault</code>. Stored only in this browser.
-          </p>
-          <div class="sync-grid">
-            <input type="text" class="sync-input" id="ghRepoInput" placeholder="owner/repo" aria-label="Repository" />
-            <input type="text" class="sync-input" id="ghBranchInput" placeholder="main" aria-label="Branch" />
-            <input type="text" class="sync-input" id="ghPathInput" placeholder="data.json" aria-label="Data file path" />
-          </div>
-          <input type="password" class="sync-input" id="ghTokenInput" placeholder="github_pat_... (stored locally in this browser)" autocomplete="off" aria-label="GitHub token" />
-          <label class="sync-check">
-            <input type="checkbox" id="ghAutoPushToggle" checked />
-            <span>Auto-push edits to GitHub</span>
-          </label>
-          <div class="sync-actions">
-            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGhConfig">Save &amp; Connect</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGhConfig">Connect</button>
             <button type="button" class="btn btn-sm btn-ghost" id="btnClearGhToken">Disconnect</button>
+            <span class="sync-meta" id="syncModalMeta"></span>
           </div>
         </div>
       </div>
@@ -2409,40 +2392,44 @@
       let label = syncUiState.status;
       let cls = syncUiState.kind;
       let navText = '';
+      let showTopPill = false;
 
       if (state.localServer) {
         if (!label) { label = 'Local Server'; cls = 'ok'; }
-        navText = label;
+        showTopPill = false;
       } else if (ghPushInFlight) {
-        label = 'Syncing…';
+        label = 'Saving…';
         cls = '';
-        navText = 'Syncing…';
+        navText = 'Saving…';
+        showTopPill = false;
       } else if (dirty && !hasToken) {
-        label = 'Local only · Unsynced';
+        label = 'Unsaved';
         cls = 'warn';
-        navText = 'Local only · Unsynced';
+        navText = 'Add key';
+        showTopPill = true;
       } else if (syncUiState.kind === 'warn') {
-        navText = syncUiState.status || 'Sync error';
-      } else if (dirty && hasToken) {
-        label = cfg.autoPush ? 'Pending sync…' : 'Unsynced edits';
-        cls = 'warn';
-        navText = cfg.autoPush ? 'Syncing soon' : 'Unsynced';
+        navText = 'Save issue';
+        showTopPill = true;
       } else if (hasToken) {
-        if (!label) { label = 'Synced'; cls = 'ok'; }
-        navText = label === 'Up to date' ? 'Synced' : label;
+        if (!label) { label = 'Connected'; cls = 'ok'; }
+        showTopPill = false;
       } else {
-        label = 'Read-only · No token';
+        label = 'Read-only';
         cls = 'warn';
-        navText = 'Connect Sync';
+        navText = 'Add key';
+        showTopPill = true;
       }
 
-      if (navPill) navPill.className = cls ? `sync-nav-pill ${cls}` : 'sync-nav-pill';
+      if (navPill) {
+        navPill.className = cls ? `sync-nav-pill ${cls}` : 'sync-nav-pill';
+        navPill.style.display = showTopPill ? 'inline-flex' : 'none';
+      }
       if (navLabel) navLabel.textContent = navText || label;
       if (menuState) {
-        if (dirty && !hasToken) menuState.textContent = 'Unsynced';
-        else if (syncUiState.kind === 'warn') menuState.textContent = 'Error';
-        else if (hasToken || state.localServer) menuState.textContent = 'Synced';
-        else menuState.textContent = 'Setup';
+        if (dirty && !hasToken) menuState.textContent = 'Unsaved';
+        else if (syncUiState.kind === 'warn') menuState.textContent = 'Retry';
+        else if (hasToken || state.localServer) menuState.textContent = 'Connected';
+        else menuState.textContent = 'Add key';
       }
       if (modalPill) {
         modalPill.textContent = label;
@@ -2454,27 +2441,21 @@
       if (unsyncedNote) {
         const showNote = !state.localServer && dirty && !hasToken;
         unsyncedNote.className = showNote ? 'sync-unsynced-note show' : 'sync-unsynced-note';
-        if (showNote) {
-          unsyncedNote.innerHTML = `You have local edits stored only in this browser. Connect a GitHub token below to back them up to <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>.`;
-        }
       }
       if (modalDesc) {
-        modalDesc.innerHTML = state.localServer
-          ? 'Connected via the local desktop server.'
-          : (hasToken
-            ? `Auto-syncs directly with <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code> (<code>${esc(cfg.branch)}/${esc(cfg.path)}</code>).`
-            : `Pulls the latest <code>${esc(cfg.path)}</code> from <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code> automatically. Add a token below to push edits from this browser.`);
+        modalDesc.innerHTML = hasToken
+          ? `Connected to <code>akshitt/ca-vault</code>. Every change saves directly to GitHub.`
+          : `Facts live directly on GitHub (<code>akshitt/ca-vault</code>). Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-Grained token</a> with <strong>Contents: Read &amp; write</strong> once on this device to save edits.`;
       }
       if (modalMeta) {
         const t = fmtSyncTime(meta.lastSyncedAt);
-        modalMeta.textContent = t ? `Last synced ${t}` : 'Not synced yet';
+        modalMeta.textContent = hasToken && t ? `Saved ${t}` : '';
       }
       if (!state.localServer) {
-        if (dirty && !hasToken) setDiskStatus(`Local only — unsynced (${state.entries.length})`, 'warn');
-        else if (syncUiState.kind === 'warn') setDiskStatus(`Sync issue (${state.entries.length} local)`, 'warn');
-        else if (hasToken && !dirty) setDiskStatus(`Synced to GitHub (${state.entries.length})`, 'ok');
-        else if (hasToken) setDiskStatus(`Pending GitHub sync (${state.entries.length})`, 'warn');
-        else setDiskStatus(`GitHub read-only (${state.entries.length})`, '');
+        if (dirty && !hasToken) setDiskStatus(`Unsaved — add key (${state.entries.length})`, 'warn');
+        else if (syncUiState.kind === 'warn') setDiskStatus(`Save issue (${state.entries.length})`, 'warn');
+        else if (hasToken) setDiskStatus(`Live on GitHub (${state.entries.length})`, 'ok');
+        else setDiskStatus(`Read-only (${state.entries.length})`, '');
       }
     }
 
@@ -4284,11 +4265,7 @@
       function openSyncModal() {
         pop.classList.remove('open');
         const cfg = loadGhConfig();
-        document.getElementById('ghRepoInput').value = `${cfg.owner}/${cfg.repo}`;
-        document.getElementById('ghBranchInput').value = cfg.branch;
-        document.getElementById('ghPathInput').value = cfg.path;
         document.getElementById('ghTokenInput').value = cfg.token || '';
-        document.getElementById('ghAutoPushToggle').checked = cfg.autoPush !== false;
         updateSyncUI();
         syncModal.classList.add('open');
       }
@@ -4296,22 +4273,20 @@
       document.getElementById('btnOpenSyncModal').addEventListener('click', openSyncModal);
       document.getElementById('closeSyncModal').addEventListener('click', () => syncModal.classList.remove('open'));
       syncModal.addEventListener('click', e => { if (e.target === syncModal) syncModal.classList.remove('open'); });
-      document.getElementById('btnSyncNow').addEventListener('click', () => syncNow(true));
       document.getElementById('btnSaveGhConfig').addEventListener('click', () => {
-        const repoRaw = document.getElementById('ghRepoInput').value.trim();
-        const parts = repoRaw.split('/').map(s => s.trim()).filter(Boolean);
+        const token = document.getElementById('ghTokenInput').value.trim();
         saveGhConfig({
-          owner: parts[0] || 'akshitt',
-          repo: parts[1] || 'ca-vault',
-          branch: document.getElementById('ghBranchInput').value.trim() || 'main',
-          path: document.getElementById('ghPathInput').value.trim().replace(/^\/+/, '') || 'data.json',
-          token: document.getElementById('ghTokenInput').value.trim(),
-          autoPush: document.getElementById('ghAutoPushToggle').checked
+          owner: 'akshitt',
+          repo: 'ca-vault',
+          branch: 'main',
+          path: 'data.json',
+          token,
+          autoPush: true
         });
         syncUiState = { status: '', kind: '' };
         updateSyncUI();
-        if (loadGhConfig().token) syncNow(true);
-        else toast('Saved (add a token to push from this browser)');
+        if (token) syncNow(true);
+        else toast('Paste a GitHub token to enable saving');
       });
       document.getElementById('btnClearGhToken').addEventListener('click', () => {
         const cfg = loadGhConfig();
@@ -4319,7 +4294,7 @@
         document.getElementById('ghTokenInput').value = '';
         syncUiState = { status: '', kind: '' };
         updateSyncUI();
-        toast('GitHub token removed from this browser');
+        toast('Disconnected from GitHub');
       });
       document.getElementById('btnOpenShortcuts').addEventListener('click', () => {
         pop.classList.remove('open');

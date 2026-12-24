@@ -3,8 +3,6 @@ whisper-runtime/
 __pycache__/
 *.pyc
 *.tmp
-sync.log
-sync.lock
 ca_vault_daily_current_affairs_database_revision_desk.html
 .DS_Store
 Thumbs.db

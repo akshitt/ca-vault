@@ -6,14 +6,14 @@ Single-file UPSC/UPPSC Mains current-affairs vault and revision desk (vanilla HT
 - `index.html` (~160 KB, ~3.7K lines): entire app (CSS tokens, 5-hub taxonomy `GS-1..4` + `UP`, spatial spoke UI, add/edit/recall/sync modals, GitHub sync engine). **Do not `read_file` in full** — inspect line ranges or patch via Python script.
 - `data.json` (~13 KB, 13 v2 entries): live cloud database read via cache-busted `raw.githubusercontent.com` / GitHub API and committed back via browser PAT.
 - `Launch_CA_Vault.vbs` + `ca-vault.ico`: silent Windows launcher opening `https://akshitt.github.io/ca-vault/` in a dedicated Chrome `--app` window (Start Menu shortcut: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\CA Vault.lnk`). No local server required.
-- `.gitignore`: ignores `.app-profile/`, `whisper-runtime/`, `__pycache__/`, `*.pyc`, `*.tmp`, `sync.log`, `sync.lock`, and legacy single-file HTML export.
-- `ca_vault_app.pyw` / `sync_ca_vault.py`: legacy local-server/offline-Whisper & git-sync helpers kept locally only; unused in cloud-only mode.
+- `.gitignore`: ignores `.app-profile/`, `whisper-runtime/`, `__pycache__/`, `*.pyc`, `*.tmp`, and legacy single-file HTML export.
+- `ca_vault_app.pyw`: legacy local-server/offline-Whisper helper kept locally only; unused in cloud-only mode.
 
 ## Data Schema & Browser State
 - **`data.json` (v2):**
   `{ version: 2, app: "CA Vault (Mains Value-Addition)", exportedAt: ISO, deletedIds: { [id]: ISO }, entries: [ ... ] }`
 - **Entry keys:**
-  `schemaVersion` (2), `id`, `date` (`YYYY-MM-DD`), `anchor`, `type` (`data|case|committee|example|event`), `slots` (`string[]`), `bullets` (`string[]`), `nuance`, `gsPapers` (`GS1..GS4|UP`), `syllabusTags` (`string[]`), `source`, `highlights` (`string[]`), `customNotes`, `starred` (`bool`), `usedCount` (`int`), `masteredUntil` (`epochMs`), `updatedAt` (`ISO`).
+  `schemaVersion` (2), `id`, `date` (`YYYY-MM-DD`), `anchor`, `type` (`data|case|committee|example|event`), `slots` (`string[]`), `bullets` (`string[]`), `nuance`, `gsPapers` (`GS1..GS4|UP`), `syllabusTags` (`string[]`), `source`, `highlights` (`(string | { text, color: "green"|"red" })[]` — plain strings render yellow), `customNotes`, `starred` (`bool`), `usedCount` (`int`), `masteredUntil` (`epochMs`), `updatedAt` (`ISO`).
 - **`localStorage` keys:**
   - `ca_vault_mains_v2` (primary offline cache; falls back to legacy `ca_vault_db_v1`)
   - `ca_vault_prefs_v2` (`theme`, `clozeBlur`, `lastUsedType`)

@@ -1,8 +1,10 @@
 {
   "version": 2,
   "app": "CA Vault (Mains Value-Addition)",
-  "exportedAt": "2026-12-24T03:56:58.353Z",
-  "deletedIds": {},
+  "exportedAt": "2026-12-24T03:57:39.170Z",
+  "deletedIds": {
+    "ca_sample_kimberley": "2026-12-24T03:57:37.894Z"
+  },
   "entries": [
     {
       "schemaVersion": 2,
@@ -608,37 +610,6 @@
       "usedCount": 0,
       "masteredUntil": 0,
       "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
-      "schemaVersion": 2,
-      "id": "ca_sample_kimberley",
-      "date": "2026-12-08",
-      "anchor": "Kimberley Process Plenary in New Delhi adopts four Administrative Decisions",
-      "type": "event",
-      "slots": [],
-      "bullets": [
-        "Strengthens supply-chain traceability and ethical sourcing standards for India's gems & jewellery export sector",
-        "Hosting the Kimberley Process Plenary in New Delhi underscores India's pivotal role as the world's leading diamond cutting and polishing hub."
-      ],
-      "nuance": "KPCS covers rough diamonds (conflict diamonds), NOT cut/polished jewellery retail directly",
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs2_20",
-        "gs3_1"
-      ],
-      "source": "Mudit Jain CAShorts",
-      "highlights": [
-        "New Delhi",
-        "4 Administrative Decisions"
-      ],
-      "customNotes": "",
-      "starred": false,
-      "usedCount": 0,
-      "masteredUntil": 0,
-      "updatedAt": "2026-12-09T07:12:36.349Z"
     },
     {
       "schemaVersion": 2,

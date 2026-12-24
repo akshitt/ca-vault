@@ -1,8 +1,10 @@
 {
   "version": 2,
   "app": "CA Vault (Mains Value-Addition)",
-  "exportedAt": "2026-12-24T03:57:39.170Z",
+  "exportedAt": "2026-12-24T03:57:51.000Z",
   "deletedIds": {
+    "ca_dc_ozrB5m3K856ccFtitnDytvTG": "2026-12-24T03:57:40.154Z",
+    "ca_dc_yJQyaygRCYwrvERwhZd34Nk1": "2026-12-24T03:57:46.912Z",
     "ca_sample_kimberley": "2026-12-24T03:57:37.894Z"
   },
   "entries": [
@@ -307,33 +309,6 @@
     },
     {
       "schemaVersion": 2,
-      "id": "ca_dc_ozrB5m3K856ccFtitnDytvTG",
-      "date": "2026-12-09",
-      "anchor": "CBIC orders provisional release of bulk Scotch at India-UK CETA rate",
-      "type": "event",
-      "slots": [],
-      "bullets": [
-        "The Central Board of Indirect Taxes and Customs (CBIC) told its field offices on 7 December 2026 to release seized bulk Scotch provisionally on a bond without security. Pending and future consignments may be assessed provisionally at the India-UK CETA's 75% rate where origin proof is in order. Customs had treated the shipments as beverage inputs dutiable at 150%."
-      ],
-      "nuance": "Provisional assessment lets goods clear on a bond now. Final duty is settled later, with interest on any shortfall.",
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs3_1",
-        "gs2_18"
-      ],
-      "source": "The Indian Express; The Hindu (reports on the CBIC instruction of 7 December 2026)",
-      "highlights": [],
-      "customNotes": "",
-      "starred": false,
-      "usedCount": 0,
-      "masteredUntil": 0,
-      "updatedAt": "2026-12-24T03:42:35.692Z"
-    },
-    {
-      "schemaVersion": 2,
       "id": "ca_dc_t1fHTv7AUBfnNIkWJCAmL3oH",
       "date": "2026-12-09",
       "anchor": "NASA's Nancy Grace Roman Space Telescope releases its first images",
@@ -576,34 +551,6 @@
         "gs2_13"
       ],
       "source": "The Hindu; National Center for Vector Borne Diseases Control, Ministry of Health and Family Welfare.",
-      "highlights": [],
-      "customNotes": "",
-      "starred": false,
-      "usedCount": 0,
-      "masteredUntil": 0,
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
-      "schemaVersion": 2,
-      "id": "ca_dc_yJQyaygRCYwrvERwhZd34Nk1",
-      "date": "2026-12-09",
-      "anchor": "SIPRI Top 100: three Indian firms earn 1% of world arms revenues",
-      "type": "event",
-      "slots": [],
-      "bullets": [
-        "The Stockholm International Peace Research Institute (SIPRI) released its 2025 Top 100 arms-producing and military services companies on 7 December 2026. Three Indian firms made the list: Hindustan Aeronautics (HAL), Bharat Electronics (BEL) and Mazagon Dock Shipbuilders (MDL). Their arms revenues rose 7.7% to $8.0 billion. That is 1% of the Top 100's record $766 billion."
-      ],
-      "nuance": "SIPRI's Top 100 ranks companies by arms revenues, which include sales at home. It is not a list of arms exporters.",
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs3_8",
-        "gs3_12",
-        "gs2_20"
-      ],
-      "source": "The Hindu; SIPRI fact sheet and press release (7 December 2026); PIB (Ministry of Defence).",
       "highlights": [],
       "customNotes": "",
       "starred": false,

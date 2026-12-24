@@ -39,3 +39,7 @@ Single-file UPSC/UPPSC Mains current-affairs vault and revision desk (vanilla HT
 - **Sync & warning UI:** `#syncNavPill` (topbar) + `#btnOpenSyncModal` (gear menu) open `#syncModalBackdrop`. Edits without a PAT trigger a prominent **Local only · Unsynced** warning pill (`dirtyLocal: true`) so local-only browser edits are never mistaken for GitHub backups. Pushes debounce (`700ms`/`1800ms`), skip no-op commits via `contentSignature`, and retry HTTP `409` conflicts up to 2×.
 - **UI invariants:** match existing CSS tokens (`--surface-card`, `--surface-muted`, `--border-subtle`, `--text-primary`, `--t-example-*`, `--t-committee-*`). Never add keyboard shortcut labels to new UI elements. Keep `ca_vault_gh_sync_v1` key name unchanged so existing browser PATs remain connected.
 - **Windows shell:** `python` is 3.9 (`py -3.11` available); use `@' ... '@ | python -` instead of inline quoted `-c`, and `;` instead of `&&` in PS 5.1.
+
+## PWA Setup (Online-Only)
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, and `screenshots/{wide,narrow}.png` enable mobile + desktop standalone install with Chrome Richer Install UI (`orientation: "any"`, `id: "/ca-vault/"`, shortcuts `#add`).
+- `sw.js` is strictly **network-only** (zero CacheStorage data on device), purges any legacy caches on `activate`, and powers the subtle Settings → **Install App** button, iOS Add-to-Home-Screen modal, and **Update ready → Reload** toast.

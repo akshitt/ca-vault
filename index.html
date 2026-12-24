@@ -42,10 +42,16 @@
       --shadow-card: 0 2px 10px rgba(24, 30, 36, 0.04);
       --shadow-modal: 0 22px 60px rgba(24, 30, 36, 0.18);
 
-      /* Highlight & Cloze Blur */
-      --hl-bg: rgba(246, 214, 120, 0.50);
-      --hl-border: rgba(209, 158, 42, 0.45);
+      /* Highlight & Cloze Blur (Yellow / Green / Red) */
+      --hl-bg: rgba(246, 214, 120, 0.48);
+      --hl-border: rgba(209, 158, 42, 0.55);
       --hl-text: #2A2310;
+      --hl-green-bg: rgba(134, 214, 158, 0.42);
+      --hl-green-border: rgba(48, 146, 82, 0.50);
+      --hl-green-text: #143320;
+      --hl-red-bg: rgba(244, 152, 152, 0.38);
+      --hl-red-border: rgba(200, 72, 72, 0.48);
+      --hl-red-text: #441616;
       --cloze-bg: rgba(130, 140, 152, 0.18);
       --cloze-blur: 6px;
 
@@ -100,9 +106,15 @@
       --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.26);
       --shadow-modal: 0 26px 70px rgba(0, 0, 0, 0.62);
 
-      --hl-bg: rgba(229, 189, 92, 0.26);
-      --hl-border: rgba(229, 189, 92, 0.44);
+      --hl-bg: rgba(229, 189, 92, 0.25);
+      --hl-border: rgba(229, 189, 92, 0.50);
       --hl-text: #F7E3AC;
+      --hl-green-bg: rgba(116, 199, 142, 0.22);
+      --hl-green-border: rgba(116, 199, 142, 0.48);
+      --hl-green-text: #C6F0D1;
+      --hl-red-bg: rgba(235, 118, 126, 0.22);
+      --hl-red-border: rgba(235, 118, 126, 0.50);
+      --hl-red-text: #F9C6CA;
       --cloze-bg: rgba(255, 255, 255, 0.09);
 
       --match-bg: rgba(166, 227, 161, 0.22);
@@ -1013,18 +1025,33 @@
 
     /* Highlights & Cloze Blur */
     mark.hl-pill {
+      display: inline;
       background: var(--hl-bg);
       color: var(--hl-text);
-      border-bottom: 1.5px solid var(--hl-border);
+      border: 1px solid var(--hl-border);
       padding: 0 3px;
       border-radius: 4px;
+      line-height: inherit;
+      vertical-align: baseline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
       cursor: pointer;
-      transition: filter 0.18s ease, background 0.18s ease;
+      transition: filter 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    mark.hl-pill.hl-green {
+      background: var(--hl-green-bg);
+      border-color: var(--hl-green-border);
+      color: var(--hl-green-text);
+    }
+    mark.hl-pill.hl-red {
+      background: var(--hl-red-bg);
+      border-color: var(--hl-red-border);
+      color: var(--hl-red-text);
     }
     body.cloze-on mark.hl-pill:not(.revealed) {
       filter: blur(var(--cloze-blur));
       background: var(--cloze-bg);
-      border-bottom-color: transparent;
+      border-color: transparent;
       user-select: none;
     }
     body.cloze-on mark.hl-pill:not(.revealed):hover {
@@ -1033,15 +1060,14 @@
     .hl-float {
       position: fixed;
       z-index: 200;
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
-      background: var(--accent-bg);
-      color: var(--accent-ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
       box-shadow: var(--shadow-capsule);
       opacity: 0;
       pointer-events: none;
@@ -1049,6 +1075,19 @@
       transition: opacity 0.14s ease, transform 0.14s ease;
     }
     .hl-float.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .hl-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .hl-swatch:hover { transform: scale(1.14); }
+    .hl-swatch[data-hl-color="yellow"] { background: #E9C65B; border-color: #B98E1D; }
+    .hl-swatch[data-hl-color="green"]  { background: #6FC48A; border-color: #2F8A4D; }
+    .hl-swatch[data-hl-color="red"]    { background: #E67D84; border-color: #B8424A; }
 
     /* Empty State */
     .empty-box {
@@ -1573,8 +1612,12 @@
   <!-- Main 3-Stage Spatial Canvas -->
   <main class="stage-wrap" id="stageRoot"></main>
 
-  <!-- Floating Highlight Button (Select + A) -->
-  <button class="hl-float" id="hlFloatBtn">Highlight (A)</button>
+  <!-- Floating Highlight Palette -->
+  <div class="hl-float" id="hlFloatBtn" role="toolbar" aria-label="Highlight color">
+    <button type="button" class="hl-swatch" data-hl-color="yellow" aria-label="Yellow highlight"></button>
+    <button type="button" class="hl-swatch" data-hl-color="green" aria-label="Green highlight"></button>
+    <button type="button" class="hl-swatch" data-hl-color="red" aria-label="Red highlight"></button>
+  </div>
 
   <!-- 15-Second Handpicked "+ Add Fact" Modal -->
   <div class="modal-backdrop" id="factModalBackdrop">
@@ -1674,9 +1717,9 @@
       <div class="modal-body" style="gap:2px;">
         <div class="shortcut-row"><span>Add handpicked Mains fact</span><kbd>N</kbd></div>
         <div class="shortcut-row"><span>Search vault</span><kbd>/</kbd></div>
-        <div class="shortcut-row"><span>Highlight selected text</span><kbd>A</kbd></div>
+        <div class="shortcut-row"><span>Highlight selected (Yellow / Green / Red)</span><span><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span></div>
         <div class="shortcut-row"><span>Toggle Cloze Blur</span><kbd>B</kbd></div>
-        <div class="shortcut-row"><span>Toggle Light / Dark theme</span><kbd>D</kbd></div>
+        <div class="shortcut-row"><span>Toggle Light / Dark theme (no selection)</span><kbd>D</kbd></div>
         <div class="shortcut-row"><span>Step back / Close modal</span><kbd>Esc</kbd></div>
         <div class="shortcut-row"><span>Quick prefix in bullets</span><span><kbd>Alt+1</kbd> <kbd>Alt+2</kbd> <kbd>Alt+3</kbd></span></div>
       </div>
@@ -1969,9 +2012,7 @@
         if (traps.length) nuance = traps.join(' | ');
       }
 
-      const highlights = Array.isArray(src.highlights)
-        ? uniq(src.highlights.map(h => (typeof h === 'string' ? h.trim() : (h && h.text ? String(h.text).trim() : ''))).filter(Boolean))
-        : [];
+      const highlights = normalizeHighlights(src.highlights);
 
       const customNotes = typeof src.customNotes === 'string'
         ? src.customNotes
@@ -2106,7 +2147,7 @@
           const tb = entryTsMs(b);
           if (tb > ta) out.push(b);
           else if (ta > tb) out.push(a);
-          else out.push({ ...a, highlights: uniq([...(a.highlights || []), ...(b.highlights || [])]) });
+          else out.push({ ...a, highlights: mergeHighlightLists(a.highlights, b.highlights) });
         }
       });
 
@@ -2734,19 +2775,93 @@
       });
     }
 
+    const VALID_HL_COLORS = new Set(['yellow', 'green', 'red']);
+
+    function hlItemText(h) {
+      if (typeof h === 'string') return h.trim();
+      if (h && typeof h === 'object' && h.text) return String(h.text).trim();
+      return '';
+    }
+
+    function hlItemColor(h) {
+      const c = h && typeof h === 'object' ? String(h.color || '').toLowerCase() : 'yellow';
+      return VALID_HL_COLORS.has(c) ? c : 'yellow';
+    }
+
+    function makeHlItem(text, color = 'yellow') {
+      const t = String(text || '').trim();
+      const c = VALID_HL_COLORS.has(color) ? color : 'yellow';
+      return c === 'yellow' ? t : { text: t, color: c };
+    }
+
+    function normalizeHighlights(raw) {
+      if (!Array.isArray(raw)) return [];
+      const seen = new Map();
+      raw.forEach(item => {
+        const text = hlItemText(item);
+        if (!text) return;
+        const key = text.toLowerCase();
+        const color = hlItemColor(item);
+        seen.set(key, makeHlItem(text, color));
+      });
+      return Array.from(seen.values());
+    }
+
+    function mergeHighlightLists(listA, listB) {
+      return normalizeHighlights([...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])]);
+    }
+
+    function isWordChar(ch) {
+      return Boolean(ch && /[A-Za-z0-9_]/.test(ch));
+    }
+
     function renderHighlightable(text, highlights) {
-      let safe = esc(text);
-      if (highlights && highlights.length) {
-        const sorted = [...highlights].sort((a, b) => b.length - a.length);
-        sorted.forEach(h => {
-          if (!h || h.length < 2) return;
-          const escH = esc(h).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          try {
-            safe = safe.replace(new RegExp(escH, 'gi'), m => `<mark class="hl-pill">${m}</mark>`);
-          } catch (_) {}
-        });
-      }
-      return safe;
+      const src = String(text ?? '');
+      const items = normalizeHighlights(highlights).filter(h => hlItemText(h).length >= 2);
+      if (!items.length || !src) return esc(src);
+
+      const lower = src.toLowerCase();
+      const candidates = items
+        .map(h => ({ text: hlItemText(h), color: hlItemColor(h) }))
+        .sort((a, b) => b.text.length - a.text.length);
+
+      const ranges = [];
+      candidates.forEach(({ text: needle, color }) => {
+        const nLow = needle.toLowerCase();
+        const nLen = needle.length;
+        const needLeftBoundary = isWordChar(needle[0]);
+        const needRightBoundary = isWordChar(needle[nLen - 1]);
+        let pos = 0;
+        while (pos <= lower.length - nLen) {
+          const idx = lower.indexOf(nLow, pos);
+          if (idx === -1) break;
+          const end = idx + nLen;
+          const leftOk = !needLeftBoundary || idx === 0 || !isWordChar(src[idx - 1]);
+          const rightOk = !needRightBoundary || end === src.length || !isWordChar(src[end]);
+          if (leftOk && rightOk) {
+            let overlaps = false;
+            for (let i = 0; i < ranges.length; i++) {
+              if (idx < ranges[i].end && end > ranges[i].start) { overlaps = true; break; }
+            }
+            if (!overlaps) ranges.push({ start: idx, end, color });
+          }
+          pos = idx + 1;
+        }
+      });
+
+      if (!ranges.length) return esc(src);
+      ranges.sort((a, b) => a.start - b.start);
+
+      let out = '';
+      let cursor = 0;
+      ranges.forEach(r => {
+        if (r.start > cursor) out += esc(src.slice(cursor, r.start));
+        const cls = r.color === 'yellow' ? 'hl-pill' : `hl-pill hl-${r.color}`;
+        out += `<mark class="${cls}">${esc(src.slice(r.start, r.end))}</mark>`;
+        cursor = r.end;
+      });
+      if (cursor < src.length) out += esc(src.slice(cursor));
+      return out;
     }
 
     function formatBulletHTML(line, highlights) {
@@ -3844,7 +3959,7 @@
     }
 
     /* =========================================================
-       8. SELECT + A PERSISTENT HIGHLIGHTING
+       8. SELECT + A/S/D PERSISTENT 3-COLOR HIGHLIGHTING
        ========================================================= */
     function checkSelection() {
       const floatBtn = document.getElementById('hlFloatBtn');
@@ -3857,22 +3972,37 @@
       if (!zone) { state.pendingHighlight = null; floatBtn.classList.remove('show'); return; }
       const rect = sel.getRangeAt(0).getBoundingClientRect();
       state.pendingHighlight = { entryId: zone.dataset.hlZone, text };
-      floatBtn.style.left = Math.max(12, Math.min(window.innerWidth - 130, rect.left + rect.width / 2 - 52)) + 'px';
-      floatBtn.style.top = Math.max(60, rect.top - 38) + 'px';
+      floatBtn.style.left = Math.max(12, Math.min(window.innerWidth - 110, rect.left + rect.width / 2 - 48)) + 'px';
+      floatBtn.style.top = Math.max(60, rect.top - 40) + 'px';
       floatBtn.classList.add('show');
     }
 
-    function applyPendingHighlight() {
+    function applyPendingHighlight(color = 'yellow') {
       if (!state.pendingHighlight) return false;
+      const targetColor = VALID_HL_COLORS.has(color) ? color : 'yellow';
       const { entryId, text } = state.pendingHighlight;
       const e = state.entries.find(x => x.id === entryId);
-      if (e && !e.highlights.includes(text)) {
-        e.highlights.push(text);
+      if (e) {
+        e.highlights = normalizeHighlights(e.highlights);
+        const key = text.toLowerCase();
+        const idx = e.highlights.findIndex(h => hlItemText(h).toLowerCase() === key);
+        if (idx !== -1) {
+          const prevColor = hlItemColor(e.highlights[idx]);
+          if (prevColor === targetColor) {
+            e.highlights.splice(idx, 1);
+            toast('Highlight removed');
+          } else {
+            e.highlights[idx] = makeHlItem(hlItemText(e.highlights[idx]), targetColor);
+            toast(`Switched to ${targetColor}`);
+          }
+        } else {
+          e.highlights.push(makeHlItem(text, targetColor));
+          toast(`Highlighted (${targetColor})`);
+        }
         touchEntry(e);
         persist();
         state._skipStageFade = true;
         render();
-        toast('Highlighted');
       }
       state.pendingHighlight = null;
       document.getElementById('hlFloatBtn').classList.remove('show');
@@ -4046,9 +4176,14 @@
         });
       });
 
-      // Selection Highlight
+      // Selection Highlight (3-color palette)
       document.addEventListener('mouseup', () => setTimeout(checkSelection, 10));
-      document.getElementById('hlFloatBtn').addEventListener('mousedown', e => { e.preventDefault(); applyPendingHighlight(); });
+      document.getElementById('hlFloatBtn').addEventListener('mousedown', e => {
+        const swatch = e.target.closest('[data-hl-color]');
+        if (!swatch) return;
+        e.preventDefault();
+        applyPendingHighlight(swatch.dataset.hlColor);
+      });
 
       // Global Shortcuts
       document.addEventListener('keydown', e => {
@@ -4080,11 +4215,15 @@
         }
         if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
 
-        if (e.key === 'a' || e.key === 'A') { if (applyPendingHighlight()) e.preventDefault(); }
+        if (e.key === 'a' || e.key === 'A') { if (applyPendingHighlight('yellow')) e.preventDefault(); }
+        else if (e.key === 's' || e.key === 'S') { if (applyPendingHighlight('green')) e.preventDefault(); }
+        else if (e.key === 'd' || e.key === 'D') {
+          if (applyPendingHighlight('red')) e.preventDefault();
+          else toggleTheme();
+        }
         else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); document.getElementById('btnAddFact').click(); }
         else if (e.key === '/') { e.preventDefault(); searchInp.focus(); }
         else if (e.key === 'b' || e.key === 'B') { toggleCloze(); }
-        else if (e.key === 'd' || e.key === 'D') { toggleTheme(); }
         else if (e.key === '?') { document.getElementById('shortcutsModalBackdrop').classList.add('open'); }
       });
 

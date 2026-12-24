@@ -1719,7 +1719,7 @@
       <div class="top-search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="globalSearch" type="text" placeholder="Search facts, cases, committees, stats..." autocomplete="off" />
-        <button class="search-clear" id="clearSearchBtn" title="Clear search">✕</button>
+        <button class="search-clear" id="clearSearchBtn" title="Clear search" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="topbar-right">
@@ -1755,13 +1755,6 @@
               </span>
               <span class="settings-state" id="syncMenuState">Add key</span>
             </button>
-            <button class="settings-item" id="btnExportBackup">
-              <span class="settings-item-left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Backup data.json</span>
-              </span>
-              <span class="settings-state">↓</span>
-            </button>
             <button class="settings-item is-hidden" id="btnInstallApp" type="button">
               <span class="settings-item-left">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
@@ -1769,12 +1762,12 @@
               </span>
               <span class="settings-state">Add</span>
             </button>
-            <button class="settings-item" id="btnOpenShortcuts">
+            <button class="settings-item" id="btnOpenShortcuts" type="button">
               <span class="settings-item-left">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <span>Shortcuts</span>
               </span>
-              <span class="settings-state">?</span>
+              <span class="settings-state">View</span>
             </button>
             <div class="settings-sep"></div>
             <div class="save-status-line">
@@ -1802,7 +1795,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="factModalTitle">
       <div class="modal-head">
         <span class="modal-title" id="factModalTitle">+ Add Mains Fact</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeFactModal" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeFactModal" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="field">
@@ -1846,7 +1839,7 @@
           <div class="tag-picker-grid" id="modalTagGrid"></div>
         </div>
 
-        <button type="button" class="more-toggle" id="btnToggleMore">▸ + Optional (Counter / Nuance · Source · Date)</button>
+        <button type="button" class="more-toggle" id="btnToggleMore" style="display:inline-flex;align-items:center;gap:6px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span>Optional (Counter / Nuance · Source · Date)</span></button>
         <div class="more-fields" id="moreFieldsWrap">
           <div class="field">
             <div class="field-label"><span>Counter / Limitation (While X, Y)</span></div>
@@ -1879,7 +1872,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recallModalTitle">
       <div class="modal-head">
         <span class="modal-title" id="recallModalTitle">Active Recall Check</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeRecallModal" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeRecallModal" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body" id="recallModalBody"></div>
     </div>
@@ -1890,7 +1883,7 @@
     <div class="modal modal-sm" role="dialog" aria-modal="true">
       <div class="modal-head">
         <span class="modal-title">Keyboard Shortcuts</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeShortcutsModal" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeShortcutsModal" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body" style="gap:2px;">
         <div class="shortcut-row"><span>Add handpicked Mains fact</span><kbd>N</kbd></div>
@@ -1911,7 +1904,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" style="max-width:440px;">
       <div class="modal-head">
         <span class="modal-title" id="syncModalTitle">Cloud Access</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="sync-card" id="syncStatusCard">
@@ -3724,9 +3717,9 @@
               <button class="mini-btn" data-use="${esc(e.id)}" title="Mark used in an AWP answer (track rotation)">Used ${e.usedCount}×</button>
               <button class="mini-btn" data-copy="${esc(e.id)}" title="Copy ready-to-use answer bullet">Copy</button>
               <button class="mini-btn" data-recall="${esc(e.id)}" title="Offline keyword-diff active recall">Recall</button>
-              <button class="mini-btn ${e.starred ? 'starred' : ''}" data-star="${esc(e.id)}" title="Star">${e.starred ? '★' : '☆'}</button>
+              <button class="mini-btn ${e.starred ? 'starred' : ''}" data-star="${esc(e.id)}" title="Star" style="display:inline-flex;align-items:center;justify-content:center;">${e.starred ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'}</button>
               <button class="mini-btn" data-edit="${esc(e.id)}" title="Edit">Edit</button>
-              <button class="mini-btn" data-del="${esc(e.id)}" title="Delete">✕</button>
+              <button class="mini-btn" data-del="${esc(e.id)}" title="Delete" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
             </div>
           </div>
 
@@ -3769,7 +3762,7 @@
           const lines = [`• ${e.anchor}${e.source ? ` (${e.source})` : ''}`, ...e.bullets.map(b => `  ${b}`)];
           if (e.nuance) lines.push(`  [Nuance: ${e.nuance}]`);
           navigator.clipboard?.writeText(lines.join('\n')).then(() => {
-            btn.textContent = 'Copied ✓';
+            btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:4px;">Copied <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>';
             btn.classList.add('copied');
             setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1200);
           });
@@ -3898,9 +3891,9 @@
       const moreWrap = document.getElementById('moreFieldsWrap');
       const hasMore = Boolean(existing && (existing.nuance || existing.source));
       moreWrap.classList.toggle('open', hasMore);
-      document.getElementById('btnToggleMore').textContent = hasMore
-        ? '▾ Hide Optional Fields'
-        : '▸ + Optional (Counter / Nuance · Source · Date)';
+      document.getElementById('btnToggleMore').innerHTML = hasMore
+        ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><span>Hide Optional Fields</span>'
+        : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span>Optional (Counter / Nuance · Source · Date)</span>';
 
       renderModalControls();
       document.getElementById('factModalBackdrop').classList.add('open');
@@ -4380,17 +4373,6 @@
         pop.classList.remove('open');
         document.getElementById('shortcutsModalBackdrop').classList.add('open');
       });
-      document.getElementById('btnExportBackup').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `ca-vault-backup-${todayStr()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        pop.classList.remove('open');
-        toast('Exported backup JSON');
-      });
-
       // Fact Modal events
       const closeFact = () => document.getElementById('factModalBackdrop').classList.remove('open');
       document.getElementById('closeFactModal').addEventListener('click', closeFact);
@@ -4399,9 +4381,9 @@
       document.getElementById('btnToggleMore').addEventListener('click', () => {
         const w = document.getElementById('moreFieldsWrap');
         const open = w.classList.toggle('open');
-        document.getElementById('btnToggleMore').textContent = open
-          ? '▾ Hide Optional Fields'
-          : '▸ + Optional (Counter / Nuance · Source · Date)';
+        document.getElementById('btnToggleMore').innerHTML = open
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg><span>Hide Optional Fields</span>'
+          : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span>Optional (Counter / Nuance · Source · Date)</span>';
       });
       document.querySelectorAll('.prefix-chip').forEach(c => {
         c.addEventListener('click', () => applyBulletPrefix(c.dataset.prefix));
@@ -4498,7 +4480,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="iosInstallModalTitle" style="max-width:420px;">
       <div class="modal-head">
         <h3 id="iosInstallModalTitle">Install CA Vault</h3>
-        <button class="btn btn-icon" id="closeIosInstallModal" type="button" aria-label="Close">×</button>
+        <button class="btn btn-icon" id="closeIosInstallModal" type="button" aria-label="Close" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="modal-body" style="padding:18px 20px;line-height:1.55;font-size:14px;">
         <p style="margin:0 0 10px;">Tap the <strong>Share</strong> icon in Safari, then choose <strong>Add to Home Screen</strong>.</p>
@@ -4511,7 +4493,7 @@
   <div class="sw-update-toast" id="swUpdateToast" role="status" aria-live="polite">
     <span>Update ready</span>
     <button type="button" class="sw-update-btn" id="swUpdateReloadBtn">Reload</button>
-    <button type="button" class="sw-update-dismiss" id="swUpdateDismissBtn" aria-label="Dismiss">×</button>
+    <button type="button" class="sw-update-dismiss" id="swUpdateDismissBtn" aria-label="Dismiss" style="display:inline-flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
 
   <script>

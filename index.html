@@ -423,6 +423,7 @@
       width: 100%;
     }
     .hub-circle {
+      position: relative;
       width: 192px;
       height: 192px;
       border-radius: 50%;
@@ -438,14 +439,58 @@
       cursor: pointer;
       color: var(--text-primary);
       font-family: inherit;
-      transition: transform 0.32s var(--ease-paper),
-                  opacity 0.26s ease,
-                  box-shadow 0.26s ease,
-                  border-color 0.22s ease;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: circleEnter 0.62s cubic-bezier(0.22, 1.08, 0.36, 1) forwards,
+                 circleFloat var(--float-dur, 6.2s) ease-in-out var(--float-delay, 0.8s) infinite;
+      animation-delay: calc(var(--ci, 0) * 65ms), calc(0.75s + var(--ci, 0) * 0.45s);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.32s ease,
+                  box-shadow 0.34s ease,
+                  border-color 0.26s ease;
+    }
+    .hub-circle::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid var(--p-stroke);
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.36s ease, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hub-cluster:hover .hub-circle:not(:hover) {
+      opacity: 0.72;
+      transform: scale(0.96);
+    }
+    .hub-cluster.exiting .hub-circle:not(.chosen) {
+      animation: none !important;
+      opacity: 0;
     }
     .hub-circle:hover {
-      transform: translateY(-5px) scale(1.035);
+      animation-play-state: running, paused;
+      transform: translateY(-7px) scale(1.045);
       box-shadow: var(--shadow-circle-hv);
+      z-index: 5;
+    }
+    .hub-circle:hover::after {
+      opacity: 0.38;
+      transform: scale(1.06);
+    }
+    @keyframes circleEnter {
+      from {
+        opacity: 0;
+        transform: translate(var(--from-x, 0px), var(--from-y, 24px)) scale(0.76);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0px, 0px) scale(1);
+      }
+    }
+    @keyframes circleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
     }
     .bubble-ghost-layer {
       position: fixed;
@@ -457,21 +502,46 @@
     .hub-circle.bubble-ghost {
       position: fixed;
       pointer-events: none;
-      will-change: transform, opacity;
-      animation: bubbleFloatOut 0.43s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: var(--b-delay, 0ms);
+      opacity: 1;
+      will-change: transform, opacity, filter;
+      animation: bubbleFloatOut 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+      animation-delay: var(--b-delay, 0ms) !important;
     }
+    .hub-circle.bubble-ghost::after { display: none; }
     @keyframes bubbleFloatOut {
       0%   { opacity: 1; transform: translate(0px, 0px) scale(1); filter: blur(0px); }
-      22%  { opacity: 0.96; transform: translate(calc(var(--ex-x, 0px) * 0.22), calc(var(--ex-y, 0px) * 0.22 - 8px)) scale(1.06); filter: blur(0px); }
-      100% { opacity: 0; transform: translate(var(--ex-x, 0px), var(--ex-y, 0px)) scale(0.68); filter: blur(2.2px); }
+      20%  { opacity: 0.94; transform: translate(calc(var(--ex-x, 0px) * 0.16), calc(var(--ex-y, 0px) * 0.16)) scale(1.04); filter: blur(0px); }
+      100% { opacity: 0; transform: translate(var(--ex-x, 0px), var(--ex-y, 0px)) scale(0.56); filter: blur(4px); }
     }
-    .hub-cluster.exiting .hub-circle.chosen {
-      opacity: 1;
-      z-index: 30;
-      transform: translate(var(--cx-x, 0px), var(--cx-y, 0px)) scale(0.80);
+    .hub-circle.chosen-ghost {
+      position: fixed;
       pointer-events: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1.12, 0.36, 1);
+      z-index: 35;
+      opacity: 1;
+      will-change: transform, opacity;
+      transition: transform 0.46s cubic-bezier(0.22, 1.04, 0.36, 1),
+                  box-shadow 0.42s ease,
+                  border-color 0.32s ease;
+    }
+    .hub-circle.chosen-ghost::after { display: none; }
+    .hub-cluster.exiting .hub-circle.chosen {
+      animation: none !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hub-ripple {
+      position: fixed;
+      border-radius: 50%;
+      border: 1.5px solid var(--p-stroke, var(--border-strong));
+      pointer-events: none;
+      z-index: 28;
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0.75;
+      animation: hubRippleOut 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes hubRippleOut {
+      0%   { transform: translate(-50%, -50%) scale(0.72); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
     }
     .stage-anim.no-fade { animation: none !important; }
     .hub-title {
@@ -562,34 +632,43 @@
     .spoke-path {
       fill: none;
       stroke: var(--p-spoke);
-      stroke-width: 1.5;
+      stroke-width: 1.6;
       stroke-linecap: round;
       opacity: 0;
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
-      animation: spokeDraw 0.32s var(--ease-paper) forwards;
-      animation-delay: calc(var(--i, 0) * 29ms + 40ms);
-      transition: stroke-width 0.21s ease, opacity 0.24s ease, stroke-dashoffset 0.24s ease;
+      animation: spokeDraw 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 58ms + 60ms);
+      transition: stroke-width 0.24s ease, opacity 0.28s ease, stroke-dashoffset 0.34s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .spoke-path.lit {
-      stroke-width: 2.3;
+      stroke-width: 2.5;
       opacity: 1;
     }
     @keyframes spokeDraw {
-      from { stroke-dashoffset: 100; opacity: 0; }
-      to   { stroke-dashoffset: 0; opacity: 0.72; }
+      0%   { stroke-dashoffset: 100; opacity: 0; }
+      25%  { opacity: 0.65; }
+      100% { stroke-dashoffset: 0; opacity: 0.78; }
     }
     @keyframes hubBloom {
-      from { transform: translate(-50%, -50%) scale(0.93); opacity: 0.92; }
-      to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      0%   { transform: translate(-50%, -50%) scale(0.90); opacity: 0.85; box-shadow: 0 0 0 0 var(--p-bg); }
+      60%  { transform: translate(-50%, -50%) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
     }
     @keyframes pillBloom {
-      from {
+      0% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--in-x, 0px)), calc(-50% + var(--in-y, 0px))) scale(0.86);
+        filter: blur(2px);
+        transform: translate(calc(-50% + var(--in-x, 0px)), calc(-50% + var(--in-y, 0px))) scale(0.32);
       }
-      to {
+      62% {
         opacity: 1;
+        filter: blur(0px);
+        transform: translate(calc(-50% - var(--in-x, 0px) * 0.04), calc(-50% - var(--in-y, 0px) * 0.04)) scale(1.045);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
         transform: translate(-50%, -50%) scale(1);
       }
     }
@@ -599,8 +678,8 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 152px;
-      height: 152px;
+      width: 158px;
+      height: 158px;
       border-radius: 50%;
       background: var(--p-bg);
       border: 1.5px solid var(--p-stroke);
@@ -614,67 +693,90 @@
       cursor: pointer;
       z-index: 12;
       font-family: inherit;
-      animation: hubBloom 0.27s var(--ease-paper) both;
-      transition: transform 0.29s var(--ease-paper), opacity 0.24s ease, box-shadow 0.27s ease;
+      animation: hubBloom 0.44s cubic-bezier(0.22, 1.08, 0.36, 1) both;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, box-shadow 0.30s ease;
     }
-    .center-hub:hover { transform: translate(-50%, -50%) scale(1.04); box-shadow: var(--shadow-circle-hv); }
+    .center-hub::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid var(--p-stroke);
+      opacity: 0;
+      transform: scale(0.86);
+      pointer-events: none;
+      animation: centerHalo 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+    }
+    @keyframes centerHalo {
+      0%   { opacity: 0.55; transform: scale(0.84); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+    .center-hub:hover { transform: translate(-50%, -50%) scale(1.05); box-shadow: var(--shadow-circle-hv); }
     .center-hub .hub-title { font-size: 21px; margin-bottom: 3px; }
     .center-hub .hub-sub { font-size: 10.8px; margin-bottom: 7px; }
     .center-hub-hint { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
 
-    /* Spoke Syllabus Pills with Smooth Opening & Hover Elongation */
+    /* Spoke Syllabus Petals with Smooth Lotus Opening & Hover Elongation */
     .spoke-node {
       position: absolute;
       transform: translate(-50%, -50%);
       z-index: 15;
       opacity: 0;
-      animation: pillBloom 0.32s var(--ease-paper) forwards;
-      animation-delay: calc(var(--i, 0) * 29ms + 73ms);
-      transition: z-index 0s linear 0.24s, transform 0.29s var(--ease-paper), opacity 0.24s ease;
+      will-change: transform, opacity;
+      animation: pillBloom 0.56s cubic-bezier(0.22, 1.08, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 58ms + 145ms);
+      transition: z-index 0s linear 0.24s, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
     .spoke-node:hover, .spoke-node:focus-within {
       z-index: 60;
-      transition: z-index 0s linear 0s, transform 0.29s var(--ease-paper), opacity 0.24s ease;
+      transition: z-index 0s linear 0s, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
-    /* Smooth Float-Out & Fade Exit (Back / View All) */
+    /* Smooth Reverse Petal-Fold Exit (Back / View All) */
     .spoke-canvas.exiting .spoke-path {
-      animation: none;
+      animation: none !important;
       stroke-dashoffset: 100;
       opacity: 0;
+      transition: stroke-dashoffset 0.30s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease;
     }
     .spoke-canvas.exiting .center-hub {
-      animation: none;
+      animation: none !important;
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.86);
+      transform: translate(-50%, -50%) scale(0.84);
       pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease;
     }
     .spoke-canvas.exiting .spoke-node {
-      animation: none;
+      animation: none !important;
       opacity: 0;
-      transform: translate(calc(-50% + var(--out-x, 0px)), calc(-50% + var(--out-y, 0px))) scale(0.86);
+      filter: blur(2px);
+      transform: translate(calc(-50% + var(--in-x, 0px) * 0.65), calc(-50% + var(--in-y, 0px) * 0.65)) scale(0.42);
       pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease, filter 0.26s ease;
     }
 
-    /* Smooth Center-Glide & Push-Out Transition (Clicked Node → Center) */
+    /* Smooth Center-Glide & Radial Push-Out Transition (Clicked Petal → Center) */
     .spoke-canvas.focusing .spoke-path {
-      animation: none;
+      animation: none !important;
       opacity: 0;
-      transition: opacity 0.16s ease;
+      stroke-dashoffset: 100;
+      transition: opacity 0.22s ease, stroke-dashoffset 0.28s ease;
     }
     .spoke-canvas.focusing .center-hub.push-out {
-      animation: none;
+      animation: none !important;
       opacity: 0;
-      transform: translate(calc(-50% + var(--push-x, 0px)), calc(-50% + var(--push-y, 0px))) scale(0.78);
+      filter: blur(3px);
+      transform: translate(calc(-50% + var(--push-x, 0px)), calc(-50% + var(--push-y, 0px))) scale(0.68);
       pointer-events: none;
-      transition: transform 0.29s var(--ease-paper), opacity 0.24s ease;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease, filter 0.32s ease;
     }
     .spoke-canvas.focusing .spoke-node.push-out {
-      animation: none;
+      animation: none !important;
       opacity: 0;
-      transform: translate(calc(-50% + var(--push-x, 0px)), calc(-50% + var(--push-y, 0px))) scale(0.80);
+      filter: blur(2.5px);
+      transform: translate(calc(-50% + var(--push-x, 0px)), calc(-50% + var(--push-y, 0px))) scale(0.66);
       pointer-events: none;
-      transition: transform 0.29s var(--ease-paper), opacity 0.24s ease;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease, filter 0.32s ease;
     }
     .spoke-canvas.focusing .spoke-node.chosen {
       animation: none;
@@ -682,7 +784,7 @@
       z-index: 40;
       transform: translate(calc(-50% + var(--to-cx, 0px)), calc(-50% + var(--to-cy, 0px))) scale(1.04);
       pointer-events: none;
-      transition: transform 0.29s var(--ease-paper);
+      transition: transform 0.44s cubic-bezier(0.22, 1.06, 0.36, 1);
     }
     .spoke-pill {
       display: flex;
@@ -1532,6 +1634,18 @@
       .sync-nav-pill { padding: 0 9px; font-size: 11.2px; height: 28px; }
       .sync-nav-pill .sync-nav-label-long { display: none; }
     }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .fact-list > .fact-card {
+      animation: cardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .fact-list > .fact-card:nth-child(2) { animation-delay: 40ms; }
+    .fact-list > .fact-card:nth-child(3) { animation-delay: 80ms; }
+    .fact-list > .fact-card:nth-child(4) { animation-delay: 120ms; }
+    .fact-list > .fact-card:nth-child(n+5) { animation-delay: 150ms; }
   </style>
 </head>
 <body>
@@ -1547,7 +1661,6 @@
       <div class="top-search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="globalSearch" type="text" placeholder="Search facts, cases, committees, stats..." autocomplete="off" />
-        <span class="search-kbd" id="searchKbd">/</span>
         <button class="search-clear" id="clearSearchBtn" title="Clear search">✕</button>
       </div>
 
@@ -1556,7 +1669,7 @@
           <span class="sync-nav-dot" aria-hidden="true"></span>
           <span id="syncNavLabel">Sync</span>
         </button>
-        <button class="btn btn-primary" id="btnAddFact" title="Add Handpicked Fact (N)">+ Add Fact</button>
+        <button class="btn btn-primary" id="btnAddFact" title="Add Fact">+ Add Fact</button>
         <div class="settings-wrap">
           <button class="btn btn-icon" id="btnSettingsGear" title="Settings" aria-label="Settings">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
@@ -1624,7 +1737,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="factModalTitle">
       <div class="modal-head">
         <span class="modal-title" id="factModalTitle">+ Add Mains Fact</span>
-        <button class="btn btn-ghost btn-sm" id="closeFactModal">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeFactModal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div class="field">
@@ -1633,7 +1746,7 @@
         </div>
 
         <div class="field">
-          <div class="field-label"><span>Answer Slot <span style="font-weight:400;text-transform:none;opacity:0.75;">(optional — or type [Intro] / [WF] / [Diag] inside a line)</span></span></div>
+          <div class="field-label"><span>Answer Slot <span style="font-weight:400;text-transform:none;opacity:0.65;">(optional)</span></span></div>
           <div class="seg-bar" id="modalSlotBar"></div>
         </div>
 
@@ -1646,9 +1759,9 @@
           <div class="field-label">
             <span>3. Ready-to-Use Mains Lines (1–3)</span>
             <span class="chip-row">
-              <button type="button" class="prefix-chip" data-prefix="→" title="Alt+1">→</button>
-              <button type="button" class="prefix-chip" data-prefix="↳" title="Alt+2">↳</button>
-              <button type="button" class="prefix-chip" data-prefix="Ex>" title="Alt+3">Ex&gt;</button>
+              <button type="button" class="prefix-chip" data-prefix="→" title="Outcome arrow">→</button>
+              <button type="button" class="prefix-chip" data-prefix="↳" title="Sub-point">↳</button>
+              <button type="button" class="prefix-chip" data-prefix="Ex>" title="Example">Ex&gt;</button>
             </span>
           </div>
           <div class="textarea-mic-wrap">
@@ -1661,7 +1774,7 @@
 
         <div class="field">
           <div class="field-label">
-            <span>4. Syllabus Spokes (Cross-tag freely)</span>
+            <span>4. Syllabus Topics</span>
             <span id="modalDerivedPapers" style="text-transform:none;font-weight:600;"></span>
           </div>
           <div class="seg-bar" id="modalPaperTabs" style="margin-bottom:4px;"></div>
@@ -1687,7 +1800,7 @@
         </div>
       </div>
       <div class="modal-foot">
-        <span style="font-size:11.5px;color:var(--text-muted);"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save</span>
+        <span></span>
         <div style="display:flex;gap:8px;">
           <button class="btn" id="cancelFactModal">Cancel</button>
           <button class="btn btn-primary" id="saveFactBtn">Save Fact</button>
@@ -1701,7 +1814,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recallModalTitle">
       <div class="modal-head">
         <span class="modal-title" id="recallModalTitle">Active Recall Check</span>
-        <button class="btn btn-ghost btn-sm" id="closeRecallModal">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeRecallModal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" id="recallModalBody"></div>
     </div>
@@ -1712,7 +1825,7 @@
     <div class="modal modal-sm" role="dialog" aria-modal="true">
       <div class="modal-head">
         <span class="modal-title">Keyboard Shortcuts</span>
-        <button class="btn btn-ghost btn-sm" id="closeShortcutsModal">✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeShortcutsModal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" style="gap:2px;">
         <div class="shortcut-row"><span>Add handpicked Mains fact</span><kbd>N</kbd></div>
@@ -1727,6 +1840,58 @@
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- GitHub Cloud Sync Modal -->
+  <div class="modal-backdrop" id="syncModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" style="max-width:490px;">
+      <div class="modal-head">
+        <span class="modal-title" id="syncModalTitle">GitHub Sync</span>
+        <button class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sync-card" id="syncStatusCard">
+          <div class="sync-card-head">
+            <span class="sync-card-title">Cloud Database</span>
+            <span class="sync-pill" id="syncModalPill">Checking…</span>
+          </div>
+          <p class="sync-desc" id="syncModalDesc">
+            Pulls latest facts, highlights, notes, and deletions from GitHub automatically so phone and laptop stay aligned.
+          </p>
+          <div class="sync-unsynced-note" id="syncUnsyncedNote">
+            You have local changes stored only in this browser. Connect a GitHub token below to back them up to <code>akshitt/ca-vault</code>.
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSyncNow">Sync Now</button>
+            <span class="sync-meta" id="syncModalMeta"></span>
+          </div>
+        </div>
+
+        <div class="sync-card" id="ghTokenCard">
+          <div class="sync-card-head">
+            <span class="sync-card-title">GitHub Auto-Push</span>
+            <span class="sync-pill" id="ghTokenPill">Not connected</span>
+          </div>
+          <p class="sync-desc">
+            Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Token</a> with <strong>Contents: Read &amp; write</strong> on <code>akshitt/ca-vault</code>. Stored only in this browser.
+          </p>
+          <div class="sync-grid">
+            <input type="text" class="sync-input" id="ghRepoInput" placeholder="owner/repo" aria-label="Repository" />
+            <input type="text" class="sync-input" id="ghBranchInput" placeholder="main" aria-label="Branch" />
+            <input type="text" class="sync-input" id="ghPathInput" placeholder="data.json" aria-label="Data file path" />
+          </div>
+          <input type="password" class="sync-input" id="ghTokenInput" placeholder="github_pat_... (stored locally in this browser)" autocomplete="off" aria-label="GitHub token" />
+          <label class="sync-check">
+            <input type="checkbox" id="ghAutoPushToggle" checked />
+            <span>Auto-push edits to GitHub</span>
+          </label>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGhConfig">Save &amp; Connect</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnClearGhToken">Disconnect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
   (function () {
@@ -2924,13 +3089,20 @@
       return { cx, cy, nodes };
     }
 
-    function buildSpokeBezier(cx, cy, px, py, hubR = 76) {
+    function buildSpokeBezier(cx, cy, px, py, hubR = 79) {
       const dx = px - cx, dy = py - cy;
       const len = Math.hypot(dx, dy) || 1;
       const ux = dx / len, uy = dy / len;
       const sx = cx + ux * hubR;
       const sy = cy + uy * hubR;
-      return `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${px.toFixed(1)} ${py.toFixed(1)}`;
+      // Gentle symmetric S-curve stem so spokes unfurl organically like petals
+      const nx = -uy, ny = ux;
+      const curve = Math.min(26, len * 0.11) * (dx >= 0 ? 1 : -1);
+      const c1x = sx + ux * (len - hubR) * 0.36 + nx * curve;
+      const c1y = sy + uy * (len - hubR) * 0.36 + ny * curve;
+      const c2x = sx + ux * (len - hubR) * 0.72 - nx * curve * 0.55;
+      const c2y = sy + uy * (len - hubR) * 0.72 - ny * curve * 0.55;
+      return `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)}`;
     }
 
     /* =========================================================
@@ -2953,12 +3125,26 @@
       else renderDeskStage(root);
     }
 
-    /* STAGE 1: 5 Unconnected Pastel Circles (shows Topic count inside) */
+    function spawnHubRipple(x, y, size, paperCls) {
+      const rip = document.createElement('div');
+      rip.className = `hub-ripple ${paperCls || ''}`;
+      rip.style.left = x + 'px';
+      rip.style.top = y + 'px';
+      rip.style.width = size + 'px';
+      rip.style.height = size + 'px';
+      document.body.appendChild(rip);
+      setTimeout(() => rip.remove(), 820);
+    }
+
+    /* STAGE 1: 5 Floating Pastel Circles */
     function renderRootStage(root) {
-      const circles = PAPERS.map(p => {
+      const circles = PAPERS.map((p, idx) => {
         const topicCnt = p.topics.length;
+        const fromX = (idx - 2) * -18;
+        const fromY = idx < 3 ? 22 : 30;
+        const floatDur = (5.6 + (idx % 3) * 0.9).toFixed(1) + 's';
         return `
-          <button class="hub-circle ${p.cls}" data-paper="${p.id}">
+          <button class="hub-circle ${p.cls}" data-paper="${p.id}" style="--ci:${idx};--from-x:${fromX}px;--from-y:${fromY}px;--float-dur:${floatDur};">
             <div class="hub-title">${esc(p.label)}</div>
             <div class="hub-sub">${esc(p.subtitle)}</div>
             <div class="hub-count">${topicCnt} ${topicCnt === 1 ? 'topic' : 'topics'}</div>
@@ -2968,7 +3154,7 @@
 
       root.innerHTML = `
         <div class="stage-anim root-stage">
-          <div class="root-caption">Pick a paper to explore its subjects, syllabus topics &amp; handpicked Mains value-addition</div>
+          <div class="root-caption">Select a paper to open its syllabus map</div>
           <div class="hub-cluster" id="hubCluster">${circles}</div>
         </div>
       `;
@@ -2979,14 +3165,20 @@
         btn.addEventListener('click', () => {
           if (cluster.classList.contains('exiting')) return;
           const pid = btn.dataset.paper;
+          const paperObj = PAPER_MAP[pid];
           const r1 = btn.getBoundingClientRect();
-          const cx = r1.left + r1.width / 2, cy = r1.top + r1.height / 2;
+          const cx = r1.left + r1.width / 2;
+          const cy = r1.top + r1.height / 2;
           const targetX = window.innerWidth / 2;
-          const targetY = Math.max(260, window.innerHeight / 2 + 24);
+          const targetY = Math.max(260, window.innerHeight / 2 + 28);
 
-          if (caption) { caption.style.transition = 'opacity 0.28s ease, transform 0.34s ease'; caption.style.opacity = '0'; caption.style.transform = 'translateY(-10px)'; }
+          if (caption) {
+            caption.style.transition = 'opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+            caption.style.opacity = '0';
+            caption.style.transform = 'translateY(-14px)';
+          }
 
-          // Spawn lightweight bubble ghosts so outgoing circles keep floating away while spokes shoot out
+          // Ghost layer: 4 other circles float radially outward & dissolve smoothly
           const ghostLayer = document.createElement('div');
           ghostLayer.className = 'bubble-ghost-layer';
           document.body.appendChild(ghostLayer);
@@ -3005,22 +3197,39 @@
             ghost.style.width = r2.width + 'px';
             ghost.style.height = r2.height + 'px';
             ghost.style.margin = '0';
-            ghost.style.setProperty('--ex-x', Math.round((dx / mag) * 280) + 'px');
-            ghost.style.setProperty('--ex-y', Math.round((dy / mag) * 210 - 24) + 'px');
-            ghost.style.setProperty('--b-delay', (ghostIdx * 25) + 'ms');
+            ghost.style.setProperty('--ex-x', Math.round((dx / mag) * 420) + 'px');
+            ghost.style.setProperty('--ex-y', Math.round((dy / mag) * 320 - 16) + 'px');
+            ghost.style.setProperty('--b-delay', (ghostIdx * 36) + 'ms');
             ghostLayer.appendChild(ghost);
             other.style.visibility = 'hidden';
             ghostIdx++;
           });
 
-          btn.style.setProperty('--cx-x', Math.round(targetX - cx) + 'px');
-          btn.style.setProperty('--cx-y', Math.round(targetY - cy) + 'px');
+          // Chosen circle physically glides to exact viewport center via fixed clone
+          const chosenGhost = btn.cloneNode(true);
+          chosenGhost.className = btn.className + ' chosen-ghost';
+          chosenGhost.style.left = r1.left + 'px';
+          chosenGhost.style.top = r1.top + 'px';
+          chosenGhost.style.width = r1.width + 'px';
+          chosenGhost.style.height = r1.height + 'px';
+          chosenGhost.style.margin = '0';
+          chosenGhost.style.animation = 'none';
+          chosenGhost.style.opacity = '1';
+          chosenGhost.style.transform = 'translate(0px, 0px) scale(1)';
+          ghostLayer.appendChild(chosenGhost);
+
           cluster.classList.add('exiting');
           btn.classList.add('chosen');
 
-          setTimeout(() => ghostLayer.remove(), 520);
+          // Force layout flush then glide smoothly to exact center
+          chosenGhost.getBoundingClientRect();
+          const scaleToHub = 158 / r1.width;
+          chosenGhost.style.transform = `translate(${Math.round(targetX - cx)}px, ${Math.round(targetY - cy)}px) scale(${scaleToHub.toFixed(3)})`;
 
-          // Mount Stage 2 seamlessly while outer bubbles are still drifting away so spokes shoot out in sync
+          // Soft expanding ripple when arriving at center
+          setTimeout(() => spawnHubRipple(targetX, targetY, 158, paperObj?.cls || ''), 360);
+
+          // Mount Stage 2 cleanly right as selected circle lands -> spokes open like petals!
           setTimeout(() => {
             state.stage = 'hub';
             state.paperId = pid;
@@ -3029,12 +3238,17 @@
             state.typeFilter = 'all';
             state._skipStageFade = true;
             render();
-          }, 230);
+            // Cross-fade ghost into real center hub
+            chosenGhost.style.transition = 'opacity 0.16s ease';
+            chosenGhost.style.opacity = '0';
+          }, 430);
+
+          setTimeout(() => ghostLayer.remove(), 860);
         });
       });
     }
 
-    /* STAGE 2: Paper → Standard Subject Spokes (clean 3–5 spoke single ring) */
+        /* STAGE 2: Paper → Standard Subject Spokes (clean 3–5 spoke single ring) */
     function renderHubStage(root) {
       const paper = PAPER_MAP[state.paperId] || PAPERS[0];
       const paperEntries = getPaperEntries(paper.id);
@@ -3045,7 +3259,7 @@
       const { cx, cy, nodes } = computeSpokeLayout(subjects, W, H);
 
       const pathsSVG = nodes.map((nd, i) => `
-        <path class="spoke-path" pathLength="100" data-idx="${i}" style="--i:${i};" d="${buildSpokeBezier(cx, cy, nd.x, nd.y, 76)}" />
+        <path class="spoke-path" pathLength="100" data-idx="${i}" style="--i:${i};" d="${buildSpokeBezier(cx, cy, nd.x, nd.y, 79)}" />
       `).join('');
 
       const pillsHTML = nodes.map((nd, i) => {
@@ -3054,7 +3268,7 @@
         const leftPct = (nd.x / W) * 100;
         const topPct = (nd.y / H) * 100;
         const dx = nd.x - cx, dy = nd.y - cy, mag = Math.hypot(dx, dy) || 1;
-        const inX = Math.round(-(dx / mag) * 34), inY = Math.round(-(dy / mag) * 28);
+        const inX = Math.round(-(dx * 0.78)), inY = Math.round(-(dy * 0.78));
         const outX = Math.round((dx / mag) * 68), outY = Math.round((dy / mag) * 52);
         return `
           <div class="spoke-node" data-idx="${i}" style="left:${leftPct.toFixed(2)}%;top:${topPct.toFixed(2)}%;--i:${i};--in-x:${inX}px;--in-y:${inY}px;--out-x:${outX}px;--out-y:${outY}px;">
@@ -3086,7 +3300,7 @@
             <svg class="spoke-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
               ${pathsSVG}
             </svg>
-            <button class="center-hub" id="btnCenterBack" title="Back to 5 Papers (Esc)">
+            <button class="center-hub" id="btnCenterBack" title="Back to all papers">
               <div class="hub-title">${esc(paper.label)}</div>
               <div class="hub-sub">${esc(paper.subtitle)}</div>
               <div class="hub-count">${paper.topics.length} topics</div>
@@ -3101,7 +3315,7 @@
         const canvas = root.querySelector('.spoke-canvas');
         if (!canvas || canvas.classList.contains('exiting') || canvas.classList.contains('focusing')) { cb(); return; }
         canvas.classList.add('exiting');
-        setTimeout(cb, 250);
+        setTimeout(cb, 320);
       };
 
       const focusAndExit = (node, cb) => {
@@ -3122,8 +3336,8 @@
           const dx = (hr.left + hr.width / 2) - nx;
           const dy = (hr.top + hr.height / 2) - ny;
           const mag = Math.hypot(dx, dy) || 1;
-          oldHub.style.setProperty('--push-x', Math.round((dx / mag) * 140) + 'px');
-          oldHub.style.setProperty('--push-y', Math.round((dy / mag) * 110) + 'px');
+          oldHub.style.setProperty('--push-x', Math.round((dx / mag) * 210) + 'px');
+          oldHub.style.setProperty('--push-y', Math.round((dy / mag) * 165) + 'px');
           oldHub.classList.add('push-out');
         }
 
@@ -3133,13 +3347,13 @@
           const dx = (or.left + or.width / 2) - nx;
           const dy = (or.top + or.height / 2) - ny;
           const mag = Math.hypot(dx, dy) || 1;
-          other.style.setProperty('--push-x', Math.round((dx / mag) * 150) + 'px');
-          other.style.setProperty('--push-y', Math.round((dy / mag) * 115) + 'px');
+          other.style.setProperty('--push-x', Math.round((dx / mag) * 225) + 'px');
+          other.style.setProperty('--push-y', Math.round((dy / mag) * 175) + 'px');
           other.classList.add('push-out');
         });
 
         canvas.classList.add('focusing');
-        setTimeout(cb, 290);
+        setTimeout(cb, 400);
       };
 
       const goRoot = () => animateOut(() => { state.stage = 'root'; state.paperId = null; state.subjectId = null; state.topicId = null; render(); });
@@ -3198,7 +3412,7 @@
       const { cx, cy, nodes } = computeSpokeLayout(subject.topics, W, H);
 
       const pathsSVG = nodes.map((nd, i) => `
-        <path class="spoke-path" pathLength="100" data-idx="${i}" style="--i:${i};" d="${buildSpokeBezier(cx, cy, nd.x, nd.y, 76)}" />
+        <path class="spoke-path" pathLength="100" data-idx="${i}" style="--i:${i};" d="${buildSpokeBezier(cx, cy, nd.x, nd.y, 79)}" />
       `).join('');
 
       const pillsHTML = nodes.map((nd, i) => {
@@ -3207,7 +3421,7 @@
         const leftPct = (nd.x / W) * 100;
         const topPct = (nd.y / H) * 100;
         const dx = nd.x - cx, dy = nd.y - cy, mag = Math.hypot(dx, dy) || 1;
-        const inX = Math.round(-(dx / mag) * 34), inY = Math.round(-(dy / mag) * 28);
+        const inX = Math.round(-(dx * 0.78)), inY = Math.round(-(dy * 0.78));
         const outX = Math.round((dx / mag) * 68), outY = Math.round((dy / mag) * 52);
         return `
           <div class="spoke-node" data-idx="${i}" style="left:${leftPct.toFixed(2)}%;top:${topPct.toFixed(2)}%;--i:${i};--in-x:${inX}px;--in-y:${inY}px;--out-x:${outX}px;--out-y:${outY}px;">
@@ -3239,7 +3453,7 @@
             <svg class="spoke-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
               ${pathsSVG}
             </svg>
-            <button class="center-hub" id="btnCenterBack" title="Back to ${esc(paper.label)} Subjects (Esc)">
+            <button class="center-hub" id="btnCenterBack" title="Back to subjects">
               <div class="hub-title" style="font-size:${subject.short.length > 13 ? '17px' : '21px'};line-height:1.15;">${esc(subject.short)}</div>
               <div class="hub-sub">${esc(paper.label)}</div>
               <div class="hub-count">${subject.topics.length} ${subject.topics.length === 1 ? 'topic' : 'topics'}</div>
@@ -3254,7 +3468,7 @@
         const canvas = root.querySelector('.spoke-canvas');
         if (!canvas || canvas.classList.contains('exiting') || canvas.classList.contains('focusing')) { cb(); return; }
         canvas.classList.add('exiting');
-        setTimeout(cb, 250);
+        setTimeout(cb, 320);
       };
 
       const focusAndExit = (node, cb) => {
@@ -3275,8 +3489,8 @@
           const dx = (hr.left + hr.width / 2) - nx;
           const dy = (hr.top + hr.height / 2) - ny;
           const mag = Math.hypot(dx, dy) || 1;
-          oldHub.style.setProperty('--push-x', Math.round((dx / mag) * 140) + 'px');
-          oldHub.style.setProperty('--push-y', Math.round((dy / mag) * 110) + 'px');
+          oldHub.style.setProperty('--push-x', Math.round((dx / mag) * 210) + 'px');
+          oldHub.style.setProperty('--push-y', Math.round((dy / mag) * 165) + 'px');
           oldHub.classList.add('push-out');
         }
 
@@ -3286,8 +3500,8 @@
           const dx = (or.left + or.width / 2) - nx;
           const dy = (or.top + or.height / 2) - ny;
           const mag = Math.hypot(dx, dy) || 1;
-          other.style.setProperty('--push-x', Math.round((dx / mag) * 150) + 'px');
-          other.style.setProperty('--push-y', Math.round((dy / mag) * 115) + 'px');
+          other.style.setProperty('--push-x', Math.round((dx / mag) * 225) + 'px');
+          other.style.setProperty('--push-y', Math.round((dy / mag) * 175) + 'px');
           other.classList.add('push-out');
         });
 
@@ -3705,7 +3919,7 @@
       });
 
       const derived = uniq([...state.modal.selectedTags].map(id => TOPIC_MAP[id]?.paperId).filter(Boolean));
-      document.getElementById('modalDerivedPapers').textContent = derived.length ? derived.join(' · ') : 'Pick ≥1 spoke';
+      const dp = document.getElementById('modalDerivedPapers'); if (dp) { dp.textContent = derived.join(' · '); dp.style.display = derived.length ? 'inline' : 'none'; }
     }
 
     function applyBulletPrefix(prefix) {
@@ -4043,7 +4257,7 @@
     function syncSearchUI() {
       const hasQ = Boolean(state.searchQuery.trim());
       document.getElementById('clearSearchBtn').classList.toggle('visible', hasQ);
-      document.getElementById('searchKbd').style.display = hasQ ? 'none' : 'inline';
+      const kbd = document.getElementById('searchKbd'); if (kbd) kbd.style.display = hasQ ? 'none' : 'inline';
     }
 
     function clearSearch() {
@@ -4244,56 +4458,5 @@
   })();
   </script>
 
-  <!-- GitHub Cloud Sync Modal -->
-  <div class="modal-backdrop" id="syncModalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" style="max-width:490px;">
-      <div class="modal-head">
-        <span class="modal-title" id="syncModalTitle">GitHub Sync</span>
-        <button class="btn btn-ghost btn-sm" id="closeSyncModal" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="sync-card" id="syncStatusCard">
-          <div class="sync-card-head">
-            <span class="sync-card-title">Cloud Database</span>
-            <span class="sync-pill" id="syncModalPill">Checking…</span>
-          </div>
-          <p class="sync-desc" id="syncModalDesc">
-            Pulls latest facts, highlights, notes, and deletions from GitHub automatically so phone and laptop stay aligned.
-          </p>
-          <div class="sync-unsynced-note" id="syncUnsyncedNote">
-            You have local changes stored only in this browser. Connect a GitHub token below to back them up to <code>akshitt/ca-vault</code>.
-          </div>
-          <div class="sync-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="btnSyncNow">Sync Now</button>
-            <span class="sync-meta" id="syncModalMeta"></span>
-          </div>
-        </div>
-
-        <div class="sync-card" id="ghTokenCard">
-          <div class="sync-card-head">
-            <span class="sync-card-title">GitHub Auto-Push</span>
-            <span class="sync-pill" id="ghTokenPill">Not connected</span>
-          </div>
-          <p class="sync-desc">
-            Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Token</a> with <strong>Contents: Read &amp; write</strong> on <code>akshitt/ca-vault</code>. Stored only in this browser.
-          </p>
-          <div class="sync-grid">
-            <input type="text" class="sync-input" id="ghRepoInput" placeholder="owner/repo" aria-label="Repository" />
-            <input type="text" class="sync-input" id="ghBranchInput" placeholder="main" aria-label="Branch" />
-            <input type="text" class="sync-input" id="ghPathInput" placeholder="data.json" aria-label="Data file path" />
-          </div>
-          <input type="password" class="sync-input" id="ghTokenInput" placeholder="github_pat_... (stored locally in this browser)" autocomplete="off" aria-label="GitHub token" />
-          <label class="sync-check">
-            <input type="checkbox" id="ghAutoPushToggle" checked />
-            <span>Auto-push edits to GitHub</span>
-          </label>
-          <div class="sync-actions">
-            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGhConfig">Save &amp; Connect</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnClearGhToken">Disconnect</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </body>
 </html>

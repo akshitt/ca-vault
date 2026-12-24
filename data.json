@@ -1,112 +1,293 @@
 {
-  "version": 1,
-  "app": "CA Vault",
-  "exportedAt": "2026-12-09T07:26:05.817Z",
+  "version": 2,
+  "app": "CA Vault (Mains Value-Addition)",
+  "exportedAt": "2026-12-24T03:42:35.692Z",
+  "deletedIds": {},
   "entries": [
     {
-      "id": "ca_dc_0VkGkntXlTFuxb7rg3O2fSml",
-      "date": "2026-12-09",
-      "title": "Centre sanctions Rs 16.67-crore restoration of Sasthamcotta Lake, a Ramsar site",
-      "source": "The Hindu; PIB; Ministry of Environment, Forest and Climate Change",
-      "category": "environment",
-      "stages": [
-        "Prelims",
-        "Mains"
+      "schemaVersion": 2,
+      "id": "ca_20261224_v49cmi",
+      "date": "2026-12-24",
+      "anchor": "Multilateralism",
+      "type": "example",
+      "slots": [],
+      "bullets": [
+        "→ paralysed by Superpower hostility to its Processes"
       ],
+      "nuance": "",
       "gsPapers": [
-        "GS1",
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs2_20"
+      ],
+      "source": "",
+      "highlights": [
+        "Superpower hostility"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "ca_20261224_newe7f",
+      "date": "2026-12-24",
+      "anchor": "Flurry of FTA",
+      "type": "example",
+      "slots": [
+        "intro",
+        "wf"
+      ],
+      "bullets": [
+        "→ Market Access doesnt auto-translate to Export Success",
+        "→ Strategy: Diversify Mkt, Lower Input Cost, FDI",
+        "→ EU Pref Access & UK Duty-free : 99% exports",
+        "↳ Home Reforms",
+        "→ Reduce Regulatory Sclerosis",
+        "→ Tax Terrorism & Corruption",
+        "↳ Limits of Liberalisation",
+        "→ Agri & Dairy - Ring-fenced",
+        "→ 100M S&M Farmers -> Rapid exposure to hyper efficient Western Agri-business -> Untenable",
+        "→ Match Scale, Quality, Speed of Vietnam, Bangla Mexico, China"
+      ],
+      "nuance": "",
+      "gsPapers": [
         "GS3"
       ],
       "syllabusTags": [
-        "gs1_12",
-        "gs3_14"
+        "gs3_8"
       ],
-      "customTags": [
-        "Wetlands",
-        "Ramsar site",
-        "Sasthamcotta Lake",
-        "NPCA",
-        "Keralam"
+      "source": "",
+      "highlights": [
+        "Market Access",
+        "Export Success",
+        "FTA",
+        "Regulatory Sclerosis",
+        "Scale, Quality, Speed",
+        "↳Limits",
+        "Limits",
+        "Home Reforms"
       ],
-      "whyItMatters": "The Centre, through the Ministry of Environment, Forest and Climate Change, has sanctioned a Rs 16.673-crore conservation and rejuvenation project for Sasthamcotta Lake in Kollam, Keralam. The freshwater lake is a Ramsar site and the main drinking water source for Kollam's residents. The Centre bears about Rs 12.80 crore and Keralam about Rs 3.87 crore.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Wetlands Rules, 2017 come under the Environment (Protection) Act, 1986. State Wetlands Authorities enforce them."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:05.477849+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
-      "id": "ca_dc_o5JEjQrgEhlyTbFwJ5L37ah2",
-      "date": "2026-12-09",
-      "title": "Himachal's net forest gain hides gross loss; CEC urges 1-metre mining limit",
-      "source": "The Indian Express; Ministry of Environment, Forest and Climate Change (sand mining guidelines, 2020); Forest Survey of India",
-      "category": "environment",
-      "stages": [
-        "Prelims",
-        "Mains"
+      "schemaVersion": 2,
+      "id": "ca_20261223_mdnre8",
+      "date": "2026-12-23",
+      "anchor": "Gharial 10yr NAP",
+      "type": "committee",
+      "slots": [],
+      "bullets": [
+        "→ WPA72 Sch1 - Gharial, Marsh(Mugger), Salt Croc [OD has all 3]",
+        "→ Gharial -> Sandy River bank",
+        "→ Salt Croc -> Mangroves (Bhitarkanika)"
       ],
+      "nuance": "",
       "gsPapers": [
         "GS3"
+      ],
+      "syllabusTags": [
+        "gs3_14"
+      ],
+      "source": "",
+      "highlights": [
+        "Gharial -> Sandy",
+        "Salt"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "ca_20261222_xy1h2m",
+      "date": "2026-12-22",
+      "anchor": "Gram Panchayat Planning",
+      "type": "example",
+      "slots": [
+        "wf"
+      ],
+      "bullets": [
+        "→ Participatory Need-listing",
+        "→ Convergent Fund Mapping",
+        "→ Evidence-based Solutions",
+        "→ Microplanning via Community Mobilisation",
+        "→ Block-level Consolidation"
+      ],
+      "nuance": "",
+      "gsPapers": [
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs2_2"
+      ],
+      "source": "",
+      "highlights": [
+        "Participatory",
+        "Convergent",
+        "Evidence",
+        "Microplanning",
+        "Consolidation"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "ca_20261222_i5ugxy",
+      "date": "2026-12-22",
+      "anchor": "Pradhan Mantri Viksit Gram Swaraj Yojana (PMVGSY)",
+      "type": "committee",
+      "slots": [],
+      "bullets": [
+        "↳ Grant dependent -> OSR Generation (Own Source Rev)",
+        "↳ 7k Cr to pool local, schematic, FC grants",
+        "↳ 2.55 lac Annual Audit mandated",
+        "↳ Mandates DPC [243ZD] to consolidate Urban-Rural plans, explicitly integrating 243-Exempted trad local body"
+      ],
+      "nuance": "",
+      "gsPapers": [
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs2_2"
+      ],
+      "source": "",
+      "highlights": [
+        "OSR",
+        "7k Cr",
+        "2.55 lac",
+        "DPC [243ZD]"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "ca_20261222_h1tu2j",
+      "date": "2026-12-22",
+      "anchor": "Panchayat DPI",
+      "type": "example",
+      "slots": [],
+      "bullets": [
+        "→ PANCHAM (17 langs)",
+        "→ Sabha Saar (GS transparency)",
+        "→ eGramSwaraj (Annual Action Plan)",
+        "→ ePanchayat (Rt Data)"
+      ],
+      "nuance": "",
+      "gsPapers": [
+        "GS2"
+      ],
+      "syllabusTags": [
+        "gs2_15"
+      ],
+      "source": "",
+      "highlights": [
+        "PANCHAM",
+        "eGramSwaraj",
+        "Panchayat"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "ca_20261221_0es7q8",
+      "date": "2026-12-21",
+      "anchor": "New Delhi-London Flight on SAF [18 Dec 2026]",
+      "type": "example",
+      "slots": [],
+      "bullets": [
+        "→ SAF from used cooking oil by IOC",
+        "→ SAF in Intl Flight Targets - 1% 2027, 2% 2028, 5% 2030."
+      ],
+      "nuance": "",
+      "gsPapers": [
+        "GS3",
+        "GS2"
       ],
       "syllabusTags": [
         "gs3_14",
-        "gs3_15"
+        "gs2_10"
       ],
-      "customTags": [
-        "forest cover",
-        "sand mining",
-        "Himachal Pradesh",
-        "Central Empowered Committee",
-        "Supreme Court"
+      "source": "",
+      "highlights": [
+        "cooking oil",
+        "SAF",
+        "18 Dec",
+        "5% 2030",
+        "IOC"
       ],
-      "whyItMatters": "The Supreme Court's Central Empowered Committee (CEC) found that Himachal Pradesh lost 2,784.20 sq km of existing forest in 2013-2023. Net forest cover still rose by 920.04 sq km. Pending a scientific review, it recommended no fresh permissions for riverbed mining beyond one metre in vulnerable stretches.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Net forest cover can rise while existing forest is lost, because new cover elsewhere offsets the loss."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:05.092989+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
+      "schemaVersion": 2,
+      "id": "ca_20261221_sn49f0",
+      "date": "2026-12-21",
+      "anchor": "NDMA Crowd Guide",
+      "type": "example",
+      "slots": [],
+      "bullets": [
+        "based on Fruin's FIST: Force, Info (on which crowd acts), Space, Time",
+        "Compressive Asphyxia - most common death cause",
+        "Tragedies",
+        "Ex>  Kumbh Nagpur",
+        "Ex> Uphaar Cinema"
+      ],
+      "nuance": "",
+      "gsPapers": [
+        "GS3"
+      ],
+      "syllabusTags": [
+        "gs3_15"
+      ],
+      "source": "",
+      "highlights": [
+        "Compressive Asphyxia",
+        "Fruin's FIST",
+        "Uphaar Cinema",
+        "cause"
+      ],
+      "customNotes": "",
+      "starred": false,
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
+    },
+    {
+      "schemaVersion": 2,
       "id": "ca_dc_ozrB5m3K856ccFtitnDytvTG",
       "date": "2026-12-09",
-      "title": "CBIC orders provisional release of bulk Scotch at India-UK CETA rate",
-      "source": "The Indian Express; The Hindu (reports on the CBIC instruction of 7 December 2026)",
-      "category": "economy",
-      "stages": [
-        "Prelims",
-        "Mains",
-        "High-Yield"
+      "anchor": "CBIC orders provisional release of bulk Scotch at India-UK CETA rate",
+      "type": "event",
+      "slots": [],
+      "bullets": [
+        "The Central Board of Indirect Taxes and Customs (CBIC) told its field offices on 7 December 2026 to release seized bulk Scotch provisionally on a bond without security. Pending and future consignments may be assessed provisionally at the India-UK CETA's 75% rate where origin proof is in order. Customs had treated the shipments as beverage inputs dutiable at 150%."
       ],
+      "nuance": "Provisional assessment lets goods clear on a bond now. Final duty is settled later, with interest on any shortfall.",
       "gsPapers": [
         "GS3",
         "GS2"
@@ -115,234 +296,25 @@
         "gs3_1",
         "gs2_18"
       ],
-      "customTags": [
-        "India-UK CETA",
-        "Customs classification",
-        "CBIC",
-        "HSN code",
-        "Provisional assessment"
-      ],
-      "whyItMatters": "The Central Board of Indirect Taxes and Customs (CBIC) told its field offices on 7 December 2026 to release seized bulk Scotch provisionally on a bond without security. Pending and future consignments may be assessed provisionally at the India-UK CETA's 75% rate where origin proof is in order. Customs had treated the shipments as beverage inputs dutiable at 150%.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Provisional assessment lets goods clear on a bond now. Final duty is settled later, with interest on any shortfall."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
+      "source": "The Indian Express; The Hindu (reports on the CBIC instruction of 7 December 2026)",
       "highlights": [],
-      "mcqs": [],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:04.720127+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
-      "id": "ca_dc_enxICRK0SB6btNpHf1oMyp2r",
-      "date": "2026-12-09",
-      "title": "NMC bars charging families in autism stem cell trials, mandates insurance",
-      "source": "The Hindu; National Medical Commission public notice and Department of Health Research protocol on stem cell therapy for autism.",
-      "category": "national",
-      "stages": [
-        "Mains",
-        "High-Yield"
-      ],
-      "gsPapers": [
-        "GS4",
-        "GS2",
-        "GS3"
-      ],
-      "syllabusTags": [
-        "gs4_6",
-        "gs2_9",
-        "gs2_13",
-        "gs3_13"
-      ],
-      "customTags": [
-        "stem cell therapy",
-        "autism",
-        "clinical trials",
-        "NMC",
-        "CDSCO",
-        "medical ethics"
-      ],
-      "whyItMatters": "The National Medical Commission (NMC) said in a public notice of 5 December 2026 that no family whose child has Autism Spectrum Disorder may be charged for anything in an approved stem cell clinical trial. Institutions running such trials must insure participants against research-related injury, disability or death. Autism has no approved stem cell treatment.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Minimally manipulated stem cells are cleared by the DHR's NSRC. Cells manipulated more than minimally are drugs, cleared by CDSCO."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:04.301856+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
-      "id": "ca_dc_VhhzdKnrsr1ihLWClxYBjSdT",
-      "date": "2026-12-09",
-      "title": "Supreme Court extends UCIL's Aravalli EIA terms, refuses private miners relief",
-      "source": "The Hindu; Supreme Court of India order (29 Dec 2025); PIB factsheet on the Aravalli Hills (21 Dec 2025)",
-      "category": "environment",
-      "stages": [
-        "Prelims",
-        "Mains",
-        "High-Yield"
-      ],
-      "gsPapers": [
-        "GS3"
-      ],
-      "syllabusTags": [
-        "gs3_14"
-      ],
-      "customTags": [
-        "Aravalli Hills",
-        "Environmental impact assessment",
-        "Mining regulation",
-        "Supreme Court",
-        "Uranium"
-      ],
-      "whyItMatters": "The Supreme Court on 8 December 2026 extended, until further orders, the Terms of Reference (ToR) for an environmental impact assessment (EIA) of a uranium mining project in the Aravallis. The project is proposed by Uranium Corporation of India Limited (UCIL). It refused to hear private miners' licence claims. It also took an expert committee's final report on record.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Terms of Reference fix what an environmental impact assessment must study. They are a step before environmental clearance, not a permission to mine."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:03.906459+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
-      "id": "ca_dc_VuqC4NdWwQZLa51E1AM9Tp5m",
-      "date": "2026-12-09",
-      "title": "GBD study finds India, Indonesia, Brazil bear 78% of dengue DALYs",
-      "source": "The Hindu; National Center for Vector Borne Diseases Control, Ministry of Health and Family Welfare.",
-      "category": "scitech",
-      "stages": [
-        "Prelims",
-        "Mains"
-      ],
-      "gsPapers": [
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs2_13"
-      ],
-      "customTags": [
-        "dengue",
-        "Global Burden of Disease",
-        "DALY",
-        "vector-borne diseases",
-        "public health"
-      ],
-      "whyItMatters": "A Global Burden of Disease (GBD) 2023 analysis in The Lancet Infectious Diseases found that India, Indonesia and Brazil together carried about 78% of the world's healthy life years lost to dengue in 2023. Deaths clustered in Asia, with about 33,100 in South Asia. No major world region is on track for the World Health Organization's 2030 dengue goals.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "A DALY counts one year of healthy life lost. It adds years lost to early death and years lived with illness."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:03.507186+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
-      "id": "ca_dc_4Ei6E47eN3T4qAg8gK3uBBOF",
-      "date": "2026-12-09",
-      "title": "Keralam Assembly passes anti-ragging Bill covering cyber ragging, district committees",
-      "source": "The Hindu; University Grants Commission (UGC) letter and Gazette notification on anti-ragging regulations",
-      "category": "polity",
-      "stages": [
-        "Prelims",
-        "Mains"
-      ],
-      "gsPapers": [
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs2_10",
-        "gs2_12",
-        "gs2_13"
-      ],
-      "customTags": [
-        "ragging",
-        "UGC",
-        "higher education",
-        "State legislation",
-        "student welfare"
-      ],
-      "whyItMatters": "The Keralam Legislative Assembly unanimously passed the Kerala Sidharthan Prohibition of Ragging and Student Welfare Bill on 7 December 2026. It covers cyber ragging, creates district-level committees under District Collectors and holds heads of institutions accountable for concealing ragging. Penalties range from suspension and fines to jail, graded by gravity. The Bill awaits the Governor's assent.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Anti-ragging rules for colleges come from the UGC's 2009 Regulations, framed after a 2009 Supreme Court judgment."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:02.719911+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
+      "schemaVersion": 2,
       "id": "ca_dc_t1fHTv7AUBfnNIkWJCAmL3oH",
       "date": "2026-12-09",
-      "title": "NASA's Nancy Grace Roman Space Telescope releases its first images",
-      "source": "The Hindu; NASA (news release of 7 December 2026 and Roman mission pages); ISRO.",
-      "category": "scitech",
-      "stages": [
-        "Mains",
-        "High-Yield"
+      "anchor": "NASA's Nancy Grace Roman Space Telescope releases its first images",
+      "type": "event",
+      "slots": [],
+      "bullets": [
+        "NASA released the first seven images from its Nancy Grace Roman Space Telescope on 7 December 2026. One mosaic of the Carina Nebula took 9 hours; NASA says earlier telescopes would have needed over a month. Another image tested a coronagraph built to photograph exoplanets directly. Full science operations are expected to begin by 1 January 2027."
       ],
+      "nuance": "Roman pairs a wide field of view with sharp resolution. Its Coronagraph Instrument tests direct imaging of planets around other stars.",
       "gsPapers": [
         "GS3"
       ],
@@ -350,46 +322,25 @@
         "gs3_11",
         "gs3_13"
       ],
-      "customTags": [
-        "Space telescopes",
-        "NASA",
-        "Exoplanets",
-        "Dark energy",
-        "Astronomy"
-      ],
-      "whyItMatters": "NASA released the first seven images from its Nancy Grace Roman Space Telescope on 7 December 2026. One mosaic of the Carina Nebula took 9 hours; NASA says earlier telescopes would have needed over a month. Another image tested a coronagraph built to photograph exoplanets directly. Full science operations are expected to begin by 1 January 2027.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "Roman pairs a wide field of view with sharp resolution. Its Coronagraph Instrument tests direct imaging of planets around other stars."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
+      "source": "The Hindu; NASA (news release of 7 December 2026 and Roman mission pages); ISRO.",
       "highlights": [],
-      "mcqs": [],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:01.713145+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
+      "schemaVersion": 2,
       "id": "ca_dc_1W5qByb5fqPDsr34ZbghTILA",
       "date": "2026-12-09",
-      "title": "Industry consortium selected to build AMCA stealth fighter prototypes with ADA",
-      "source": "The Hindu, The Indian Express, PIB (Ministry of Defence)",
-      "category": "defence",
-      "stages": [
-        "Prelims",
-        "Mains",
-        "High-Yield"
+      "anchor": "Industry consortium selected to build AMCA stealth fighter prototypes with ADA",
+      "type": "data",
+      "slots": [],
+      "bullets": [
+        "A consortium of Bharat Forge, BEML and Data Patterns has been selected to build prototypes of the Advanced Medium Combat Aircraft (AMCA), India's fifth-generation stealth fighter, defence officials said on 7 December 2026. The firms will work with the Aeronautical Development Agency (ADA). The project is worth about ₹15,000 crore."
       ],
+      "nuance": "The AMCA is India's twin-engine fifth-generation stealth fighter. ADA, under DRDO, builds its prototypes with an industry partner chosen by bid.",
       "gsPapers": [
         "GS3"
       ],
@@ -397,95 +348,27 @@
         "gs3_11",
         "gs3_12"
       ],
-      "customTags": [
-        "AMCA",
-        "fifth-generation fighter",
-        "defence indigenisation",
-        "private sector in defence",
-        "DRDO"
-      ],
-      "whyItMatters": "A consortium of Bharat Forge, BEML and Data Patterns has been selected to build prototypes of the Advanced Medium Combat Aircraft (AMCA), India's fifth-generation stealth fighter, defence officials said on 7 December 2026. The firms will work with the Aeronautical Development Agency (ADA). The project is worth about ₹15,000 crore.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "The AMCA is India's twin-engine fifth-generation stealth fighter. ADA, under DRDO, builds its prototypes with an industry partner chosen by bid."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
+      "source": "The Hindu, The Indian Express, PIB (Ministry of Defence)",
       "highlights": [],
-      "mcqs": [],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:01.269823+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
-      "id": "ca_dc_yJQyaygRCYwrvERwhZd34Nk1",
-      "date": "2026-12-09",
-      "title": "SIPRI Top 100: three Indian firms earn 1% of world arms revenues",
-      "source": "The Hindu; SIPRI fact sheet and press release (7 December 2026); PIB (Ministry of Defence).",
-      "category": "defence",
-      "stages": [
-        "Prelims",
-        "Mains"
-      ],
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs3_8",
-        "gs3_12",
-        "gs2_20"
-      ],
-      "customTags": [
-        "SIPRI",
-        "arms industry",
-        "defence production",
-        "HAL",
-        "BEL",
-        "MDL"
-      ],
-      "whyItMatters": "The Stockholm International Peace Research Institute (SIPRI) released its 2025 Top 100 arms-producing and military services companies on 7 December 2026. Three Indian firms made the list: Hindustan Aeronautics (HAL), Bharat Electronics (BEL) and Mazagon Dock Shipbuilders (MDL). Their arms revenues rose 7.7% to $8.0 billion. That is 1% of the Top 100's record $766 billion.",
-      "prelimsPointers": [],
-      "mainsAngles": [],
-      "examTraps": [
-        "SIPRI's Top 100 ranks companies by arms revenues, which include sales at home. It is not a list of arms exporters."
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:00:00.355407+05:30",
-      "updatedAt": "2026-12-09T07:15:02.532Z"
-    },
-    {
+      "schemaVersion": 2,
       "id": "ca_sample_groundwater",
       "date": "2026-12-09",
-      "title": "Punjab's groundwater extraction rate hits 152%, 2025-26 assessment shows",
-      "source": "Mudit Jain CAShorts",
-      "category": "environment",
-      "stages": [
-        "Prelims",
-        "Mains",
-        "High-Yield"
+      "anchor": "Punjab's groundwater extraction rate hits 152%, 2025-26 assessment shows",
+      "type": "event",
+      "slots": [],
+      "bullets": [
+        "Distributive equity: deeper tubewells require high capital → small farmers end up buying water from richer farmers",
+        "Incentive alignment: direct cash transfers for saved power ('Pani Bachao, Paisa Kamao') help decouple free electricity from groundwater mining",
+        "Punjab is pumping far more groundwater than rain and rivers replenish, driven mainly by rice and wheat cultivation. Falling water tables widen inequality as only richer farmers can afford deeper tubewells."
       ],
+      "nuance": "Dynamic Groundwater Assessment is compiled jointly by Central Ground Water Board (CGWB) WITH the States — not CGWB alone | Over-exploited threshold is strictly > 100% extraction relative to recharge",
       "gsPapers": [
         "GS3"
       ],
@@ -493,86 +376,32 @@
         "gs3_14",
         "gs3_4"
       ],
-      "customTags": [
-        "Groundwater",
-        "CGWB",
-        "Punjab",
-        "Agriculture"
-      ],
-      "whyItMatters": "Punjab is pumping far more groundwater than rain and rivers replenish, driven mainly by rice and wheat cultivation. Falling water tables widen inequality as only richer farmers can afford deeper tubewells.",
-      "prelimsPointers": [
-        "2025-26 Dynamic Groundwater Assessment → Punjab extraction rate at 152% of annual recharge (highest among States)",
-        "72% of Punjab's 153 assessment blocks fall in the Over-Exploited (red) zone",
-        "Classification rule: extraction > 100% of annual recharge ⇒ Over-Exploited block",
-        "'Pani Bachao, Paisa Kamao' scheme → pays Punjab farmers cash for every unused kWh of pumping power below a threshold"
-      ],
-      "mainsAngles": [
-        "Distributive equity: deeper tubewells require high capital → small farmers end up buying water from richer farmers",
-        "Incentive alignment: direct cash transfers for saved power ('Pani Bachao, Paisa Kamao') help decouple free electricity from groundwater mining"
-      ],
-      "examTraps": [
-        "Dynamic Groundwater Assessment is compiled jointly by Central Ground Water Board (CGWB) WITH the States — not CGWB alone",
-        "Over-exploited threshold is strictly > 100% extraction relative to recharge"
-      ],
-      "pyqLink": "Prelims 2022",
-      "glossary": [
-        {
-          "term": "Recharge",
-          "def": "The water that seeps back into the ground in a year, mainly from rain."
-        },
-        {
-          "term": "Over-exploited",
-          "def": "Assessment unit where annual groundwater extraction exceeds 100% of annual extractable recharge."
-        },
-        {
-          "term": "Dynamic Groundwater Assessment",
-          "def": "Yearly count of how much groundwater each block recharges and extracts, made by CGWB with the States."
-        }
-      ],
-      "customNotes": [],
+      "source": "Mudit Jain CAShorts",
       "highlights": [
         "152%",
         "72% of Punjab's 153 assessment blocks",
         "tubewells require high",
-        "Punjab's groundwater"
+        "Punjab's groundwater",
+        "buying water from richer"
       ],
-      "mcqs": [
-        {
-          "id": "q_sample_gw_1",
-          "question": "With reference to the 2025-26 Dynamic Groundwater Assessment, consider the following statements:\n1. Punjab extracted more groundwater than its annual recharge.\n2. Fewer than half of Punjab's blocks are in the over-exploited category.\n\nWhich of the statements given above is/are correct?",
-          "options": [
-            "1 only",
-            "2 only",
-            "Both 1 and 2",
-            "Neither 1 nor 2"
-          ],
-          "correct": 0,
-          "explanation": "Statement 1 is correct: Punjab extracted groundwater at 152% of annual recharge, the highest among States. Statement 2 is incorrect: 72% of its 153 blocks (well over half) are in the over-exploited red zone.",
-          "lastResult": null,
-          "wrongCount": 0
-        }
-      ],
+      "customNotes": "",
       "starred": true,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:12:36.349Z",
-      "updatedAt": "2026-12-09T07:12:36.349Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     },
     {
+      "schemaVersion": 2,
       "id": "ca_sample_isro_esa",
       "date": "2026-12-09",
-      "title": "ISRO and European Space Agency (ESA) renew cooperative agreement until 2032",
-      "source": "Mudit Jain CAShorts",
-      "category": "scitech",
-      "stages": [
-        "Prelims",
-        "Mains"
+      "anchor": "ISRO and European Space Agency (ESA) renew cooperative agreement until 2032",
+      "type": "event",
+      "slots": [],
+      "bullets": [
+        "Supports India's Gaganyaan & deep-space roadmap via shared ground-station tracking and human spaceflight expertise",
+        "Signed at the International Space Summit in Paris, the renewed pact extends India-Europe space cooperation to 2032 and expands into frontier domains."
       ],
+      "nuance": "Signed in Paris (International Space Summit), NOT Bengaluru or Brussels",
       "gsPapers": [
         "GS3",
         "GS2"
@@ -581,167 +410,16 @@
         "gs3_13",
         "gs2_18"
       ],
-      "customTags": [
-        "ISRO",
-        "ESA",
-        "Space Diplomacy"
-      ],
-      "whyItMatters": "Signed at the International Space Summit in Paris, the renewed pact extends India-Europe space cooperation to 2032 and expands into frontier domains.",
-      "prelimsPointers": [
-        "Signatories: Indian Space Research Organisation (ISRO) + European Space Agency (ESA)",
-        "Validity extended till 2032; signed at the International Space Summit, Paris",
-        "Expanded focus areas → Space Weather + Human & Robotic Exploration"
-      ],
-      "mainsAngles": [
-        "Supports India's Gaganyaan & deep-space roadmap via shared ground-station tracking and human spaceflight expertise"
-      ],
-      "examTraps": [
-        "Signed in Paris (International Space Summit), NOT Bengaluru or Brussels"
-      ],
-      "pyqLink": "",
-      "glossary": [
-        {
-          "term": "Space Weather",
-          "def": "Environmental conditions in space driven by solar activity (solar flares, CMEs) that affect satellites, navigation, and astronauts."
-        }
-      ],
-      "customNotes": [],
+      "source": "Mudit Jain CAShorts",
       "highlights": [
         "until 2032",
         "Space Weather"
       ],
-      "mcqs": [
-        {
-          "id": "q_sample_isro_1",
-          "question": "With reference to the renewed ISRO–ESA cooperative agreement, consider the following statements:\n1. The agreement extends bilateral space cooperation until 2032.\n2. It widens collaboration to space weather and human & robotic exploration.\n\nWhich of the statements given above is/are correct?",
-          "options": [
-            "1 only",
-            "2 only",
-            "Both 1 and 2",
-            "Neither 1 nor 2"
-          ],
-          "correct": 2,
-          "explanation": "Both statements are correct: ISRO and ESA renewed their cooperative pact until 2032 at the International Space Summit in Paris, widening collaboration to space weather and human & robotic exploration.",
-          "lastResult": null,
-          "wrongCount": 0
-        }
-      ],
+      "customNotes": "",
       "starred": false,
-      "revision": {
-        "count": 0,
-        "intervalDays": 0,
-        "nextReview": "2026-12-09",
-        "lastReviewed": null,
-        "status": "new"
-      },
-      "createdAt": "2026-12-09T07:12:36.349Z",
-      "updatedAt": "2026-12-09T07:12:36.349Z"
-    },
-    {
-      "id": "ca_sample_nqm",
-      "date": "2026-12-08",
-      "title": "National Quantum Mission adds 23 undergraduate quantum teaching labs, total reaches 46",
-      "source": "Mudit Jain CAShorts",
-      "category": "scitech",
-      "stages": [
-        "Prelims",
-        "Mains"
-      ],
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs3_11",
-        "gs3_12",
-        "gs2_13"
-      ],
-      "customTags": [
-        "NQM",
-        "Quantum",
-        "Higher Education"
-      ],
-      "whyItMatters": "Doubling undergraduate quantum teaching labs to 46 builds domestic talent pipelines early in the National Quantum Mission ecosystem.",
-      "prelimsPointers": [
-        "National Quantum Mission (NQM) added 23 new UG quantum teaching labs → cumulative total = 46 labs",
-        "Focus: hands-on undergraduate training to build India's quantum workforce"
-      ],
-      "mainsAngles": [
-        "Bridges the gap between frontier R&D hubs and university-level STEM skill development"
-      ],
-      "examTraps": [
-        "Total labs = 46 (23 newly added, not 23 total)"
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [
-        "total = 46 labs"
-      ],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 1,
-        "intervalDays": 3,
-        "nextReview": "2026-12-11",
-        "lastReviewed": "2026-12-08",
-        "status": "learning"
-      },
-      "createdAt": "2026-12-09T07:12:36.349Z",
-      "updatedAt": "2026-12-09T07:12:36.349Z"
-    },
-    {
-      "id": "ca_sample_kimberley",
-      "date": "2026-12-08",
-      "title": "Kimberley Process Plenary in New Delhi adopts four Administrative Decisions",
-      "source": "Mudit Jain CAShorts",
-      "category": "economy",
-      "stages": [
-        "Prelims",
-        "Mains"
-      ],
-      "gsPapers": [
-        "GS3",
-        "GS2"
-      ],
-      "syllabusTags": [
-        "gs2_20",
-        "gs3_1"
-      ],
-      "customTags": [
-        "Kimberley Process",
-        "Trade",
-        "New Delhi"
-      ],
-      "whyItMatters": "Hosting the Kimberley Process Plenary in New Delhi underscores India's pivotal role as the world's leading diamond cutting and polishing hub.",
-      "prelimsPointers": [
-        "Venue: New Delhi → Plenary adopted 4 Administrative Decisions",
-        "Kimberley Process Certification Scheme (KPCS) regulates rough diamond trade to prevent conflict diamonds"
-      ],
-      "mainsAngles": [
-        "Strengthens supply-chain traceability and ethical sourcing standards for India's gems & jewellery export sector"
-      ],
-      "examTraps": [
-        "KPCS covers rough diamonds (conflict diamonds), NOT cut/polished jewellery retail directly"
-      ],
-      "pyqLink": "",
-      "glossary": [],
-      "customNotes": [],
-      "highlights": [
-        "New Delhi",
-        "4 Administrative Decisions"
-      ],
-      "mcqs": [],
-      "starred": false,
-      "revision": {
-        "count": 2,
-        "intervalDays": 7,
-        "nextReview": "2026-12-14",
-        "lastReviewed": "2026-12-08",
-        "status": "solid"
-      },
-      "createdAt": "2026-12-09T07:12:36.349Z",
-      "updatedAt": "2026-12-09T07:12:36.349Z"
+      "usedCount": 0,
+      "masteredUntil": 0,
+      "updatedAt": "2026-12-24T03:42:35.692Z"
     }
   ]
 }
